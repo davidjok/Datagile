@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuditFlow — Panel de Control</title>
+<meta name="description" content="AuditFlow — Sistema interno de auditoría y control financiero de operaciones retail.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   AuditFlow — Design System (aligned with Landing v3)
+   Visual language: Swiss-bank editorial · Big Four audit
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Backgrounds — warm cream stack from landing v3 */
+  --bg:        #FDFCF9;
+  --bg2:       #F5F2EC;
+  --bg3:       #ECE7DC;
+  --surface:   #FDFCF9;
+  --surface2:  #F5F2EC;
+
+  /* Ink scale */
+  --ink:       #1A1814;
+  --ink2:      #4A453E;
+  --ink3:      #6B665E;
+  --ink4:      #9C9690;
+
+  /* Sidebar — always dark for nav contrast */
+  --sb-bg:        #1A1814;
+  --sb-text:      #FDFCF9;
+  --sb-muted:     rgba(253,252,249,0.42);
+  --sb-muted-2:   rgba(253,252,249,0.32);
+  --sb-rule:      rgba(253,252,249,0.08);
+  --sb-hover:     rgba(253,252,249,0.04);
+
+  /* Hero — feature panel (inverts vs body) */
+  --hero-bg:        #F5F2EC;
+  --hero-ink:       #1A1814;
+  --hero-rule:      rgba(191,160,113,0.32);
+  --hero-rule-2:    rgba(191,160,113,0.50);
+  --hero-muted:     rgba(26,24,20,0.62);
+  --hero-muted-2:   rgba(26,24,20,0.48);
+  --hero-muted-3:   rgba(26,24,20,0.30);
+  --hero-bg-soft:   rgba(26,24,20,0.04);
+
+  /* Accents — quieted, editorial */
+  --gold:      #BFA071;
+  --gold-2:    #A88752;
+  --gold-bg:   #F5EDDA;
+
+  /* Status — used sparingly, on data only */
+  --green:     #1A3A34;
+  --green-2:   #2A5A50;
+  --green-bg:  #E8EFEB;
+
+  --red:       #8B1A1A;
+  --red-bg:    #F5E4E4;
+
+  --amber:     #7A4F10;
+  --amber-bg:  #F5EDDF;
+
+  --blue:      #1A3A5C;
+  --blue-bg:   #E4ECF5;
+
+  /* Rules */
+  --rule:        rgba(26,24,20,0.10);
+  --rule-strong: rgba(26,24,20,0.18);
+
+  /* Type */
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans:  'Inter', -apple-system, sans-serif;
+  --mono:  'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Editorial: NO radius — flat printed-report aesthetic */
+  --radius: 0px;
+  --ease: cubic-bezier(.2,.8,.2,1);
+
+  /* Legacy aliases — keep inline styles working post-migration */
+  --green-light: var(--green-bg);
+  --red-light:   var(--red-bg);
+  --amber-light: var(--amber-bg);
+  --blue-light:  var(--blue-bg);
+  --gold-light:  var(--gold-bg);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DARK THEME — Negro editorial · Hero invierte a crema
+   ═══════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+  --bg:        #0E0D0B;
+  --bg2:       #16140F;
+  --bg3:       #211D17;
+  --surface:   #0E0D0B;
+  --surface2:  #16140F;
+
+  --ink:       #F5F2EC;
+  --ink2:      #C4BEB3;
+  --ink3:      #8E867B;
+  --ink4:      #5E5850;
+
+  --rule:        rgba(245,242,236,0.10);
+  --rule-strong: rgba(245,242,236,0.20);
+
+  /* Sidebar darkens further for separation */
+  --sb-bg:     #07060A;
+  --sb-rule:   rgba(245,242,236,0.05);
+
+  /* Hero stays dark in dark mode — coherent with body */
+  --hero-bg:        #100E0B;
+  --hero-ink:       #F5F2EC;
+  --hero-rule:      rgba(191,160,113,0.20);
+  --hero-rule-2:    rgba(191,160,113,0.34);
+  --hero-muted:     rgba(245,242,236,0.55);
+  --hero-muted-2:   rgba(245,242,236,0.42);
+  --hero-muted-3:   rgba(245,242,236,0.28);
+  --hero-bg-soft:   rgba(245,242,236,0.04);
+
+  /* Status surfaces — slightly muted in dark */
+  --green-bg: rgba(155,196,176,0.08);
+  --red-bg:   rgba(232,154,154,0.10);
+  --amber-bg: rgba(217,184,142,0.10);
+  --blue-bg:  rgba(155,180,210,0.08);
+  --gold-bg:  rgba(191,160,113,0.10);
+}
+
+html, body { transition: background-color .25s ease, color .2s ease; }
+
+.theme-toggle { display: inline-flex; align-items: center; user-select: none; }
+.theme-toggle:hover { color: var(--gold) !important; border-color: var(--gold) !important; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px; font-weight: 400;
+  min-height: 100vh; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::selection { background: var(--ink); color: var(--bg); }
+
+/* ─── Layout ─── */
+.shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; position: relative; z-index: 1; }
+@media (max-width: 700px) { .shell { grid-template-columns: 1fr; } }
+
+/* ═══════════════════════════════════════════════════════════
+   Sidebar — Editorial dark ink panel (was: corporate green)
+   ═══════════════════════════════════════════════════════════ */
+.sidebar {
+  background: var(--sb-bg);
+  padding: 28px 0;
+  display: flex; flex-direction: column; gap: 0;
+  border-right: 1px solid rgba(191,160,113,0.12);
+  transition: background-color .25s ease;
+}
+@media (max-width: 700px) { .sidebar { display: none; } }
+
+.logo {
+  padding: 0 24px 24px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid rgba(253,252,249,0.08);
+  margin-bottom: 16px;
+}
+.logo-icon {
+  width: 34px; height: 34px;
+  border: 1px solid rgba(191,160,113,0.5);
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-weight: 700; font-size: 13px;
+  color: var(--gold); letter-spacing: .02em;
+}
+.logo-text {
+  font-family: var(--serif); font-weight: 700; font-size: 19px;
+  letter-spacing: -.3px; color: var(--sb-text);
+}
+.logo-text span { color: var(--gold); }
+
+.nav-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 11px 24px; cursor: pointer;
+  color: rgba(253,252,249,0.42);
+  font-family: var(--sans); font-size: 12.5px; font-weight: 400;
+  letter-spacing: .005em;
+  border-left: 2px solid transparent;
+  transition: color .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease);
+}
+.nav-item:hover { color: rgba(253,252,249,0.85); background: var(--sb-hover); }
+.nav-item.active {
+  color: var(--sb-text);
+  border-left-color: var(--gold);
+  background: var(--sb-hover);
+  font-weight: 500;
+}
+.nav-item .nav-icon {
+  font-family: var(--mono); font-size: 12px;
+  width: 16px; text-align: center; opacity: .55;
+}
+.nav-item.active .nav-icon { opacity: 1; color: var(--gold); }
+
+.nav-section {
+  font-family: var(--mono); font-size: 9px; font-weight: 500;
+  color: rgba(253,252,249,0.32);
+  letter-spacing: .18em; padding: 22px 24px 8px;
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-section::before {
+  content: ''; width: 14px; height: 1px; background: rgba(191,160,113,0.4);
+}
+
+.sidebar-footer {
+  margin-top: auto; padding: 18px 24px;
+  border-top: 1px solid rgba(253,252,249,0.08);
+}
+.user-pill { display: flex; align-items: center; gap: 10px; }
+.user-avatar {
+  width: 30px; height: 30px;
+  border: 1px solid rgba(191,160,113,0.5);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  color: var(--gold); letter-spacing: .04em;
+}
+.user-name { font-size: 11px; color: rgba(253,252,249,0.42); font-weight: 400; letter-spacing: .005em; }
+
+/* ═══════════════════════════════════════════════════════════
+   Main area
+   ═══════════════════════════════════════════════════════════ */
+.main { display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 32px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+  position: sticky; top: 0; z-index: 10;
+}
+.topbar-eyebrow {
+  font-family: var(--mono); font-size: 9.5px; color: var(--ink4);
+  letter-spacing: .18em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 9px;
+  margin-bottom: 6px;
+}
+.topbar-eyebrow::before { content: ''; width: 18px; height: 1px; background: var(--gold); }
+.topbar-title {
+  font-family: var(--serif); font-weight: 700; font-size: 22px;
+  color: var(--ink); letter-spacing: -.3px; line-height: 1.1;
+}
+.topbar-sub {
+  font-family: var(--mono); font-size: 10.5px; color: var(--ink3);
+  letter-spacing: .04em; margin-top: 4px;
+}
+
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.pill {
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  padding: 7px 14px;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink2); cursor: pointer;
+  transition: border-color .15s var(--ease), color .15s var(--ease);
+  font-weight: 500;
+}
+.pill:hover { border-color: var(--ink); color: var(--ink); }
+.alert-btn {
+  background: transparent;
+  border: 1px solid rgba(139,26,26,0.35);
+  border-radius: 0;
+  padding: 7px 14px;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--red); cursor: pointer;
+  display: flex; align-items: center; gap: 9px; font-weight: 500;
+}
+.dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 3px rgba(139,26,26,.15);
+  animation: pulse 2s infinite ease-in-out;
+}
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* ─── Content ─── */
+.content { padding: 32px; flex: 1; overflow-y: auto; }
+
+/* ═══════════════════════════════════════════════════════════
+   Section header (added — editorial)
+   ═══════════════════════════════════════════════════════════ */
+.section-eyebrow {
+  font-family: var(--mono); font-size: 10px; color: var(--ink4);
+  letter-spacing: .18em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px;
+}
+.section-eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--gold); }
+
+/* ═══════════════════════════════════════════════════════════
+   Tabs — Editorial underline
+   ═══════════════════════════════════════════════════════════ */
+.tabs {
+  display: flex; gap: 0; background: transparent;
+  padding: 0; margin-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+}
+.tab-btn {
+  padding: 10px 18px 12px; border-radius: 0;
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase;
+  cursor: pointer; color: var(--ink3);
+  transition: color .15s var(--ease), border-color .15s var(--ease);
+  border: none; background: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab-btn.active { color: var(--ink); border-bottom-color: var(--gold); font-weight: 500; }
+.tab-btn:hover:not(.active) { color: var(--ink2); }
+
+/* ═══════════════════════════════════════════════════════════
+   KPI Cards — flat, printed-report
+   ═══════════════════════════════════════════════════════════ */
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0; margin-bottom: 28px;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+.kpi-card {
+  background: var(--bg);
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 22px 22px 20px;
+  position: relative; overflow: hidden;
+  transition: background .15s var(--ease);
+}
+.kpi-card:hover { background: var(--bg2); }
+.kpi-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 28px; height: 1px; background: var(--ink4);
+}
+.kpi-card.green::before { background: var(--green); }
+.kpi-card.blue::before  { background: var(--blue); }
+.kpi-card.red::before   { background: var(--red); }
+.kpi-card.warn::before  { background: var(--amber); }
+
+.kpi-label {
+  font-family: var(--mono); font-size: 9.5px;
+  color: var(--ink4); margin-bottom: 14px;
+  text-transform: uppercase; letter-spacing: .14em; font-weight: 500;
+}
+.kpi-val {
+  font-family: var(--serif); font-size: 30px; font-weight: 700;
+  margin-bottom: 6px; color: var(--ink); letter-spacing: -.5px; line-height: 1.05;
+}
+.kpi-val.green { color: var(--green); }
+.kpi-val.red   { color: var(--red); }
+.kpi-val.warn  { color: var(--amber); }
+.kpi-sub {
+  font-family: var(--mono); font-size: 10.5px;
+  color: var(--ink3); font-weight: 400; letter-spacing: .02em;
+}
+
+/* ─── Two column grid ─── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+@media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+/* ═══════════════════════════════════════════════════════════
+   Cards — Flat, printed-report style
+   ═══════════════════════════════════════════════════════════ */
+.card {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 22px 24px;
+}
+.card-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 18px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.card-title {
+  font-family: var(--serif); font-weight: 700; font-size: 16px;
+  color: var(--ink); letter-spacing: -.2px;
+}
+.card-badge {
+  font-family: var(--mono); font-size: 9.5px;
+  padding: 4px 10px; border-radius: 0;
+  font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  border: 1px solid currentColor;
+}
+.badge-green { background: transparent; color: var(--green); border-color: rgba(26,58,52,0.35); }
+.badge-red   { background: transparent; color: var(--red);   border-color: rgba(139,26,26,0.35); }
+.badge-warn  { background: transparent; color: var(--amber); border-color: rgba(122,79,16,0.35); }
+.badge-blue  { background: transparent; color: var(--blue);  border-color: rgba(26,58,92,0.35); }
+
+/* ─── Tiendas list ─── */
+.tienda-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 0; border-bottom: 1px solid var(--rule);
+}
+.tienda-row:last-child { border: none; }
+.tienda-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.tienda-name { font-size: 13px; font-weight: 500; flex: 1; color: var(--ink); }
+.tienda-sales {
+  font-family: var(--mono); font-size: 11.5px;
+  color: var(--ink2); font-weight: 500; letter-spacing: .02em;
+}
+.tienda-status {
+  font-family: var(--mono); font-size: 9.5px; padding: 3px 9px;
+  border-radius: 0; font-weight: 500; flex-shrink: 0;
+  text-transform: uppercase; letter-spacing: .14em;
+  border: 1px solid currentColor;
+}
+.st-ok    { color: var(--green); border-color: rgba(26,58,52,0.35); }
+.st-warn  { color: var(--amber); border-color: rgba(122,79,16,0.35); }
+.st-bad   { color: var(--red);   border-color: rgba(139,26,26,0.35); }
+
+/* ═══════════════════════════════════════════════════════════
+   Alerts
+   ═══════════════════════════════════════════════════════════ */
+.alert-item {
+  border-left: 2px solid;
+  border-radius: 0;
+  background: var(--bg2);
+  padding: 14px 18px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: background .15s var(--ease), transform .15s var(--ease);
+}
+.alert-item:hover { background: var(--bg3); transform: translateX(2px); }
+.alert-item.crit  { border-color: var(--red); }
+.alert-item.warn  { border-color: var(--amber); }
+.alert-item.info  { border-color: var(--blue); }
+.alert-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 5px;
+}
+.alert-title-text { font-size: 13.5px; font-weight: 500; color: var(--ink); letter-spacing: -.05px; }
+.alert-time {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--ink3); letter-spacing: .04em;
+}
+.alert-body-text { font-size: 12px; color: var(--ink3); line-height: 1.65; font-weight: 400; }
+.alert-action {
+  font-family: var(--mono); font-size: 10px;
+  margin-top: 10px; color: var(--ink); cursor: pointer;
+  font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+  display: inline-block;
+  border-bottom: 1px solid var(--ink); padding-bottom: 2px;
+}
+
+/* ─── Hybrid chart ─── */
+.mini-chart { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 72px; margin-top: 10px; overflow: visible; }
+.bar { flex: 1; border-radius: 0; transition: opacity .18s var(--ease); cursor: default; min-height: 4px; }
+.chart-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.chart-tooltip {
+  position: absolute; background: var(--ink); color: var(--bg);
+  font-family: var(--mono); font-size: 10px;
+  padding: 5px 9px; border-radius: 0; pointer-events: none;
+  opacity: 0; transition: opacity .12s; white-space: nowrap; z-index: 20;
+  transform: translateX(-50%); bottom: calc(100% + 6px); letter-spacing: .04em;
+}
+.chart-tooltip.visible { opacity: 1; }
+.chart-trend {
+  position: absolute; top: 0; right: 0;
+  font-family: var(--mono); font-size: 9px; font-weight: 500;
+  padding: 3px 8px; border-radius: 0;
+  letter-spacing: .14em; text-transform: uppercase;
+  border: 1px solid currentColor;
+}
+.chart-trend.up   { color: var(--green); border-color: rgba(26,58,52,0.35); }
+.chart-trend.down { color: var(--red);   border-color: rgba(139,26,26,0.35); }
+.chart-trend.flat { color: var(--ink3);  border-color: var(--rule-strong); }
+
+/* ─── Sparkline ─── */
+.sparkline { display: flex; align-items: flex-end; gap: 2px; height: 26px; margin-top: 10px; }
+.spark { flex: 1; border-radius: 0; transition: opacity .2s; opacity: .55; }
+.spark:hover { opacity: 1; }
+
+/* ─── Alert context bar ─── */
+.alert-ctx { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.alert-ctx-label {
+  font-family: var(--mono); font-size: 9px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .14em;
+  color: var(--ink4); white-space: nowrap; min-width: 64px;
+}
+.alert-ctx-bar-wrap { flex: 1; height: 3px; background: rgba(26,24,20,0.08); overflow: hidden; position: relative; }
+.alert-ctx-bar { height: 100%; }
+.alert-ctx-val { font-family: var(--mono); font-size: 10px; font-weight: 500; white-space: nowrap; letter-spacing: .04em; }
+
+/* ═══════════════════════════════════════════════════════════
+   WhatsApp preview — Editorial cream theme
+   ═══════════════════════════════════════════════════════════ */
+.wp-preview {
+  background: var(--bg2);
+  border-radius: 0;
+  padding: 20px;
+  position: relative; overflow: hidden;
+  border: 1px solid var(--rule);
+}
+.wp-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 14px; padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+.wp-avatar {
+  width: 32px; height: 32px; border-radius: 0;
+  border: 1px solid rgba(191,160,113,0.5);
+  background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  color: var(--gold-2); letter-spacing: .04em;
+}
+.wp-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+.wp-status { font-family: var(--mono); font-size: 9.5px; color: var(--green); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.wp-bubble {
+  background: var(--bg);
+  border-radius: 0; padding: 14px 16px;
+  font-size: 12.5px; line-height: 1.7; color: var(--ink2);
+  max-width: 92%; position: relative;
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--gold);
+}
+.wp-bubble.red {
+  background: var(--red-bg); color: var(--red);
+  border-color: rgba(139,26,26,0.18);
+  border-left: 2px solid var(--red);
+}
+.wp-bubble strong { font-weight: 600; }
+.wp-time { font-family: var(--mono); font-size: 9.5px; color: var(--ink4); text-align: right; margin-top: 6px; letter-spacing: .12em; }
+.wp-sep {
+  text-align: center; font-family: var(--mono);
+  font-size: 9px; color: var(--ink4);
+  margin: 14px 0; letter-spacing: .18em; text-transform: uppercase;
+  position: relative;
+}
+.wp-sep::before, .wp-sep::after {
+  content: ''; position: absolute; top: 50%; width: 30%; height: 1px; background: var(--rule);
+}
+.wp-sep::before { left: 8%; } .wp-sep::after { right: 8%; }
+
+/* ═══════════════════════════════════════════════════════════
+   Upload zone
+   ═══════════════════════════════════════════════════════════ */
+.upload-zone {
+  border: 1px dashed var(--rule-strong);
+  border-radius: 0;
+  padding: 44px 24px;
+  text-align: center; cursor: pointer;
+  transition: all .2s var(--ease);
+  background: var(--bg2);
+}
+.upload-zone:hover, .upload-zone.drag {
+  border-color: var(--gold); background: var(--gold-bg);
+}
+.upload-icon {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--gold); letter-spacing: .2em;
+  border: 1px solid rgba(191,160,113,0.5);
+  display: inline-block; padding: 8px 16px;
+  margin-bottom: 14px;
+}
+.upload-title {
+  font-family: var(--serif); font-size: 16px; font-weight: 600;
+  margin-bottom: 6px; color: var(--ink); letter-spacing: -.1px;
+}
+.upload-sub { font-family: var(--mono); font-size: 10px; color: var(--ink3); letter-spacing: .12em; text-transform: uppercase; }
+.file-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; justify-content: center; }
+.chip {
+  background: transparent;
+  border: 1px solid rgba(26,58,52,0.35);
+  border-radius: 0; padding: 5px 12px;
+  font-family: var(--mono); font-size: 10px;
+  color: var(--green); display: flex; align-items: center; gap: 6px;
+  font-weight: 500; letter-spacing: .04em;
+}
+
+/* ─── Analyze button ─── */
+.analyze-btn {
+  width: 100%; padding: 16px;
+  background: var(--ink); color: var(--bg);
+  border-radius: 0;
+  font-family: var(--mono); font-weight: 500; font-size: 11px;
+  letter-spacing: .2em; text-transform: uppercase;
+  cursor: pointer; border: none; margin-top: 18px;
+  transition: background .2s var(--ease);
+}
+.analyze-btn:hover { background: var(--green); }
+.analyze-btn:disabled {
+  background: transparent; color: var(--ink4);
+  cursor: not-allowed;
+  border: 1px solid var(--rule-strong);
+}
+
+/* ─── Progress ─── */
+.progress-wrap { margin-top: 20px; display: none; }
+.progress-label {
+  font-family: var(--mono); font-size: 10px; color: var(--ink3);
+  margin-bottom: 8px; display: flex; justify-content: space-between;
+  font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+}
+.progress-bar { height: 2px; background: var(--bg3); overflow: hidden; }
+.progress-fill { height: 100%; background: var(--gold); transition: width .4s var(--ease); }
+.steps { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+.step-row {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 11px;
+  color: var(--ink4); transition: color .2s; letter-spacing: .04em;
+}
+.step-row.done   { color: var(--green); }
+.step-row.active { color: var(--ink); font-weight: 500; }
+.step-icon {
+  width: 18px; height: 18px; border-radius: 0;
+  border: 1px solid var(--rule-strong);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 9px;
+  flex-shrink: 0; font-weight: 500;
+}
+.step-row.done .step-icon   { background: var(--green); border-color: var(--green); color: var(--bg); }
+.step-row.active .step-icon { border-color: var(--gold); background: transparent; color: var(--gold-2); }
+
+/* ─── Sections ─── */
+.sec { display: none; } .sec.active { display: block; }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--rule-strong); }
+::-webkit-scrollbar-thumb:hover { background: var(--ink3); }
+
+/* ─── Animations ─── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.kpi-card { animation: fadeIn .35s cubic-bezier(.2,.8,.2,1) both; animation-fill-mode: forwards; }
+.kpi-card:nth-child(1) { animation-delay: .03s; }
+.kpi-card:nth-child(2) { animation-delay: .08s; }
+.kpi-card:nth-child(3) { animation-delay: .13s; }
+.kpi-card:nth-child(4) { animation-delay: .18s; }
+.kpi-card:nth-child(5) { animation-delay: .23s; }
+
+/* ─── Form elements ─── */
+select {
+  -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='%231A1814' stroke-width='1' fill='none'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px !important;
+}
+input[type="number"] {
+  font-family: var(--mono) !important;
+  background: var(--bg) !important;
+  border: 1px solid var(--rule-strong) !important;
+  border-radius: 0 !important;
+}
+input[type="number"]:focus { outline: none; border-color: var(--gold) !important; }
+
+/* ═══════════════════════════════════════════════════════════
+   EXECUTIVE HERO — Wealth-management aesthetic
+   Inspired by fintech dashboards · Big Four editorial palette
+   ═══════════════════════════════════════════════════════════ */
+.exec-hero {
+  background: var(--hero-bg);
+  color: var(--hero-ink);
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  transition: background-color .25s ease, color .2s ease;
+  gap: 0;
+  margin-bottom: 28px;
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+.exec-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(191,160,113,0.06) 1px, transparent 0);
+  background-size: 14px 14px;
+  pointer-events: none;
+}
+@media (max-width: 900px) { .exec-hero { grid-template-columns: 1fr; } }
+
+.exec-hero-main { padding: 28px 32px 24px; position: relative; z-index: 1; }
+.exec-hero-head {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 16px; margin-bottom: 22px; flex-wrap: wrap;
+}
+.exec-hero-head .section-eyebrow { color: var(--hero-muted-2); }
+.exec-hero-head .section-eyebrow::before { background: var(--gold); }
+
+.period-chips { display: flex; gap: 0; border: 1px solid var(--hero-rule-2); }
+.period-chip {
+  background: transparent; border: none;
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--hero-muted-2);
+  padding: 7px 14px; cursor: pointer;
+  border-right: 1px solid var(--hero-rule);
+  transition: color .15s, background .15s;
+}
+.period-chip:last-child { border-right: none; }
+.period-chip:hover { color: var(--hero-ink); }
+.period-chip.active { background: var(--gold); color: #1A1814; font-weight: 600; }
+
+.exec-hero-figure { position: relative; padding: 8px 0 22px; border-bottom: 1px solid var(--hero-rule); margin-bottom: 22px; }
+.exec-hero-label {
+  font-family: var(--mono); font-size: 10px;
+  color: var(--hero-muted); letter-spacing: .14em;
+  text-transform: uppercase; font-weight: 500; margin-bottom: 8px;
+}
+.exec-hero-num {
+  font-family: var(--serif); font-weight: 700;
+  font-size: 64px; letter-spacing: -1.2px; line-height: 1;
+  color: var(--hero-ink);
+  display: flex; align-items: baseline; gap: 12px;
+}
+.exec-hero-currency {
+  font-family: var(--mono); font-size: 16px;
+  color: var(--gold); letter-spacing: .12em;
+  font-weight: 500; align-self: flex-start; padding-top: 8px;
+}
+.exec-hero-meta {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 12px; font-family: var(--mono);
+  font-size: 11px; letter-spacing: .04em;
+}
+.trend-mark {
+  font-family: var(--mono); font-weight: 500;
+  font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  padding: 3px 9px; border: 1px solid currentColor;
+}
+.trend-mark.down { color: #C73E3E; }
+[data-theme="dark"] .trend-mark.down { color: #8B1A1A; }
+.trend-mark.up   { color: #4A8866; }
+[data-theme="dark"] .trend-mark.up   { color: #1A3A34; }
+.dot-sep { width: 3px; height: 3px; background: var(--hero-muted-3); border-radius: 50%; }
+.exec-hero-spark { position: absolute; right: 0; bottom: 22px; width: 50%; height: 56px; opacity: .85; }
+
+.exec-hero-stats {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 24px; margin-bottom: 24px;
+}
+.exec-stat-lbl {
+  font-family: var(--mono); font-size: 9.5px;
+  color: var(--hero-muted-2); letter-spacing: .14em;
+  text-transform: uppercase; font-weight: 500; margin-bottom: 6px;
+}
+.exec-stat-val { color: var(--hero-ink); font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: -.3px; margin-bottom: 8px; }
+.exec-stat-val.red   { color: #C73E3E; }
+[data-theme="dark"] .exec-stat-val.red   { color: #8B1A1A; }
+.exec-stat-val.amber { color: #A87530; }
+[data-theme="dark"] .exec-stat-val.amber { color: #7A4F10; }
+.exec-stat-val.green { color: #4A8866; }
+[data-theme="dark"] .exec-stat-val.green { color: #1A3A34; }
+.exec-stat-bar { height: 2px; background: var(--hero-bg-soft); overflow: hidden; }
+.exec-stat-bar span { display: block; height: 100%; }
+
+.exec-actions {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 0; border: 1px solid var(--hero-rule-2);
+}
+@media (max-width: 700px) { .exec-actions { grid-template-columns: 1fr; } }
+.exec-action {
+  background: transparent; border: none;
+  border-right: 1px solid var(--hero-rule);
+  padding: 14px 18px; cursor: pointer;
+  display: grid; grid-template-columns: auto 1fr; column-gap: 12px;
+  text-align: left; transition: background .15s;
+  color: var(--hero-ink);
+}
+.exec-action:last-child { border-right: none; }
+.exec-action:hover { background: rgba(191,160,113,0.08); }
+.exec-action.primary { background: rgba(191,160,113,0.10); }
+.exec-action.primary:hover { background: rgba(191,160,113,0.16); }
+.ea-icon { font-family: var(--mono); font-size: 14px; color: var(--gold); grid-row: 1 / 3; align-self: center; width: 28px; height: 28px; border: 1px solid var(--hero-rule-2); display: flex; align-items: center; justify-content: center; }
+.ea-label { font-family: var(--sans); font-size: 12.5px; font-weight: 500; color: var(--hero-ink); letter-spacing: -.05px; }
+.ea-meta { font-family: var(--mono); font-size: 9.5px; color: var(--hero-muted-2); letter-spacing: .06em; margin-top: 2px; }
+
+/* RIGHT panel */
+.exec-hero-side { padding: 28px 28px 24px; border-left: 1px solid var(--hero-rule); background: var(--hero-bg-soft); position: relative; z-index: 1; display: flex; flex-direction: column; gap: 18px; }
+.exec-side-eyebrow { font-family: var(--mono); font-size: 10px; color: var(--hero-muted); letter-spacing: .18em; text-transform: uppercase; font-weight: 500; display: flex; align-items: center; gap: 9px; }
+.exec-side-eyebrow::before { content: ''; width: 18px; height: 1px; background: var(--gold); }
+
+.exec-donut-wrap { display: flex; justify-content: center; padding: 6px 0 4px; }
+.exec-donut {
+  width: 148px; height: 148px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.exec-donut::before { content: ''; position: absolute; inset: 14px; background: var(--hero-bg); border-radius: 50%; border: 1px solid var(--hero-rule); }
+.exec-donut-center { position: relative; text-align: center; }
+.exec-donut-num { font-family: var(--serif); font-size: 36px; font-weight: 700; color: var(--hero-ink); letter-spacing: -.6px; line-height: 1; }
+.exec-donut-num span {
+  font-family: var(--mono); font-size: 14px;
+  color: var(--gold); margin-left: 2px; font-weight: 500;
+}
+.exec-donut-lbl { font-family: var(--mono); font-size: 9px; color: var(--hero-muted); letter-spacing: .18em; text-transform: uppercase; margin-top: 6px; }
+.exec-legend { display: flex; flex-direction: column; gap: 0; }
+.exec-legend-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--hero-rule); cursor: pointer; transition: background .15s; }
+.exec-legend-row:hover { background: var(--hero-bg-soft); padding-left: 6px; padding-right: 6px; margin: 0 -6px; }
+.exec-legend-row:last-child { border-bottom: none; }
+.exec-legend-dot { width: 6px; height: 6px; border-radius: 50%; }
+.exec-legend-name { flex: 1; font-size: 12px; color: var(--hero-ink); opacity: .82; font-weight: 400; }
+.exec-legend-val { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--hero-ink); letter-spacing: .04em; }
+
+.exec-rec { margin-top: auto; padding: 16px 18px; border: 1px solid var(--hero-rule-2); border-left: 2px solid var(--gold); background: rgba(191,160,113,0.06); }
+[data-theme="dark"] .exec-rec { background: rgba(191,160,113,0.12); }
+.exec-rec-eyebrow { font-family: var(--mono); font-size: 9px; color: var(--gold); letter-spacing: .18em; text-transform: uppercase; font-weight: 500; margin-bottom: 8px; }
+.exec-rec-body { font-family: var(--serif); font-size: 13.5px; font-style: italic; color: var(--hero-ink); opacity: .92; line-height: 1.5; letter-spacing: -.05px; }
+.exec-rec-body strong { font-style: normal; font-weight: 700; color: var(--gold); }
+.exec-rec-cta {
+  font-family: var(--mono); font-size: 10px; font-weight: 500;
+  color: var(--gold); letter-spacing: .14em; text-transform: uppercase;
+  margin-top: 10px; cursor: pointer;
+  display: inline-block; border-bottom: 1px solid var(--gold); padding-bottom: 2px;
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="logo">
+    <div class="logo-icon">AF</div>
+    <div class="logo-text">Audit<span>Flow</span></div>
+  </div>
+  <div class="nav-section">Principal</div>
+  <div class="nav-item active" onclick="nav('dashboard',this)"><span class="nav-icon">⬡</span>Dashboard</div>
+  <div class="nav-item" onclick="nav('alertas',this)"><span class="nav-icon">!</span>Alertas <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;color:#d8a3a3;font-size:10px;font-weight:500;letter-spacing:.06em">[3]</span></div>
+  <div class="nav-item" onclick="nav('tiendas',this)"><span class="nav-icon">◎</span>Tiendas</div>
+  <div class="nav-item" onclick="nav('analizar',this)"><span class="nav-icon">↑</span>Subir reportes</div>
+  <div class="nav-section">Reportes</div>
+  <div class="nav-item" style="opacity:.4"><span class="nav-icon">≡</span>Supervisores</div>
+  <div class="nav-item" style="opacity:.4"><span class="nav-icon">◷</span>Historial</div>
+  <div class="nav-item" style="opacity:.4"><span class="nav-icon">◈</span>Comparativas</div>
+  <div class="sidebar-footer">
+    <div class="user-pill">
+      <div class="user-avatar">DG</div>
+      <div>
+        <div class="user-name" style="color:#fff;font-weight:500">Diego</div>
+        <div class="user-name">Director General</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-title" id="page-title">Red de tiendas</div>
+      <div class="topbar-sub" id="page-sub">Resumen operativo · Datos del {{ fecha_legible }}</div>
+    </div>
+    <div class="topbar-right">
+      <div class="pill theme-toggle" onclick="toggleTheme()" title="Cambiar tema" id="theme-toggle-btn">
+        <span id="theme-toggle-icon">◑</span>
+        <span id="theme-toggle-label" style="margin-left:6px">Oscuro</span>
+      </div>
+      <div class="pill">ARS</div>
+      <div class="alert-btn"><div class="dot"></div>{{ alertas_criticas }} alertas críticas</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ═══════════════ DASHBOARD ═══════════════ -->
+    <div id="sec-dashboard" class="sec active">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'overview')">Red completa</button>
+        <button class="tab-btn" onclick="switchTab(this,'mitre')">B. Mitre</button>
+        <button class="tab-btn" onclick="switchTab(this,'supervisores')">Supervisores</button>
+      </div>
+
+      <!-- Overview -->
+      <div id="tab-overview">
+
+        <!-- ═══ EXECUTIVE HERO — Wealth-management style ═══ -->
+        <div class="exec-hero">
+          <div class="exec-hero-main">
+            <div class="exec-hero-head">
+              <div class="section-eyebrow" style="margin-bottom:0">Posición ejecutiva · Marzo 2026</div>
+              <div class="period-chips">
+                <button class="period-chip" data-period="day" onclick="setPeriod('day',this)">Día</button>
+                <button class="period-chip active" data-period="week" onclick="setPeriod('week',this)">Semana</button>
+                <button class="period-chip" data-period="month" onclick="setPeriod('month',this)">Mes</button>
+                <button class="period-chip" data-period="ytd" onclick="setPeriod('ytd',this)">YTD</button>
+              </div>
+            </div>
+
+            <div class="exec-hero-figure">
+              <div class="exec-hero-label">Pérdidas detectadas · auditadas por IA</div>
+              <div class="exec-hero-num">
+                <span class="exec-hero-currency">USD</span><span id="loss-total-val">9,660</span>
+              </div>
+              <div class="exec-hero-meta">
+                <span class="trend-mark down">▼ −18%</span>
+                <span style="color:var(--ink3)">vs. semana anterior</span>
+                <span class="dot-sep"></span>
+                <span style="color:var(--ink3)" id="loss-total-sub">3 hallazgos · 2 tiendas afectadas</span>
+              </div>
+              <svg class="exec-hero-spark" viewBox="0 0 320 56" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sparkFill" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#BFA071" stop-opacity=".25"/>
+                    <stop offset="100%" stop-color="#BFA071" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,42 L24,38 L48,44 L72,30 L96,34 L120,22 L144,28 L168,18 L192,24 L216,14 L240,20 L264,12 L288,18 L320,8 L320,56 L0,56 Z" fill="url(#sparkFill)"/>
+                <path d="M0,42 L24,38 L48,44 L72,30 L96,34 L120,22 L144,28 L168,18 L192,24 L216,14 L240,20 L264,12 L288,18 L320,8" fill="none" stroke="#BFA071" stroke-width="1.4"/>
+              </svg>
+            </div>
+
+            <div class="exec-hero-stats">
+              <div class="exec-stat">
+                <div class="exec-stat-lbl">Críticos</div>
+                <div class="exec-stat-val red" id="loss-crit-val">USD 9,525</div>
+                <div class="exec-stat-bar"><span style="width:98.6%;background:var(--red)"></span></div>
+              </div>
+              <div class="exec-stat">
+                <div class="exec-stat-lbl">Importantes</div>
+                <div class="exec-stat-val amber" id="loss-warn-val">USD 135</div>
+                <div class="exec-stat-bar"><span style="width:1.4%;background:var(--amber)"></span></div>
+              </div>
+              <div class="exec-stat">
+                <div class="exec-stat-lbl">Recuperables</div>
+                <div class="exec-stat-val green">USD 7,200</div>
+                <div class="exec-stat-bar"><span style="width:74.5%;background:var(--green)"></span></div>
+              </div>
+            </div>
+
+            <!-- Quick actions — fintech-style decision shortcuts -->
+            <div class="exec-actions">
+              <button class="exec-action primary">
+                <span class="ea-icon">→</span>
+                <span class="ea-label">Tomar acción · Ecuador</span>
+                <span class="ea-meta">USD 9,525 · 2 alertas críticas</span>
+              </button>
+              <button class="exec-action">
+                <span class="ea-icon">◇</span>
+                <span class="ea-label">Generar reporte mensual</span>
+                <span class="ea-meta">PDF firmado · 12 páginas</span>
+              </button>
+              <button class="exec-action">
+                <span class="ea-icon">≡</span>
+                <span class="ea-label">Notificar zona III</span>
+                <span class="ea-meta">Bakner · WhatsApp directo</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT — Health donut + decision recommendation -->
+          <aside class="exec-hero-side">
+            <div class="exec-side-eyebrow">Salud de la red</div>
+            <div class="exec-donut-wrap">
+              <div class="exec-donut" style="background:conic-gradient(var(--green) 0 90%, var(--amber) 90% 95%, var(--red) 95% 100%)">
+                <div class="exec-donut-center">
+                  <div class="exec-donut-num">90<span>%</span></div>
+                  <div class="exec-donut-lbl">en verde</div>
+                </div>
+              </div>
+            </div>
+            <div class="exec-legend">
+              <div class="exec-legend-row">
+                <span class="exec-legend-dot" style="background:var(--green)"></span>
+                <span class="exec-legend-name">Sanas</span>
+                <span class="exec-legend-val">55</span>
+              </div>
+              <div class="exec-legend-row" onclick="nav('alertas',document.querySelectorAll('.nav-item')[1])">
+                <span class="exec-legend-dot" style="background:var(--amber)"></span>
+                <span class="exec-legend-name">Alerta</span>
+                <span class="exec-legend-val">3</span>
+              </div>
+              <div class="exec-legend-row">
+                <span class="exec-legend-dot" style="background:var(--red)"></span>
+                <span class="exec-legend-name">Crítica</span>
+                <span class="exec-legend-val">3</span>
+              </div>
+            </div>
+            <div class="exec-rec">
+              <div class="exec-rec-eyebrow">Recomendación del sistema</div>
+              <div class="exec-rec-body">Auditá <strong>Ecuador</strong> antes del cierre de mes — patrón consistente desde hace 3 semanas. Riesgo proyectado <strong>USD 28,500</strong>.</div>
+              <div class="exec-rec-cta">Abrir investigación →</div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card green">
+            <div class="kpi-label">Ventas ayer · Red</div>
+            <div class="kpi-val green">$ {{ ventas_ayer }}</div>
+            <div class="kpi-sub">Datos consolidados</div>
+            <div class="sparkline" id="spark-ventas"></div>
+          </div>
+          <div class="kpi-card blue">
+            <div class="kpi-label">Comandas totales</div>
+            <div class="kpi-val">{{ comandas_ayer }}</div>
+            <div class="kpi-sub">{{ tiendas_activas }} tiendas activas</div>
+          </div>
+          <div class="kpi-card green">
+            <div class="kpi-label">Tiendas en verde</div>
+            <div class="kpi-val green">{{ tiendas_en_verde }}</div>
+            <div class="kpi-sub">de {{ tiendas_activas }} activas</div>
+          </div>
+          <div class="kpi-card warn">
+            <div class="kpi-label">Alertas abiertas</div>
+            <div class="kpi-val warn" id="kpi-alertas-val">6</div>
+            <div class="kpi-sub" id="kpi-alertas-sub">3 críticas · 3 menores</div>
+          </div>
+          <div class="kpi-card red">
+            <div class="kpi-label">Decomisos ayer</div>
+            <div class="kpi-val red">182 u.</div>
+            <div class="kpi-sub">↓ 13% vs promedio</div>
+            <div class="sparkline" id="spark-decomisos"></div>
+          </div>
+        </div>
+
+        <!-- ROI Section -->
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-header">
+            <div class="card-title">Impacto proyectado en la red</div>
+            <div class="card-badge badge-red">Extrapolación IA</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+            <div style="font-size:12px;color:var(--ink2);font-weight:500;white-space:nowrap">Número de tiendas en la red:</div>
+            <input type="number" id="store-count-input" value="20" min="1" max="500"
+              oninput="updateStoreCount(this.value)"
+              style="width:70px;border:1px solid var(--rule-strong);border-radius:3px;padding:6px 10px;font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:500;color:var(--ink);background:var(--surface);outline:none">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+            <div style="background:var(--red-light);border-radius:3px;padding:16px 18px;border:1px solid rgba(139,26,26,0.12)">
+              <div style="font-size:10px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Proyección mensual</div>
+              <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--red)" id="roi-monthly">USD 96,600</div>
+              <div style="font-size:11px;color:var(--ink2);margin-top:4px" id="roi-monthly-sub">USD 4,830 × 20 tiendas</div>
+            </div>
+            <div style="background:var(--red-light);border-radius:3px;padding:16px 18px;border:1px solid rgba(139,26,26,0.12)">
+              <div style="font-size:10px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Proyección anual</div>
+              <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--red)" id="roi-annual">USD 1,159,200</div>
+              <div style="font-size:11px;color:var(--ink2);margin-top:4px">si el patrón se mantiene sin intervención</div>
+            </div>
+          </div>
+          <div style="padding:10px 14px;background:var(--green-light);border-radius:3px;border:1px solid rgba(26,74,46,0.12)">
+            <div style="font-size:11px;color:var(--green);font-weight:500;font-family:'IBM Plex Mono',monospace;letter-spacing:.04em">◇ AuditFlow detecta estos patrones automáticamente — sin auditores adicionales.</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Ranking Tiendas (Ventas)</div>
+              <div class="card-badge badge-green">{{ tiendas_activas }} activas</div>
+            </div>
+            {% for tienda in tiendas_data %}
+            <div class="tienda-row">
+              <div class="tienda-dot" style="background:{{ tienda.dot_color }}"></div>
+              <div class="tienda-name">{{ tienda.name }}</div>
+              <div class="tienda-sales">$ {{ "{:,.0f}".format(tienda.sales).replace(",", ".") }}</div>
+              <div class="tienda-status {{ tienda.st_class }}">{{ tienda.status }}</div>
+            </div>
+            {% endfor %}
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Alertas activas</div>
+              <div class="card-badge badge-red">3 críticas</div>
+            </div>
+            <div id="dash-alerts">
+            <div class="alert-item crit" onclick="nav('alertas',null)">
+              <div class="alert-top">
+                <div class="alert-title-text">● Egreso sin concepto</div>
+                <div class="alert-time">Ecuador · 23:12</div>
+              </div>
+              <div class="alert-body-text">USD 870 sin comprobante en cierre de caja.</div>
+            </div>
+            <div class="alert-item warn" onclick="nav('alertas',null)">
+              <div class="alert-top">
+                <div class="alert-title-text">▲ Decomiso sobre umbral</div>
+                <div class="alert-time">Calazans · 22:40</div>
+              </div>
+              <div class="alert-body-text">54 unidades decomisadas (máx: 30).</div>
+            </div>
+            <div class="alert-item crit" onclick="nav('alertas',null)">
+              <div class="alert-top">
+                <div class="alert-title-text">● Neto negativo</div>
+                <div class="alert-time">Ecuador · 23:59</div>
+              </div>
+              <div class="alert-body-text">Día cierra con −USD 143. Sueldos duplicados.</div>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:0">
+          <div class="card-header">
+            <div class="card-title">Ventas diarias — últimos 14 días</div>
+            <div class="card-badge badge-blue">Red completa</div>
+          </div>
+          <div class="mini-chart" id="main-chart"></div>
+        </div>
+      </div>
+
+      <!-- Mitre tab -->
+      <div id="tab-mitre" style="display:none">
+        <div class="kpi-grid">
+          <div class="kpi-card green"><div class="kpi-label">Ventas ayer</div><div class="kpi-val green">USD 994</div><div class="kpi-sub">↑ 7% vs lunes ant.</div></div>
+          <div class="kpi-card blue"><div class="kpi-label">Comandas</div><div class="kpi-val">182</div><div class="kpi-sub">Prom. diario: 189</div></div>
+          <div class="kpi-card green"><div class="kpi-label">Ticket promedio</div><div class="kpi-val green">USD 5.46</div><div class="kpi-sub">↑ 2.1% vs semana ant.</div></div>
+          <div class="kpi-card green"><div class="kpi-label">Neto estimado</div><div class="kpi-val green">USD 812</div><div class="kpi-sub">Sin alertas activas</div></div>
+          <div class="kpi-card warn"><div class="kpi-label">Decomisos</div><div class="kpi-val warn">24 u.</div><div class="kpi-sub">Dentro del rango OK</div></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header"><div class="card-title">Ventas — B. Mitre</div><div class="card-badge badge-green">Marzo 2026</div></div>
+            <div class="mini-chart" id="mitre-chart"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Mix de cobro</div><div class="card-badge badge-blue">Ayer</div></div>
+            <div style="display:flex;gap:12px;align-items:center;margin-top:8px">
+              <div style="flex:1">
+                <div style="font-size:11px;color:var(--ink2);margin-bottom:4px;font-weight:500">Online</div>
+                <div style="height:6px;background:var(--surface2);border-radius:3px;overflow:hidden"><div style="width:60%;height:100%;background:var(--blue);border-radius:3px"></div></div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--blue);margin-top:4px;font-weight:500">60.3%</div>
+              </div>
+              <div style="flex:1">
+                <div style="font-size:11px;color:var(--ink2);margin-bottom:4px;font-weight:500">Efectivo</div>
+                <div style="height:6px;background:var(--surface2);border-radius:3px;overflow:hidden"><div style="width:39.7%;height:100%;background:var(--green);border-radius:3px"></div></div>
+                <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--green);margin-top:4px;font-weight:500">39.7%</div>
+              </div>
+            </div>
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--rule)">
+              <div style="font-size:11px;color:var(--ink2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;font-weight:500">Top productos ayer</div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;justify-content:space-between;font-size:12px"><span>Empanada</span><span style="font-family:'IBM Plex Mono',monospace;color:var(--green);font-weight:500">214 u.</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px"><span>Pizza</span><span style="font-family:'IBM Plex Mono',monospace;color:var(--green);font-weight:500">89 u.</span></div>
+                <div style="display:flex;justify-content:space-between;font-size:12px"><span>Tequeños</span><span style="font-family:'IBM Plex Mono',monospace;color:var(--green);font-weight:500">67 u.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Supervisores tab -->
+      <div id="tab-supervisores" style="display:none">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Ranking supervisores — semana</div><div class="card-badge badge-blue">Zona I, II y III</div></div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--green-light);border-radius:3px;border:1px solid rgba(26,74,46,0.10)">
+              <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--green);width:32px;text-align:center">1</div>
+              <div style="flex:1"><div style="font-weight:500">Micaela · Zona II</div><div style="font-size:11px;color:var(--ink2)">13 tiendas · 0 alertas críticas</div></div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--green);font-weight:500">↑ 8.4%</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface2);border-radius:3px">
+              <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink2);width:32px;text-align:center">2</div>
+              <div style="flex:1"><div style="font-weight:500">Isabel · Zona I</div><div style="font-size:11px;color:var(--ink2)">16 tiendas · 1 alerta menor</div></div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink2);font-weight:500">↑ 3.1%</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface2);border-radius:3px">
+              <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink2);width:32px;text-align:center">3</div>
+              <div style="flex:1"><div style="font-weight:500">Leonardo · Zona I</div><div style="font-size:11px;color:var(--ink2)">14 tiendas · 1 alerta menor</div></div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink2);font-weight:500">↑ 1.8%</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface2);border-radius:3px">
+              <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--amber);width:32px;text-align:center">4</div>
+              <div style="flex:1"><div style="font-weight:500">Mariano · Zona III</div><div style="font-size:11px;color:var(--ink2)">12 tiendas · 2 alertas menores</div></div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--amber);font-weight:500">↓ 2.3%</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--red-light);border-radius:3px;border:1px solid rgba(139,26,26,0.08)">
+              <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--red);width:32px;text-align:center">5</div>
+              <div style="flex:1"><div style="font-weight:500">Bakner · Zona III</div><div style="font-size:11px;color:var(--ink2)">6 tiendas · 2 alertas críticas</div></div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--red);font-weight:500">↓ 6.1%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ ALERTAS ═══════════════ -->
+    <div id="sec-alertas" class="sec">
+      <div class="kpi-grid">
+        <div class="kpi-card red"><div class="kpi-label">Críticas abiertas</div><div class="kpi-val red">3</div><div class="kpi-sub">Requieren acción hoy</div></div>
+        <div class="kpi-card warn"><div class="kpi-label">Importantes</div><div class="kpi-val warn">3</div><div class="kpi-sub">Revisar esta semana</div></div>
+        <div class="kpi-card green"><div class="kpi-label">Resueltas este mes</div><div class="kpi-val green">24</div><div class="kpi-sub">Tiempo prom: 18hs</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">Ahorro estimado</div><div class="kpi-val" style="color:var(--blue)">USD 4,800</div><div class="kpi-sub">USD identificados</div></div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <div class="card" style="margin-bottom:12px">
+            <div class="card-header"><div class="card-title">Incidencias activas</div></div>
+            <div id="alertas-incidencias">
+            <div class="alert-item crit">
+              <div class="alert-top"><div class="alert-title-text">● Egreso sin concepto</div><div class="alert-time">Ecuador · hoy 23:12</div></div>
+              <div class="alert-body-text">USD 870 sin descripción ni comprobante. Cierre de caja pendiente de auditoría.</div>
+              <div class="alert-action">→ Asignar a supervisor · Ver detalle</div>
+            </div>
+            <div class="alert-item crit">
+              <div class="alert-top"><div class="alert-title-text">● Neto negativo</div><div class="alert-time">Ecuador · hoy 23:59</div></div>
+              <div class="alert-body-text">Día cierra en −USD 143. Posible carga duplicada de sueldos.</div>
+              <div class="alert-action">→ Revisar nómina · Ver detalle</div>
+            </div>
+            <div class="alert-item warn">
+              <div class="alert-top"><div class="alert-title-text">▲ Decomiso sobre umbral</div><div class="alert-time">Calazans · hoy 22:40</div></div>
+              <div class="alert-body-text">54 unidades decomisadas. Umbral: 30. Verificar pedido de mañana.</div>
+              <div class="alert-action">→ Notificar Micaela</div>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">WhatsApp enviados</div><div class="card-badge badge-green">Hoy</div></div>
+          <div class="wp-preview">
+            <div class="wp-header">
+              <div class="wp-avatar">AF</div>
+              <div><div class="wp-name">AuditFlow</div><div class="wp-status">● Sistema activo</div></div>
+            </div>
+            <div class="wp-sep">Hoy 08:00am</div>
+            <div class="wp-bubble">
+              <strong style="display:block;margin-bottom:6px;font-family:'Playfair Display',serif;font-size:14px;color:var(--ink)">Buenos días · Resumen red</strong>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink3);letter-spacing:.04em">
+              Ayer: USD 18,400 en 58 tiendas<br>
+              ✓ 55 tiendas sin alertas<br>
+              ▲ Calazans: decomiso alto<br>
+              ● Ecuador: 2 alertas críticas
+              </span><br><br>
+              <span style="opacity:.55;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.04em">Ver dashboard → auditflow.app</span>
+            </div>
+            <div class="wp-time">Entregado · 08:00</div>
+            <div class="wp-sep">Hoy 23:14</div>
+            <div class="wp-bubble red">
+              <strong style="display:block;margin-bottom:4px">● ALERTA CRÍTICA · Ecuador</strong>
+              Egreso de USD 870 sin concepto.<br>
+              Registrado: 23:12hs · Sin comprobante<br><br>
+              Verificar con encargado antes del cierre.<br>
+              <span style="opacity:.6;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.04em">Ver → auditflow.app/ecuador</span>
+            </div>
+            <div class="wp-time">Entregado · 23:14</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ TIENDAS ═══════════════ -->
+    <div id="sec-tiendas" class="sec">
+      <div class="kpi-grid">
+        <div class="kpi-card blue"><div class="kpi-label">Total red</div><div class="kpi-val">61</div><div class="kpi-sub">3 zonas activas</div></div>
+        <div class="kpi-card green"><div class="kpi-label">Propias</div><div class="kpi-val green">10</div><div class="kpi-sub">Control total</div></div>
+        <div class="kpi-card warn"><div class="kpi-label">Franquicias</div><div class="kpi-val warn">38</div><div class="kpi-sub">Control parcial</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">COFO</div><div class="kpi-val">7</div><div class="kpi-sub">Operación compartida</div></div>
+        <div class="kpi-card red"><div class="kpi-label">Cerradas</div><div class="kpi-val red">1</div><div class="kpi-sub">Uruguay — inactiva</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Todas las tiendas — performance semanal</div></div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:grid;grid-template-columns:1fr 90px 80px 60px;gap:8px;font-size:10px;color:var(--ink2);padding:0 4px;margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em;font-weight:600"><span>Tienda</span><span style="text-align:right">Ventas</span><span style="text-align:right">Var.</span><span style="text-align:center">Estado</span></div>
+          <div style="display:grid;grid-template-columns:1fr 90px 80px 60px;gap:8px;align-items:center;padding:10px 8px;background:var(--green-light);border-radius:3px;font-size:12px">
+            <span>Curapaligue</span>
+            <span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500">USD 1,180</span>
+            <span style="text-align:right;color:var(--green);font-weight:500">↑ 12%</span>
+            <span style="text-align:center"><span class="tienda-status st-ok">OK</span></span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 90px 80px 60px;gap:8px;align-items:center;padding:10px 8px;border-radius:3px;font-size:12px">
+            <span>Triunvirato</span>
+            <span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500">USD 1,040</span>
+            <span style="text-align:right;color:var(--green);font-weight:500">↑ 4%</span>
+            <span style="text-align:center"><span class="tienda-status st-ok">OK</span></span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 90px 80px 60px;gap:8px;align-items:center;padding:10px 8px;border-radius:3px;font-size:12px">
+            <span>B. Mitre</span>
+            <span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500">USD 994</span>
+            <span style="text-align:right;color:var(--green);font-weight:500">↑ 7%</span>
+            <span style="text-align:center"><span class="tienda-status st-ok">OK</span></span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 90px 80px 60px;gap:8px;align-items:center;padding:10px 8px;border-radius:3px;font-size:12px">
+            <span>Bolivar</span>
+            <span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500">USD 927</span>
+            <span style="text-align:right;color:var(--green);font-weight:500">↑ 2%</span>
+            <span style="text-align:center"><span class="tienda-status st-ok">OK</span></span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 90px 80px 60px;gap:8px;align-items:center;padding:10px 8px;background:var(--amber-light);border-radius:3px;font-size:12px">
+            <span>Calazans</span>
+            <span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500">USD 876</span>
+            <span style="text-align:right;color:var(--ink2)">— 0%</span>
+            <span style="text-align:center"><span class="tienda-status st-warn">Alerta</span></span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 90px 80px 60px;gap:8px;align-items:center;padding:10px 8px;background:var(--red-light);border-radius:3px;font-size:12px">
+            <span>Ecuador</span>
+            <span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500">USD 701</span>
+            <span style="text-align:right;color:var(--red);font-weight:500">↓ 8%</span>
+            <span style="text-align:center"><span class="tienda-status st-bad">Crítico</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ SUBIR REPORTES ═══════════════ -->
+    <div id="sec-analizar" class="sec">
+      <div class="two-col">
+        <div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">Subir reportes de tienda</div><div class="card-badge badge-blue">Paso 1</div></div>
+            <div style="margin-bottom:14px">
+              <div style="font-size:11px;color:var(--ink2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;font-weight:500">Tienda</div>
+              <select style="width:100%;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:10px 12px;color:var(--ink);font-family:'IBM Plex Sans',sans-serif;font-size:13px">
+                <option>B. Mitre</option>
+                <option>Curapaligue</option>
+                <option>Ecuador</option>
+                <option>Calazans</option>
+              </select>
+            </div>
+            <div style="margin-bottom:14px">
+              <div style="font-size:11px;color:var(--ink2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;font-weight:500">Período</div>
+              <select style="width:100%;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:10px 12px;color:var(--ink);font-family:'IBM Plex Sans',sans-serif;font-size:13px">
+                <option>Marzo 2026</option>
+                <option>Febrero 2026</option>
+              </select>
+            </div>
+            <div id="upload-zone" class="upload-zone" onclick="startUpload()" ondragover="this.classList.add('drag')" ondragleave="this.classList.remove('drag')">
+              <div class="upload-icon">↑ XLS</div>
+              <div class="upload-title">Arrastrá los 5 reportes aquí</div>
+              <div class="upload-sub">XLS · XLSX · Máx 10MB c/u</div>
+              <div class="file-chips" id="file-chips"></div>
+            </div>
+            <div class="progress-wrap" id="progress-wrap">
+              <div class="progress-label"><span id="prog-label">Procesando...</span><span id="prog-pct">0%</span></div>
+              <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+              <div class="steps" id="steps-list">
+                <div class="step-row" id="s1"><div class="step-icon">1</div>Leyendo archivos y validando formato</div>
+                <div class="step-row" id="s2"><div class="step-icon">2</div>Normalizando datos históricos</div>
+                <div class="step-row" id="s3"><div class="step-icon">3</div>Ejecutando 39 controles automáticos</div>
+                <div class="step-row" id="s4"><div class="step-icon">4</div>Analizando con inteligencia artificial</div>
+                <div class="step-row" id="s5"><div class="step-icon">5</div>Generando alertas y recomendaciones</div>
+              </div>
+            </div>
+            <button class="analyze-btn" id="analyze-btn" onclick="runAnalysis()" disabled>Subí los 5 reportes para analizar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">Qué analiza el sistema</div><div class="card-badge badge-green">39 controles</div></div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="background:var(--red-light);border-radius:3px;padding:12px 14px;border-left:3px solid var(--red)">
+              <div style="font-size:12px;font-weight:600;color:var(--red);margin-bottom:3px">● Fraude interno — 12 controles</div>
+              <div style="font-size:11px;color:var(--ink2);line-height:1.5">Egresos sin concepto, ajustes masivos de stock, precios cero, ingresos duplicados</div>
+            </div>
+            <div style="background:var(--amber-light);border-radius:3px;padding:12px 14px;border-left:3px solid var(--amber)">
+              <div style="font-size:12px;font-weight:600;color:var(--amber);margin-bottom:3px">▲ Ventas y facturación — 8 controles</div>
+              <div style="font-size:11px;color:var(--ink2);line-height:1.5">Neto negativo, ticket caído, ratio efectivo/online, días sin actividad en horario pico</div>
+            </div>
+            <div style="background:var(--blue-light);border-radius:3px;padding:12px 14px;border-left:3px solid var(--blue)">
+              <div style="font-size:12px;font-weight:600;color:var(--blue);margin-bottom:3px">◆ Control de stock — 9 controles</div>
+              <div style="font-size:11px;color:var(--ink2);line-height:1.5">Stock teórico vs físico, tasa de desperdicio, falla de frío, proveedor con alta devolución</div>
+            </div>
+            <div style="background:var(--green-light);border-radius:3px;padding:12px 14px;border-left:3px solid var(--green)">
+              <div style="font-size:12px;font-weight:600;color:var(--green);margin-bottom:3px">◉ Supervisores y RRHH — 7 controles</div>
+              <div style="font-size:11px;color:var(--ink2);line-height:1.5">Visitas faltantes, consumo del supervisor, zona en caída sostenida</div>
+            </div>
+            <div style="background:var(--surface2);border-radius:3px;padding:12px 14px;border-left:3px solid var(--rule-strong)">
+              <div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:3px">◇ Oportunidades — 3 controles</div>
+              <div style="font-size:11px;color:var(--ink2);line-height:1.5">Mejor tienda replicable, optimización de pedido, productos en crecimiento</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+// All logic inline
+// ─── Theme toggle (dark / light) ───
+(function() {
+  var saved = localStorage.getItem('af-theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  document.addEventListener('DOMContentLoaded', function() { syncThemeBtn(saved); });
+})();
+function syncThemeBtn(t) {
+  var icon = document.getElementById('theme-toggle-icon');
+  var lbl = document.getElementById('theme-toggle-label');
+  if (icon) icon.textContent = t === 'dark' ? '◐' : '◑';
+  if (lbl) lbl.textContent = t === 'dark' ? 'Claro' : 'Oscuro';
+}
+window.toggleTheme = function() {
+  var cur = document.documentElement.getAttribute('data-theme') || 'dark';
+  var next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('af-theme', next);
+  syncThemeBtn(next);
+};
+// ─── Period switcher (interactive hero) ───
+var PERIOD_DATA = {
+  day:   { total: '1,380', trend: '↓ 4.2%', critical: 'USD 870', important: 'USD 410', recover: 'USD 100', spark: [12,18,9,22,14,28,18] },
+  week:  { total: '9,660', trend: '↓ 12.4%', critical: 'USD 4,830', important: 'USD 2,890', recover: 'USD 1,940', spark: [42,38,55,48,72,58,86] },
+  month: { total: '38,420', trend: '↓ 8.1%', critical: 'USD 18,200', important: 'USD 12,400', recover: 'USD 7,820', spark: [32,48,55,62,72,58,86,92] },
+  ytd:   { total: '124,800', trend: '↑ 2.1%', critical: 'USD 58,200', important: 'USD 42,100', recover: 'USD 24,500', spark: [18,32,28,55,48,72,68,86,82,94] }
+};
+window.setPeriod = function(p, el) {
+  var d = PERIOD_DATA[p]; if (!d) return;
+  document.querySelectorAll('.period-chip').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  var v = document.getElementById('loss-total-val'); if (v) v.textContent = d.total;
+  var crit = document.getElementById('stat-critical'); if (crit) crit.textContent = d.critical;
+  var imp = document.getElementById('stat-important'); if (imp) imp.textContent = d.important;
+  var rec = document.getElementById('stat-recover'); if (rec) rec.textContent = d.recover;
+  var trend = document.querySelector('.trend-mark'); if (trend) {
+    trend.textContent = d.trend;
+    trend.className = 'trend-mark ' + (d.trend.indexOf('↑') === 0 ? 'up' : 'down');
+  }
+};
+// ─── Fallback nav functions ───
+if (typeof window.nav !== 'function') {
+  window.nav = function(section, el) {
+    document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+    var target = document.getElementById('sec-' + section);
+    if (target) target.classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    if (el) el.classList.add('active');
+    var titles = {
+      dashboard: ['Dashboard ejecutivo', 'Vista general · Red completa'],
+      alertas: ['Alertas e incidencias', 'Eventos detectados por el sistema'],
+      tiendas: ['Tiendas', 'Performance por punto de venta'],
+      analizar: ['Subir reportes', 'Análisis automatizado']
+    };
+    var t = titles[section];
+    if (t) {
+      var tt = document.querySelector('.topbar-title');
+      var ts = document.querySelector('.topbar-sub');
+      if (tt) tt.textContent = t[0];
+      if (ts) ts.textContent = t[1];
+    }
+  };
+}
+if (typeof window.switchTab !== 'function') {
+  window.switchTab = function(tab, el) {
+    document.querySelectorAll('#sec-dashboard [id^="tab-"]').forEach(t => t.style.display = 'none');
+    var target = document.getElementById('tab-' + tab);
+    if (target) target.style.display = 'block';
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (el) el.classList.add('active');
+  };
+}
+if (typeof window.startUpload !== 'function') {
+  window.startUpload = function() {
+    var chips = document.getElementById('file-chips');
+    if (chips && !chips.children.length) {
+      ['ventas.xlsx','stock.xlsx','caja.xlsx','decomisos.xlsx','rrhh.xlsx'].forEach(f => {
+        var c = document.createElement('div');
+        c.className = 'chip';
+        c.textContent = '✓ ' + f;
+        chips.appendChild(c);
+      });
+      var btn = document.getElementById('analyze-btn');
+      if (btn) { btn.disabled = false; btn.textContent = 'Analizar 5 reportes'; }
+    }
+  };
+}
+if (typeof window.runAnalysis !== 'function') {
+  window.runAnalysis = function() {
+    var w = document.getElementById('progress-wrap');
+    if (w) w.style.display = 'block';
+    var pct = 0;
+    var iv = setInterval(function() {
+      pct += 8;
+      if (pct >= 100) { pct = 100; clearInterval(iv); }
+      var f = document.getElementById('prog-fill');
+      var p = document.getElementById('prog-pct');
+      if (f) f.style.width = pct + '%';
+      if (p) p.textContent = pct + '%';
+    }, 220);
+  };
+}
+if (typeof window.updateStoreCount !== 'function') {
+  window.updateStoreCount = function(v) {
+    var n = parseInt(v, 10) || 1;
+    var monthly = 4830 * n;
+    var annual = monthly * 12;
+    var fmt = function(x) { return 'USD ' + x.toLocaleString('en-US'); };
+    var m = document.getElementById('roi-monthly');
+    var a = document.getElementById('roi-annual');
+    var ms = document.getElementById('roi-monthly-sub');
+    if (m) m.textContent = fmt(monthly);
+    if (a) a.textContent = fmt(annual);
+    if (ms) ms.textContent = 'USD 4,830 × ' + n + ' tiendas';
+  };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+"""Configuración central — adaptable a cualquier cliente."""
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# ─── Conexión al ERP ──────────────────────────────────────
+URL_BASE  = os.getenv("ERP_URL")        # Base URL del sistema ERP
+URL_LOGIN = os.getenv("ERP_LOGIN_URL")  # URL exacta de login
+USUARIO   = os.getenv("ERP_USER")
+PASSWORD  = os.getenv("ERP_PASS")
+
+# ─── Selectores CSS del login (personalizar según el ERP) ─
+SELECTORS = {
+    "login": {
+        "usuario":   "#usu",          # Cambiar según el ERP
+        "password":  "#pass",
+        "submit_fn": "fcn_ini_sesion()",
+    },
+    "loader": "#loaderPagina",
+}
+
+# ─── IDs de sucursales/tiendas (llenar con las del cliente) ─
+TODAS_LAS_SUCURSALES = [
+    # "ID1", "ID2", "ID3",
+]
+
+# ─── Reportes a descargar ──────────────────────────────────
+REPORTES_ACTIVOS_IDS = ["ventas", "decomisos", "ajustes"]
+
+TODOS_LOS_REPORTES = [
+    {
+        "id":       "ventas",
+        "nombre":   "Ventas_por_periodo",
+        "endpoint": f"{URL_BASE}RP/rp_ventas_valorizado_datos.php",
+        "params_extra": {
+            "filtro_turno":     "",
+            "filtro_mostrador": "",
+            "tipo_venta":       "",
+            "platOrig":         "null",
+            "det_por_dia":      "",
+            "disc_cenv":        "X",
+            "suma_cupones":     "X",
+            "archivados":       "",
+        },
+        "url_pagina": f"{URL_BASE}index.php?action=6&subaction=rp_ventas_valorizado",
+    },
+    {
+        "id":       "decomisos",
+        "nombre":   "Decomisos_por_periodo",
+        "endpoint": f"{URL_BASE}RP/rp_decomisos_datos.php",
+        "params_extra": {},
+        "url_pagina": f"{URL_BASE}index.php?action=6&subaction=rp_decomisos",
+    },
+    {
+        "id":       "ajustes",
+        "nombre":   "Ajustes_por_periodo",
+        "endpoint": f"{URL_BASE}RP/rp_ajustes_datos.php",
+        "params_extra": {},
+        "url_pagina": f"{URL_BASE}index.php?action=6&subaction=rp_ajustes",
+    }
+]
+
+REPORTES = [r for r in TODOS_LOS_REPORTES if r["id"] in REPORTES_ACTIVOS_IDS]
+
+# ─── Directorios ───────────────────────────────────────────
+CARPETA_SALIDA  = "./descargas"
+CARPETA_DEBUG   = "./debug_screenshots"
+DIAS_ATRAS      = 1
+TIMEOUT_MS      = 60000
+MODO_VISIBLE    = False
+
+# ─── IDs del cliente ───────────────────────────────────────
+ID_EMPRESA = "1"   # ID de empresa en el ERP
+
+# ─── Mapa sucursales ID → Nombre ───────────────────────────
+SUCURSALES_NOMBRES = {
+    # "ID": "Nombre_Legible",
+}
+
+# ─── Comprobantes de venta ────────────────────────────────
+COMPROBANTES_DIAS_ATRAS     = 7
+COMPROBANTES_TIPO           = "0"
+COMPROBANTES_EMITIDO_POR    = "S"
+
+# ─── Reportes anti-fraude ─────────────────────────────────
+AF_DIAS_ATRAS = 7
+AF_REPORTES_ACTIVOS = None

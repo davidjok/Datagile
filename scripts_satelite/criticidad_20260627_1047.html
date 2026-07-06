@@ -1,0 +1,2746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa de Criticidad Semanal — Año 2026 — Semana 26</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #090d16;
+      color: #f1f5f9;
+      text-align: center;
+      -webkit-font-smoothing: antialiased;
+    }
+    
+    .main-container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      box-sizing: border-box;
+    }
+    
+    /* Header Principal */
+    .header-container {
+      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .header-subtitle {
+      color: #64748b;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .header-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+    .header-meta {
+      color: #94a3b8;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .header-meta strong {
+      color: #cbd5e1;
+    }
+    .header-badge {
+      font-size: 10px;
+      color: #64748b;
+      margin-bottom: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .header-scope {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    
+    /* Resumen Ejecutivo Global */
+    .global-summary-card {
+      background: rgba(239, 68, 68, 0.04);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .global-summary-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .global-summary-icon {
+      font-size: 22px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .global-summary-label {
+      color: #f87171;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+    .global-summary-text {
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .global-summary-text strong {
+      color: #ef4444;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    
+    /* KPIs */
+    .kpi-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      flex: 1 1 calc(50% - 6px);
+      box-sizing: border-box;
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: left;
+    }
+    .kpi-title {
+      color: #64748b;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 4px 0 2px;
+    }
+    .kpi-desc {
+      font-size: 10px;
+      color: #64748b;
+    }
+    
+    /* Leyenda */
+    .legend-container {
+      background: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 8px 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .legend-label {
+      color: #64748b;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .legend-item {
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .legend-text {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    /* Estilos de Tarjeta de Tienda */
+    .store-card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+    .store-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .store-card-title {
+      font-weight: 700;
+      color: #f3f4f6;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+    .store-card-meta {
+      color: #94a3b8;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    .store-card-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .store-card-badge {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-block;
+    }
+    .store-card-score {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    .store-card-score strong {
+      color: #f3f4f6;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .store-card-divider {
+      height: 1px;
+      background: #1f2937;
+      margin: 12px 0;
+    }
+    .store-card-findings-label {
+      color: #64748b;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    /* Estilos para Pagos Duplicados */
+    .dup-card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+    .dup-card-body {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .dup-card-title {
+      font-weight: 700;
+      color: #f3f4f6;
+      font-size: 13px;
+    }
+    .dup-card-desc {
+      color: #94a3b8;
+      font-size: 12px;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .dup-card-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .dup-card-impact {
+      color: #ef4444;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .dup-card-detail {
+      font-size: 10px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    /* Contenedor de Sección */
+    .section-container {
+      margin-bottom: 28px;
+      text-align: left;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid #1f2937;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .section-title-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .section-icon {
+      font-size: 18px;
+      vertical-align: middle;
+    }
+    .section-title {
+      margin: 0;
+      color: #f3f4f6;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .section-badge {
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .section-alert-count {
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .section-summary {
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .section-summary strong {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      margin-right: 4px;
+    }
+    .section-summary span {
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+    .section-description {
+      color: #94a3b8;
+      font-size: 12px;
+      margin: 0 0 12px 4px;
+      line-height: 1.4;
+      text-align: left;
+    }
+    
+    @media (max-width: 600px) {
+      .main-container {
+        padding: 12px 10px;
+      }
+      .header-container {
+        padding: 16px;
+        margin-bottom: 12px;
+      }
+      .header-title {
+        font-size: 18px;
+      }
+      .header-subtitle {
+        font-size: 9px;
+      }
+      .global-summary-card {
+        padding: 12px;
+        margin-bottom: 16px;
+      }
+      .global-summary-text {
+        font-size: 12px;
+      }
+      .global-summary-text strong {
+        font-size: 14px;
+      }
+      .kpi-container {
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .kpi-card {
+        padding: 10px;
+      }
+      .kpi-value {
+        font-size: 20px;
+      }
+      .legend-container {
+        padding: 8px 10px;
+        gap: 6px 10px;
+        margin-bottom: 16px;
+      }
+      .legend-item {
+        font-size: 10px;
+      }
+      .legend-text {
+        font-size: 10px;
+      }
+      .store-card {
+        padding: 12px;
+        margin-bottom: 8px;
+      }
+      .store-card-header {
+        flex-direction: row;
+        gap: 8px;
+      }
+      .store-card-title {
+        font-size: 13px;
+      }
+      .store-card-meta {
+        font-size: 11px;
+      }
+      .store-card-divider {
+        margin: 10px 0;
+      }
+      .dup-card {
+        padding: 10px 12px;
+      }
+      .dup-card-body {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .dup-card-right {
+        text-align: left;
+        margin-top: 4px;
+        border-top: 1px dashed #1f2937;
+        padding-top: 6px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .dup-card-detail {
+        margin-top: 0;
+      }
+      .section-container {
+        margin-bottom: 20px;
+      }
+      .section-header {
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+      }
+      .section-title {
+        font-size: 14px;
+      }
+      .section-summary {
+        padding: 6px 10px;
+        font-size: 12px;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="main-container">
+
+  <!-- ─── HEADER ─── -->
+  <div class="header-container">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div class="header-subtitle">Sistema de Alertas Tempranas · TDE Control Tower</div>
+        <h1 class="header-title">Mapa de Criticidad Semanal</h1>
+        <div class="header-meta">
+          Período analizado: <strong>Año 2026 — Semana 26</strong>
+          &nbsp;·&nbsp; Generado: 27/06/2026 10:47
+        </div>
+      </div>
+      <div style="text-align:right;flex-shrink:0;">
+        <div class="header-badge">DIRECTOR DE OPERACIONES</div>
+        <div class="header-scope">Confidencial — Uso Interno</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── RESUMEN EJECUTIVO GLOBAL ─── -->
+  <div class="global-summary-card">
+    <div class="global-summary-wrapper">
+      <span class="global-summary-icon">📊</span>
+      <div>
+        <div class="global-summary-label">Resumen Ejecutivo Global</div>
+        <div class="global-summary-text">
+          El capital consolidado en riesgo inmediato de auditoría asciende a <strong>$30,277,379</strong> para las tiendas críticas detectadas esta semana.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── KPI CARDS ─── -->
+  <div class="kpi-container">
+    <div class="kpi-card" style="border-left: 3px solid #ef4444;">
+      <div class="kpi-title">Tiendas Críticas</div>
+      <div class="kpi-value" style="color:#ef4444;">12</div>
+      <div class="kpi-desc">semáforo ROJO</div>
+    </div>
+    <div class="kpi-card" style="border-left: 3px solid #f59e0b;">
+      <div class="kpi-title">Bajo Vigilancia</div>
+      <div class="kpi-value" style="color:#f59e0b;">10</div>
+      <div class="kpi-desc">semáforo AMARILLO</div>
+    </div>
+    <div class="kpi-card" style="border-left: 3px solid #a78bfa;">
+      <div class="kpi-title">Pagos Dup.</div>
+      <div class="kpi-value" style="color:#a78bfa;">0</div>
+      <div class="kpi-desc">últ. 3 semanas</div>
+    </div>
+    <div class="kpi-card" style="border-left: 3px solid #22d3ee;">
+      <div class="kpi-title">Picos en Varios</div>
+      <div class="kpi-value" style="color:#22d3ee;">33</div>
+      <div class="kpi-desc">&gt;30% s/ histórico</div>
+    </div>
+  </div>
+
+  <!-- ─── LEYENDA ─── -->
+  <div class="legend-container">
+    <span class="legend-label">Score:</span>
+    <span class="legend-item" style="color:#ef4444;">⬤ ROJO ≥ 40 pts</span>
+    <span class="legend-item" style="color:#f59e0b;">⬤ AMARILLO ≥ 15 pts</span>
+    <span class="legend-item" style="color:#22c55e;">⬤ VERDE &lt; 15 pts</span>
+    <span class="legend-text">·</span>
+    <span class="legend-text">Desvío crit.: ±15% · Rojo: ±40%</span>
+    <span class="legend-text">· Historial: 4 sem. mín.</span>
+  </div>
+
+  <!-- ─── TARJETAS DE ACCIÓN ─── -->
+  
+            <div class="section-container">
+              <div class="section-header">
+                <div class="section-title-wrapper">
+                  <span class="section-icon">📋</span>
+                  <h2 class="section-title">Tarjetas de Acción para Supervisores (Loss Prevention)</h2>
+                </div>
+              </div>
+              <p class="section-description">
+                Guía de campo rápida optimizada para lectura en móviles. Instrucciones concretas basadas en hallazgos forenses y desvíos financieros.
+              </p>
+              
+    <div class="store-card" style="border-left: 4px solid #ef4444; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Caseros</strong> | 🔴
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$139,321</strong> | 🎯 Score: 50
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: ALTO</li>
+          <li>Desvío crítico en Gastos de personal/operativos excedido en 125% vs histórico.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Libro de caja física y facturas de la semana para auditar egresos directos.</li><li>Sistema de stock o nómina para validar caída del 69% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de caja de todos los egresos manuales de la semana?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Bolivar CABA</strong> | 🔴
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$3,952,521</strong> | 🎯 Score: 45
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: ALTO</li>
+          <li>Desvío crítico en Gastos de tienda excedido en 162% vs histórico.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Comprobante físico de pago que justifique el egreso de <strong>$2,294,000</strong> por 'expensas'.</li><li>Sistema de stock o nómina para validar exceso del 162% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de la salida de <strong>$2,294,000</strong> por 'expensas'?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>B. Mitre</strong> | 🟡
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$372,023</strong> | 🎯 Score: 35
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: MEDIO</li>
+          <li>Desvío crítico en Gastos de tienda excedido en 35% vs histórico.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Libro de caja física y facturas de la semana para auditar egresos directos.</li><li>Sistema de stock o nómina para validar exceso del 35% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de caja de todos los egresos manuales de la semana?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Ecuador</strong> | 🟡
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$0</strong> | 🎯 Score: 35
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: MEDIO</li>
+          <li>Desvío crítico en Gastos de tienda disminuido en 37% vs histórico.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Libro de caja física y facturas de la semana para auditar egresos directos.</li><li>Sistema de stock o nómina para validar caída del 37% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de caja de todos los egresos manuales de la semana?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>BERNAL</strong> | 🟡
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$3,203,669</strong> | 🎯 Score: 30
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: MEDIO</li>
+          <li><strong>Pico</strong> inusual en Gastos Operativos de <strong>$3,263,648</strong> bajo el concepto de 'ALQUILER'.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Comprobante físico de pago que justifique el egreso de <strong>$3,263,648</strong> por 'ALQUILER'.</li><li>Sistema de stock o nómina para validar caída del 30% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de la salida de <strong>$3,263,648</strong> por 'ALQUILER'?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Triunvirato</strong> | 🟡
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$2,008,142</strong> | 🎯 Score: 30
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: MEDIO</li>
+          <li><strong>Pico</strong> inusual en Gastos Operativos de <strong>$1,890,000</strong> bajo el concepto de 'PAGO ALQUILER MES JUNIO 2026'.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Comprobante físico de pago que justifique el egreso de <strong>$1,890,000</strong> por 'PAGO ALQUILER MES JUNIO 2026'.</li><li>Sistema de stock o nómina para validar caída del 38% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de la salida de <strong>$1,890,000</strong> por 'PAGO ALQUILER MES JUNIO 2026'?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Calasanz</strong> | 🔴
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$3,669,727</strong> | 🎯 Score: 90
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: ALTO</li>
+          <li><strong>Pico</strong> inusual en Gastos Operativos de <strong>$2,418,808</strong> bajo el concepto de 'PAGO DE ALQUILER MES DE JUNIO'.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Comprobante físico de pago que justifique el egreso de <strong>$2,418,808</strong> por 'PAGO DE ALQUILER MES DE JUNIO'.</li><li>Sistema de stock o nómina para validar exceso del 74% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de la salida de <strong>$2,418,808</strong> por 'PAGO DE ALQUILER MES DE JUNIO'?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>LP2</strong> | 🔴
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$4,618,486</strong> | 🎯 Score: 85
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: ALTO</li>
+          <li>Desvío crítico en Gastos de tienda excedido en 129% vs histórico.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Comprobante físico de pago que justifique el egreso de <strong>$2,000,000</strong> por 'Pago Alquiler junio 2026'.</li><li>Sistema de stock o nómina para validar exceso del 129% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de la salida de <strong>$2,000,000</strong> por 'Pago Alquiler junio 2026'?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Urquiza</strong> | 🔴
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$45,279</strong> | 🎯 Score: 50
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: ALTO</li>
+          <li>Desvío crítico en Gastos de personal/operativos excedido en 76% vs histórico.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Libro de caja física y facturas de la semana para auditar egresos directos.</li><li>Sistema de stock o nómina para validar caída del 75% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de caja de todos los egresos manuales de la semana?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Beiro</strong> | 🔴
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$308,516</strong> | 🎯 Score: 45
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: ALTO</li>
+          <li><strong>Pico</strong> inusual en Gastos Operativos de <strong>$387,750</strong> bajo el concepto de 'compra de bebidas'.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Comprobante físico de pago que justifique el egreso de <strong>$387,750</strong> por 'compra de bebidas'.</li><li>Sistema de stock o nómina para validar caída del 85% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de la salida de <strong>$387,750</strong> por 'compra de bebidas'?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Curapaligue</strong> | 🔴
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$1,133,003</strong> | 🎯 Score: 45
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: ALTO</li>
+          <li><strong>Pico</strong> inusual en Gastos Operativos de <strong>$1,234,980</strong> bajo el concepto de 'PAGO DE ALQUILER'.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Comprobante físico de pago que justifique el egreso de <strong>$1,234,980</strong> por 'PAGO DE ALQUILER'.</li><li>Sistema de stock o nómina para validar caída del 47% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de la salida de <strong>$1,234,980</strong> por 'PAGO DE ALQUILER'?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Ayacucho</strong> | 🟡
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$0</strong> | 🎯 Score: 35
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: MEDIO</li>
+          <li>Desvío crítico en Gastos de tienda disminuido en 23% vs histórico.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Libro de caja física y facturas de la semana para auditar egresos directos.</li><li>Sistema de stock o nómina para validar caída del 23% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de caja de todos los egresos manuales de la semana?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Paternal</strong> | 🟡
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$0</strong> | 🎯 Score: 25
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: MEDIO</li>
+          <li>Desvío crítico en Gastos de tienda disminuido en 41% vs histórico.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Libro de caja física y facturas de la semana para auditar egresos directos.</li><li>Sistema de stock o nómina para validar caída del 41% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de caja de todos los egresos manuales de la semana?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Munro</strong> | 🟡
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$1,335,808</strong> | 🎯 Score: 20
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: MEDIO</li>
+          <li><strong>Pico</strong> inusual en Gastos Operativos de <strong>$2,710,720</strong> bajo el concepto de 'alquiler raul'.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Comprobante físico de pago que justifique el egreso de <strong>$2,710,720</strong> por 'alquiler raul'.</li><li>Reporte de rendición de caja del encargado para buscar gastos no declarados.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender el motivo de los desvíos financieros registrados en caja esta semana."</li><li>"¿Tienen los comprobantes de la salida de <strong>$2,710,720</strong> por 'alquiler raul'?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Burzaco</strong> | 🔴
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$7,362,652</strong> | 🎯 Score: 120
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: ALTO</li>
+          <li>Desvío crítico en Gastos de tienda excedido en 80% vs histórico.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Comprobante físico de pago que justifique el egreso de <strong>$3,756,838</strong> por 'Saldo 08 al 14/06'.</li><li>Sistema de stock o nómina para validar exceso del 80% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de la salida de <strong>$3,756,838</strong> por 'Saldo 08 al 14/06'?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Florencio Varela</strong> | 🔴
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$150,517</strong> | 🎯 Score: 90
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: ALTO</li>
+          <li>Desvío crítico en Gastos de tienda excedido en 165% vs histórico.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Comprobante físico de pago que justifique el egreso de <strong>$35,500</strong> por '<strong>Cajas</strong> de pizzas, fondos y bolsas camisetas'.</li><li>Sistema de stock o nómina para validar exceso del 165% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de la salida de <strong>$35,500</strong> por '<strong>Cajas</strong> de pizzas, fondos y bolsas camisetas'?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>LP8</strong> | 🔴
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$469,563</strong> | 🎯 Score: 85
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: ALTO</li>
+          <li><strong>Pico</strong> inusual en Gastos Operativos de <strong>$129,000</strong> bajo el concepto de 'Bebidas'.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Comprobante físico de pago que justifique el egreso de <strong>$129,000</strong> por 'Bebidas'.</li><li>Sistema de stock o nómina para validar exceso del 386% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de la salida de <strong>$129,000</strong> por 'Bebidas'?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Quilmes 2</strong> | 🔴
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$78,177</strong> | 🎯 Score: 70
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: ALTO</li>
+          <li><strong>Pico</strong> inusual en Gastos Operativos de <strong>$70,500</strong> bajo el concepto de 'medialumsas'.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Comprobante físico de pago que justifique el egreso de <strong>$70,500</strong> por 'medialumsas'.</li><li>Sistema de stock o nómina para validar caída del 81% en Gastos de personal/operativos.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de personal/operativos."</li><li>"¿Tienen los comprobantes de la salida de <strong>$70,500</strong> por 'medialumsas'?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Lacroze</strong> | 🔴
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$114,784</strong> | 🎯 Score: 65
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: ALTO</li>
+          <li><strong>Pico</strong> inusual en Gastos Operativos de <strong>$37,000</strong> bajo el concepto de '<strong>CHINO</strong> Y <strong>FIAMBRE</strong>'.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Comprobante físico de pago que justifique el egreso de <strong>$37,000</strong> por '<strong>CHINO</strong> Y <strong>FIAMBRE</strong>'.</li><li>Sistema de stock o nómina para validar caída del 75% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de la salida de <strong>$37,000</strong> por '<strong>CHINO</strong> Y <strong>FIAMBRE</strong>'?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Hurlingham</strong> | 🟡
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$402,036</strong> | 🎯 Score: 30
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: MEDIO</li>
+          <li><strong>Pico</strong> inusual en Gastos Operativos de <strong>$487,750</strong> bajo el concepto de 'COCA'.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Comprobante físico de pago que justifique el egreso de <strong>$487,750</strong> por 'COCA'.</li><li>Sistema de stock o nómina para validar caída del 36% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de la salida de <strong>$487,750</strong> por 'COCA'?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>San Martin</strong> | 🟡
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$0</strong> | 🎯 Score: 25
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: MEDIO</li>
+          <li>Desvío crítico en Gastos de tienda disminuido en 57% vs histórico.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Libro de caja física y facturas de la semana para auditar egresos directos.</li><li>Sistema de stock o nómina para validar caída del 57% en Gastos de tienda.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender a qué se debe la variación crítica en Gastos de tienda."</li><li>"¿Tienen los comprobantes de caja de todos los egresos manuales de la semana?"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b; padding: 16px; margin-bottom: 12px; text-align: left;">
+      <div style="font-weight: 800; color: #f3f4f6; font-size: 14px; line-height: 1.2; margin-bottom: 4px;">
+        🏪 <strong>Belgrano</strong> | 🟡
+      </div>
+      <div style="color: #94a3b8; font-size: 12px; margin-bottom: 10px;">
+        💰 Capital en Riesgo: <strong>$913,155</strong> | 🎯 Score: 20
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #ef4444; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">🚨 GRAVEDAD Y CONTEXTO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Nivel de Gravedad: MEDIO</li>
+          <li><strong>Pico</strong> inusual en Gastos Operativos de <strong>$900,000</strong> bajo el concepto de '<strong>Resto</strong> alquiler Junio'.</li>
+        </ul>
+      </div>
+      
+      <div style="margin-bottom: 10px;">
+        <span style="color: #f59e0b; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">👀 QUÉ VERIFICAR EN LA TIENDA</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>Comprobante físico de pago que justifique el egreso de <strong>$900,000</strong> por '<strong>Resto</strong> alquiler Junio'.</li><li>Reporte de rendición de caja del encargado para buscar gastos no declarados.</li>
+        </ul>
+      </div>
+      
+      <div>
+        <span style="color: #3b82f6; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">💬 QUÉ CONVERSAR CON EL EQUIPO</span>
+        <ul style="margin: 4px 0 0 16px; padding: 0; color: #cbd5e1; font-size: 12px; line-height: 1.4;">
+          <li>"Quiero entender el motivo de los desvíos financieros registrados en caja esta semana."</li><li>"¿Tienen los comprobantes de la salida de <strong>$900,000</strong> por '<strong>Resto</strong> alquiler Junio'?"</li>
+        </ul>
+      </div>
+    </div>
+            </div>
+
+  <!-- ─── TIENDAS POR PRIORIDAD ─── -->
+  
+        <div class="section-container">
+          <!-- Header de Sección -->
+          <div class="section-header">
+            <div class="section-title-wrapper">
+              <span class="section-icon">🏢</span>
+              <h2 class="section-title">TIENDAS PROPIAS</h2>
+              <span class="section-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+                Fuga de Caja Central
+              </span>
+            </div>
+            <div class="section-alert-count">
+              6 alerta(s)
+            </div>
+          </div>
+          
+          <!-- Resumen Ejecutivo -->
+          <div class="section-summary" style="border-left: 3px solid #ef4444;">
+            <strong style="color:#ef4444;">Resumen Ejecutivo:</strong>
+            <span>Top 5 Fugas Propias representan $9,675,675 en riesgo inmediato.</span>
+          </div>
+
+          
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Caseros</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $139,321
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>50</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 69% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 125% vs promedio histórico (Último registro: 24-Junio).</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Bolivar CABA</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $3,952,521
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>45</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 162% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,294,000 en categoría 'Varios' (expensas) el 26-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">B. Mitre</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $372,023
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>35</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 35% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 100% vs promedio histórico (Último registro: 26-Junio).</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Ecuador</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>35</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 37% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 94% vs promedio histórico (Último registro: 24-Junio).</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">BERNAL</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $3,203,669
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>30</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 30% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $3,263,648 en categoría 'Varios' (ALQUILER) el 10-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Triunvirato</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $2,008,142
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>30</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 38% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,890,000 en categoría 'Varios' (PAGO ALQUILER MES JUNIO 2026) el 12-Junio.</div>
+      </div>
+    </div>
+        </div>
+        <div class="section-container">
+          <!-- Header de Sección -->
+          <div class="section-header">
+            <div class="section-title-wrapper">
+              <span class="section-icon">🏪</span>
+              <h2 class="section-title">TIENDAS COFO</h2>
+              <span class="section-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+                Fuga de Caja Mixta
+              </span>
+            </div>
+            <div class="section-alert-count">
+              8 alerta(s)
+            </div>
+          </div>
+          
+          <!-- Resumen Ejecutivo -->
+          <div class="section-summary" style="border-left: 3px solid #f59e0b;">
+            <strong style="color:#f59e0b;">Resumen Ejecutivo:</strong>
+            <span>Top 5 Fugas COFO representan $11,110,819 en riesgo inmediato.</span>
+          </div>
+
+          
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Calasanz</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $3,669,727
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>90</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 74% vs promedio histórico (Último registro: 25-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 92% vs promedio histórico (Último registro: 24-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,418,808 en categoría 'Varios' (PAGO DE ALQUILER MES DE JUNIO) el 10-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,000,000 en categoría 'Varios' (Franquero) el 25-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">LP2</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $4,618,486
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>85</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 129% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,000,000 en categoría 'Varios' (Pago Alquiler junio 2026) el 24-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $570,240 en categoría 'Varios' (Compra de tequeños consumo hasta el viernes 03-07) el 19-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,400,000 en categoría 'Varios' (Franquero) el 11-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Urquiza</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $45,279
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>50</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 75% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 76% vs promedio histórico (Último registro: 10-Junio).</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Beiro</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $308,516
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>45</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 85% vs promedio histórico (Último registro: 24-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $387,750 en categoría 'Varios' (compra de bebidas) el 18-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Curapaligue</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $1,133,003
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>45</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 47% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,234,980 en categoría 'Varios' (PAGO DE ALQUILER) el 8-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Ayacucho</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>35</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 23% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 95% vs promedio histórico (Último registro: 22-Junio).</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Paternal</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>25</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 41% vs promedio histórico (Último registro: 26-Junio).</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Munro</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $1,335,808
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>20</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,710,720 en categoría 'Varios' (alquiler raul) el 11-Junio.</div>
+      </div>
+    </div>
+        </div>
+        <div class="section-container">
+          <!-- Header de Sección -->
+          <div class="section-header">
+            <div class="section-title-wrapper">
+              <span class="section-icon">🤝</span>
+              <h2 class="section-title">FRANQUICIAS</h2>
+              <span class="section-badge" style="background:#a78bfa18; color:#a78bfa; border:1px solid #a78bfa24;">
+                Destrucción de Margen y Daño de Marca
+              </span>
+            </div>
+            <div class="section-alert-count">
+              8 alerta(s)
+            </div>
+          </div>
+          
+          <!-- Resumen Ejecutivo -->
+          <div class="section-summary" style="border-left: 3px solid #a78bfa;">
+            <strong style="color:#a78bfa;">Resumen Ejecutivo:</strong>
+            <span>Top 5 Desvíos Franquicias representan $9,490,884 en riesgo inmediato.</span>
+          </div>
+
+          
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Burzaco</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $7,362,652
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>120</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 80% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 94% vs promedio histórico (Último registro: 22-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Impuestos y Cargas Fiscales excedida en 33% vs promedio histórico (Último registro: 22-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $3,756,838 en categoría 'Varios' (Saldo 08 al 14/06) el 22-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,792,187 en categoría 'Varios' (saldo semana 01 al 07/06) el 16-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,608,320 en categoría 'Varios' (saldo semana 25 al 31/05) el 8-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Florencio Varela</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $150,517
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>90</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 165% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 76% vs promedio histórico (Último registro: 22-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $35,500 en categoría 'Varios' (Cajas de pizzas, fondos y bolsas camisetas) el 24-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $32,000 en categoría 'Varios' (Papelera / servilletas y bolsas camiseta) el 8-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">LP8</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $469,563
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>85</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 386% vs promedio histórico (Último registro: 25-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $129,000 en categoría 'Varios' (Bebidas) el 17-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $132,400 en categoría 'Varios' (Bebidas) el 25-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $112,900 en categoría 'Varios' (Bebidas) el 13-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Quilmes 2</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $78,177
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>70</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 81% vs promedio histórico (Último registro: 15-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 89% vs promedio histórico (Último registro: 8-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $70,500 en categoría 'Varios' (medialumsas) el 8-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Lacroze</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $114,784
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>65</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 75% vs promedio histórico (Último registro: 23-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $37,000 en categoría 'Varios' (CHINO Y FIAMBRE) el 12-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $37,800 en categoría 'Varios' (comida de los chicos) el 20-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Hurlingham</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $402,036
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>30</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 36% vs promedio histórico (Último registro: 25-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $487,750 en categoría 'Varios' (COCA) el 16-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">San Martin</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>25</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 57% vs promedio histórico (Último registro: 25-Junio).</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">Belgrano</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $913,155
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>20</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $900,000 en categoría 'Varios' (Resto alquiler Junio) el 11-Junio.</div>
+      </div>
+    </div>
+        </div>
+
+  <!-- ─── RUTA DE AUDITORÍA ─── -->
+  
+        <div class="section-container">
+          <div class="section-header">
+            <div class="section-title-wrapper">
+              <span class="section-icon">🗺️</span>
+              <h2 class="section-title">Ruta de Auditoría Sugerida</h2>
+            </div>
+          </div>
+          <p class="section-description">
+            Orden de visita optimizado por corredor geográfico y gravedad financiera para el top de tiendas críticas seleccionadas.
+          </p>
+          
+                <div style="color:#64748b; font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin:16px 0 8px 4px; text-align:left;">
+                  📍 Corredor: Buenos Aires
+                </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          1
+        </span>Calasanz</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $3,669,727
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>90</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 74% vs promedio histórico (Último registro: 25-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 92% vs promedio histórico (Último registro: 24-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,418,808 en categoría 'Varios' (PAGO DE ALQUILER MES DE JUNIO) el 10-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,000,000 en categoría 'Varios' (Franquero) el 25-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          2
+        </span>LP2</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $4,618,486
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>85</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 129% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,000,000 en categoría 'Varios' (Pago Alquiler junio 2026) el 24-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $570,240 en categoría 'Varios' (Compra de tequeños consumo hasta el viernes 03-07) el 19-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,400,000 en categoría 'Varios' (Franquero) el 11-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          3
+        </span>Caseros</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $139,321
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>50</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 69% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 125% vs promedio histórico (Último registro: 24-Junio).</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          4
+        </span>Urquiza</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $45,279
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>50</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 75% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 76% vs promedio histórico (Último registro: 10-Junio).</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          5
+        </span>Bolivar CABA</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $3,952,521
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>45</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 162% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,294,000 en categoría 'Varios' (expensas) el 26-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          6
+        </span>Beiro</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $308,516
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>45</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 85% vs promedio histórico (Último registro: 24-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $387,750 en categoría 'Varios' (compra de bebidas) el 18-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          7
+        </span>Curapaligue</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $1,133,003
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>45</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 47% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,234,980 en categoría 'Varios' (PAGO DE ALQUILER) el 8-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          8
+        </span>B. Mitre</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $372,023
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>35</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 35% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 100% vs promedio histórico (Último registro: 26-Junio).</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          9
+        </span>Ecuador</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>35</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 37% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 94% vs promedio histórico (Último registro: 24-Junio).</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          10
+        </span>Ayacucho</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>35</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 23% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 95% vs promedio histórico (Último registro: 22-Junio).</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          11
+        </span>BERNAL</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $3,203,669
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>30</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 30% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $3,263,648 en categoría 'Varios' (ALQUILER) el 10-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          12
+        </span>Triunvirato</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $2,008,142
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>30</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 38% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,890,000 en categoría 'Varios' (PAGO ALQUILER MES JUNIO 2026) el 12-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          13
+        </span>Paternal</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>25</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 41% vs promedio histórico (Último registro: 26-Junio).</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          14
+        </span>Munro</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $1,335,808
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>20</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,710,720 en categoría 'Varios' (alquiler raul) el 11-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          15
+        </span>Burzaco</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $7,362,652
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>120</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 80% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 94% vs promedio histórico (Último registro: 22-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Impuestos y Cargas Fiscales excedida en 33% vs promedio histórico (Último registro: 22-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $3,756,838 en categoría 'Varios' (Saldo 08 al 14/06) el 22-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,792,187 en categoría 'Varios' (saldo semana 01 al 07/06) el 16-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,608,320 en categoría 'Varios' (saldo semana 25 al 31/05) el 8-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          16
+        </span>Florencio Varela</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $150,517
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>90</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 165% vs promedio histórico (Último registro: 26-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 76% vs promedio histórico (Último registro: 22-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $35,500 en categoría 'Varios' (Cajas de pizzas, fondos y bolsas camisetas) el 24-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $32,000 en categoría 'Varios' (Papelera / servilletas y bolsas camiseta) el 8-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          17
+        </span>LP8</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $469,563
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>85</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 386% vs promedio histórico (Último registro: 25-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $129,000 en categoría 'Varios' (Bebidas) el 17-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $132,400 en categoría 'Varios' (Bebidas) el 25-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $112,900 en categoría 'Varios' (Bebidas) el 13-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          18
+        </span>Quilmes 2</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $78,177
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>70</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 81% vs promedio histórico (Último registro: 15-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 89% vs promedio histórico (Último registro: 8-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $70,500 en categoría 'Varios' (medialumsas) el 8-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #ef4444;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          19
+        </span>Lacroze</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $114,784
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#ef444418; color:#ef4444; border:1px solid #ef444424;">
+            ROJO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>65</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 75% vs promedio histórico (Último registro: 23-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $37,000 en categoría 'Varios' (CHINO Y FIAMBRE) el 12-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $37,800 en categoría 'Varios' (comida de los chicos) el 20-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          20
+        </span>Hurlingham</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $402,036
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>30</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 36% vs promedio histórico (Último registro: 25-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $487,750 en categoría 'Varios' (COCA) el 16-Junio.</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          21
+        </span>San Martin</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>25</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 57% vs promedio histórico (Último registro: 25-Junio).</div>
+      </div>
+    </div>
+    <div class="store-card" style="border-left: 4px solid #f59e0b;">
+      <!-- Fila superior: Tienda e Info -->
+      <div class="store-card-header">
+        <div>
+          <div class="store-card-title">
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          22
+        </span>Belgrano</div>
+          <div class="store-card-meta">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $913,155
+    </div>
+        </div>
+        <div class="store-card-right">
+          <span class="store-card-badge" style="background:#f59e0b18; color:#f59e0b; border:1px solid #f59e0b24;">
+            AMARILLO
+          </span>
+          <div class="store-card-score">
+            Score: <strong>20</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div class="store-card-divider"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div class="store-card-findings-label">Hallazgos Forenses</div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $900,000 en categoría 'Varios' (Resto alquiler Junio) el 11-Junio.</div>
+      </div>
+    </div>
+        </div>
+
+  <!-- ─── PAGOS DUPLICADOS ─── -->
+  
+
+  <!-- ─── FOOTER ─── -->
+  <div style="margin-top:36px;padding:16px 0;border-top:1px solid #1f2937;text-align:center;">
+    <div style="color:#64748b;font-size:10px;line-height:1.8;">
+      Este reporte es generado automáticamente por el sistema <strong>TDE Control Tower</strong>.<br>
+      Los datos provienen de la base de datos productiva (read-only) · 27/06/2026 10:47<br>
+      <span style="color:#1f2937;">─────────────────────────────────────</span><br>
+      <em>Para consultas sobre este reporte, contactar al equipo de Data Engineering.</em>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

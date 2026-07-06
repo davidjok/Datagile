@@ -1,0 +1,5448 @@
+{
+  "description": null,
+  "archived": false,
+  "view_count": 132,
+  "collection_position": null,
+  "dashcards": [
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": "2026-05-17T21:04:13.363962Z",
+        "description": null,
+        "archived": false,
+        "view_count": 104,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "timestamptz",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Mes",
+            "lib/original-name": "Mes",
+            "name": "Mes",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Mes",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Mes",
+              {
+                "base-type": "type/DateTimeWithLocalTZ"
+              }
+            ],
+            "effective_type": "type/DateTimeWithLocalTZ",
+            "lib/desired-column-alias": "Mes",
+            "display_name": "Mes",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 5,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/DateTime": {
+                  "earliest": "2025-12-31T23:00:00Z",
+                  "latest": "2026-04-30T22:00:00Z"
+                }
+              }
+            },
+            "base_type": "type/DateTimeWithLocalTZ"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Modelo",
+            "lib/original-name": "Modelo",
+            "name": "Modelo",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Modelo",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Modelo",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Modelo",
+            "display_name": "Modelo",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 6.105263157894737
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Ventas (ARS)",
+            "lib/original-name": "Ventas (ARS)",
+            "name": "Ventas (ARS)",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Ventas (ARS)",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Ventas (ARS)",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Ventas (ARS)",
+            "display_name": "Ventas (ARS)",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 19,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 15500.0,
+                  "q1": 154937731.8175,
+                  "q3": 677256276.595,
+                  "max": 1819565990.9799998,
+                  "sd": 536012199.0963208,
+                  "avg": 526271518.2542104
+                }
+              }
+            },
+            "base_type": "type/Float"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Ratio %",
+            "lib/original-name": "Ratio %",
+            "name": "Ratio %",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Ratio %",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Ratio %",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "Ratio %",
+            "display_name": "Ratio %",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 16,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 0.0,
+                  "q1": 7.35,
+                  "q3": 12.734314575050762,
+                  "max": 32.3,
+                  "sd": 6.604920193328145,
+                  "avg": 11.20526315789474
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 23,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 12,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "[N1] VENTAS POR MODELO — MENSUAL",
+        "document_id": null,
+        "last_used_at": "2026-05-17T21:50:30.935095Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": 116,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-05-17T21:04:13.366014Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "database": 2,
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT\n    DATE_TRUNC('month', fecha)               AS \"Mes\",\n    modelo                                   AS \"Modelo\",\n    SUM(ventas_brutas)                       AS \"Ventas (ARS)\",\n    ROUND(\n        (SUM(gastos_total) / NULLIF(SUM(ventas_brutas), 0) * 100)::numeric,\n    1)                                       AS \"Ratio %\"\nFROM v_kpis_diarios\nWHERE 1=1\n  [[AND fecha >= {{fecha_desde}}]]\n  [[AND fecha <= {{fecha_hasta}}]]\n  [[AND modelo = {{modelo}}]]\n  [[AND sucursal = {{sucursal}}]]\nGROUP BY DATE_TRUNC('month', fecha), modelo\nORDER BY DATE_TRUNC('month', fecha), modelo;",
+              "template-tags": {
+                "fecha_desde": {
+                  "type": "date",
+                  "display-name": "Fecha Desde",
+                  "name": "fecha_desde",
+                  "id": "50ea5a0a-ef34-4642-ae76-594729475d6a",
+                  "widget-type": "date/single"
+                },
+                "fecha_hasta": {
+                  "type": "date",
+                  "display-name": "Fecha Hasta",
+                  "name": "fecha_hasta",
+                  "id": "cc30a94a-945f-471c-bf90-0076b7ecfe3a",
+                  "widget-type": "date/single"
+                },
+                "modelo": {
+                  "display-name": "Modelo",
+                  "type": "text",
+                  "name": "modelo",
+                  "id": "cf1891ab-1977-41cf-85e2-fef3e32ab66b",
+                  "widget-type": "category"
+                },
+                "sucursal": {
+                  "display-name": "Sucursal",
+                  "type": "text",
+                  "name": "sucursal",
+                  "id": "00e41aad-1c53-4f58-a92f-d15282761896",
+                  "widget-type": "category"
+                }
+              }
+            }
+          ]
+        },
+        "dimension_mappings": null,
+        "id": 235,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "display": "bar",
+        "archived_directly": false,
+        "entity_id": "MhhuaxLaCa9RiGsj4HAag",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.show_goal": false,
+          "table.cell_column": "Ventas (ARS)",
+          "graph.series_order_dimension": "Modelo",
+          "graph.metrics": [
+            "Ventas (ARS)",
+            "Ratio %"
+          ],
+          "graph.label_value_formatting": "auto",
+          "graph.series_order": [
+            {
+              "key": "COFO",
+              "color": "#F2A86F",
+              "enabled": true,
+              "name": "COFO"
+            },
+            {
+              "key": "FRANQUICIA",
+              "color": "#7172AD",
+              "enabled": true,
+              "name": "FRANQUICIA"
+            },
+            {
+              "key": "PROPIA",
+              "color": "#98D9D9",
+              "enabled": true,
+              "name": "PROPIA"
+            },
+            {
+              "name": "TEST",
+              "enabled": false,
+              "color": "#A989C5",
+              "key": "TEST"
+            }
+          ],
+          "table.pivot_column": "Mes",
+          "graph.x_axis.scale": "timeseries",
+          "graph.dimensions": [
+            "Mes",
+            "Modelo"
+          ],
+          "stackable.stack_type": "stacked",
+          "graph.split_panels": false
+        },
+        "metabase_version": "v0.60.4.4 (65c9d32)",
+        "parameters": [
+          {
+            "id": "50ea5a0a-ef34-4642-ae76-594729475d6a",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_desde"
+              ]
+            ],
+            "name": "Fecha Desde",
+            "slug": "fecha_desde",
+            "isMultiSelect": false
+          },
+          {
+            "id": "cc30a94a-945f-471c-bf90-0076b7ecfe3a",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_hasta"
+              ]
+            ],
+            "name": "Fecha Hasta",
+            "slug": "fecha_hasta",
+            "isMultiSelect": false
+          },
+          {
+            "id": "cf1891ab-1977-41cf-85e2-fef3e32ab66b",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "modelo"
+              ]
+            ],
+            "name": "Modelo",
+            "slug": "modelo",
+            "isMultiSelect": false
+          },
+          {
+            "id": "00e41aad-1c53-4f58-a92f-d15282761896",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "sucursal"
+              ]
+            ],
+            "name": "Sucursal",
+            "slug": "sucursal",
+            "isMultiSelect": false
+          }
+        ],
+        "dashboard_id": null,
+        "created_at": "2026-05-16T19:41:13.288242Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-05-17T21:48:34.13772Z",
+      "col": 0,
+      "id": 245,
+      "parameter_mappings": [
+        {
+          "parameter_id": "80406a79",
+          "card_id": 235,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_desde"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "76a25608",
+          "card_id": 235,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_hasta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "14de3ae3",
+          "card_id": 235,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "modelo"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "521c8398",
+          "card_id": 235,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "sucursal"
+            ]
+          ]
+        }
+      ],
+      "card_id": 235,
+      "entity_id": "gww6okfz7wqujBzE4yQz6",
+      "visualization_settings": {
+        "click_behavior": {
+          "type": "crossfilter",
+          "parameterMapping": {
+            "14de3ae3": {
+              "source": {
+                "type": "column",
+                "id": "Modelo",
+                "name": "Modelo"
+              },
+              "target": {
+                "type": "parameter",
+                "id": "14de3ae3"
+              },
+              "id": "14de3ae3"
+            }
+          }
+        }
+      },
+      "size_y": 7,
+      "dashboard_id": 78,
+      "created_at": "2026-05-16T21:03:30.288665Z",
+      "row": 0
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": "2026-05-17T21:04:23.916755Z",
+        "description": null,
+        "archived": false,
+        "view_count": 101,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Sucursal",
+            "lib/original-name": "Sucursal",
+            "name": "Sucursal",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Sucursal",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Sucursal",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Sucursal",
+            "display_name": "Sucursal",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 43,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 8.720930232558139
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Modelo",
+            "lib/original-name": "Modelo",
+            "name": "Modelo",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Modelo",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Modelo",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Modelo",
+            "display_name": "Modelo",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 8.093023255813954
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Supervisor",
+            "lib/original-name": "Supervisor",
+            "name": "Supervisor",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Supervisor",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Supervisor",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Supervisor",
+            "display_name": "Supervisor",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 5,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 6.3023255813953485
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Provincia",
+            "lib/original-name": "Provincia",
+            "name": "Provincia",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Provincia",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Provincia",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Provincia",
+            "display_name": "Provincia",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 10.976744186046512
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Ventas $ (ARS)",
+            "lib/original-name": "Ventas $ (ARS)",
+            "name": "Ventas $ (ARS)",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Ventas $ (ARS)",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Ventas $ (ARS)",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Ventas $ (ARS)",
+            "display_name": "Ventas $ (ARS)",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 43,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 272600.0,
+                  "q1": 81022997.3725,
+                  "q3": 327770035.885,
+                  "max": 1356480499.7,
+                  "sd": 229633746.8061536,
+                  "avg": 232538577.8332558
+                }
+              }
+            },
+            "base_type": "type/Float"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Gastos $ (ARS)",
+            "lib/original-name": "Gastos $ (ARS)",
+            "name": "Gastos $ (ARS)",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Gastos $ (ARS)",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Gastos $ (ARS)",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Gastos $ (ARS)",
+            "display_name": "Gastos $ (ARS)",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 38,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 0.0,
+                  "q1": 255197.5,
+                  "q3": 36588307.5,
+                  "max": 121395008.94000001,
+                  "sd": 28488362.29205297,
+                  "avg": 22943724.76046512
+                }
+              }
+            },
+            "base_type": "type/Float"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Ratio %",
+            "lib/original-name": "Ratio %",
+            "name": "Ratio %",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Ratio %",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Ratio %",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "Ratio %",
+            "display_name": "Ratio %",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 36,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 0.0,
+                  "q1": 0.875,
+                  "q3": 13.725000000000001,
+                  "max": 38.7,
+                  "sd": 8.732810040707829,
+                  "avg": 8.23953488372093
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Semáforo",
+            "lib/original-name": "Semáforo",
+            "name": "Semáforo",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Semáforo",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Semáforo",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Semáforo",
+            "display_name": "Semáforo",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 3,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.7906976744186047,
+                  "average-length": 3.1627906976744184
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Neto Estimado $",
+            "lib/original-name": "Neto Estimado $",
+            "name": "Neto Estimado $",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Neto Estimado $",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Neto Estimado $",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Neto Estimado $",
+            "display_name": "Neto Estimado $",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 43,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 258600.0,
+                  "q1": 79891897.645,
+                  "q3": 312581950.3024999,
+                  "max": 1332816333.7,
+                  "sd": 219208917.22060284,
+                  "avg": 209594853.07279068
+                }
+              }
+            },
+            "base_type": "type/Float"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 23,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 12,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Focos de Incendio: ¿Qué sucursales superan el 25% de ratio de gasto?",
+        "document_id": null,
+        "last_used_at": "2026-05-17T21:50:30.935095Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": 116,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-05-17T21:04:23.919134Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "database": 2,
+          "stages": [
+            {
+              "native": "SELECT\n    k.sucursal                               AS \"Sucursal\",\n    k.modelo                                 AS \"Modelo\",\n    k.supervisor                             AS \"Supervisor\",\n    COALESCE(k.provincia, '—')               AS \"Provincia\",\n    SUM(k.ventas_brutas)                     AS \"Ventas $ (ARS)\",\n    SUM(k.gastos_total)                      AS \"Gastos $ (ARS)\",\n    ROUND(\n        (SUM(k.gastos_total) / NULLIF(SUM(k.ventas_brutas), 0) * 100)::numeric,\n    1)                                       AS \"Ratio %\",\n    CASE\n        WHEN SUM(k.gastos_total) / NULLIF(SUM(k.ventas_brutas), 0) > 0.25 THEN 'Riesgo'\n        WHEN SUM(k.gastos_total) / NULLIF(SUM(k.ventas_brutas), 0) > 0.15 THEN 'Atención'\n        ELSE 'OK'\n    END                                      AS \"Semáforo\",\n    SUM(k.neto_estimado)                     AS \"Neto Estimado $\"\nFROM v_kpis_diarios k\nWHERE 1=1\n  [[AND k.fecha >= {{fecha_desde}}]]\n  [[AND k.fecha <= {{fecha_hasta}}]]\n  [[AND k.modelo = {{modelo}}]]\n  [[AND k.sucursal = {{sucursal}}]]\nGROUP BY k.sucursal, k.modelo, k.supervisor, k.provincia\nORDER BY \"Ratio %\" DESC;",
+              "lib/type": "mbql.stage/native",
+              "template-tags": {
+                "fecha_desde": {
+                  "type": "date",
+                  "display-name": "Fecha Desde",
+                  "name": "fecha_desde",
+                  "id": "f267cf17-f0c9-40b2-8a98-8cc9bdc2ffa0",
+                  "widget-type": "date/single"
+                },
+                "fecha_hasta": {
+                  "type": "date",
+                  "display-name": "Fecha Hasta",
+                  "name": "fecha_hasta",
+                  "id": "b166e876-b830-474f-a6ea-e83f5fc7302a",
+                  "widget-type": "date/single"
+                },
+                "modelo": {
+                  "display-name": "Modelo",
+                  "type": "text",
+                  "name": "modelo",
+                  "id": "f6d34d31-ef74-456c-ba4d-d3c21caf8458",
+                  "widget-type": "category"
+                },
+                "sucursal": {
+                  "display-name": "Sucursal",
+                  "type": "text",
+                  "name": "sucursal",
+                  "id": "afdbaa40-4d8b-4b9d-9674-64db3501decb",
+                  "widget-type": "category"
+                }
+              }
+            }
+          ]
+        },
+        "dimension_mappings": null,
+        "id": 236,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "display": "table",
+        "archived_directly": false,
+        "entity_id": "OYwOaYQZjxkzNhRSctgGi",
+        "collection_preview": true,
+        "visualization_settings": {
+          "table.pivot_column": "Semáforo",
+          "table.cell_column": "Ventas $ (ARS)",
+          "table.columns": [
+            {
+              "name": "Sucursal",
+              "enabled": true
+            },
+            {
+              "name": "Modelo",
+              "enabled": true
+            },
+            {
+              "name": "Supervisor",
+              "enabled": false
+            },
+            {
+              "name": "Provincia",
+              "enabled": false
+            },
+            {
+              "name": "Ventas $ (ARS)",
+              "enabled": true
+            },
+            {
+              "name": "Gastos $ (ARS)",
+              "enabled": true
+            },
+            {
+              "name": "Ratio %",
+              "enabled": true
+            },
+            {
+              "name": "Semáforo",
+              "enabled": true
+            },
+            {
+              "name": "Neto Estimado $",
+              "enabled": true
+            }
+          ],
+          "table.column_formatting": [
+            {
+              "columns": [
+                "Semáforo"
+              ],
+              "type": "single",
+              "operator": "=",
+              "value": "OK",
+              "color": "#88BF4D",
+              "highlight_row": true
+            },
+            {
+              "columns": [
+                "Semáforo"
+              ],
+              "type": "single",
+              "operator": "=",
+              "value": "Atención",
+              "color": "#F9D45C",
+              "highlight_row": true
+            },
+            {
+              "columns": [
+                "Semáforo"
+              ],
+              "type": "single",
+              "operator": "=",
+              "value": "Riesgo",
+              "color": "#EF8C8C",
+              "highlight_row": true
+            }
+          ],
+          "column_settings": {
+            "[\"name\",\"Ratio %\"]": {
+              "show_mini_bar": true,
+              "column_title": "% Gasto sobre Venta"
+            }
+          }
+        },
+        "metabase_version": "v0.60.4.4 (65c9d32)",
+        "parameters": [
+          {
+            "id": "f267cf17-f0c9-40b2-8a98-8cc9bdc2ffa0",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_desde"
+              ]
+            ],
+            "name": "Fecha Desde",
+            "slug": "fecha_desde",
+            "isMultiSelect": false
+          },
+          {
+            "id": "b166e876-b830-474f-a6ea-e83f5fc7302a",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_hasta"
+              ]
+            ],
+            "name": "Fecha Hasta",
+            "slug": "fecha_hasta",
+            "isMultiSelect": false
+          },
+          {
+            "id": "f6d34d31-ef74-456c-ba4d-d3c21caf8458",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "modelo"
+              ]
+            ],
+            "name": "Modelo",
+            "slug": "modelo",
+            "isMultiSelect": false
+          },
+          {
+            "id": "afdbaa40-4d8b-4b9d-9674-64db3501decb",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "sucursal"
+              ]
+            ],
+            "name": "Sucursal",
+            "slug": "sucursal",
+            "isMultiSelect": false
+          }
+        ],
+        "dashboard_id": null,
+        "created_at": "2026-05-16T19:52:02.393664Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-05-17T21:49:42.981687Z",
+      "col": 0,
+      "id": 246,
+      "parameter_mappings": [
+        {
+          "parameter_id": "80406a79",
+          "card_id": 236,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_desde"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "76a25608",
+          "card_id": 236,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_hasta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "14de3ae3",
+          "card_id": 236,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "modelo"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "521c8398",
+          "card_id": 236,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "sucursal"
+            ]
+          ]
+        }
+      ],
+      "card_id": 236,
+      "entity_id": "w4Em7jPmtvzOlqLr_5aAh",
+      "visualization_settings": {
+        "click_behavior": {
+          "type": "crossfilter",
+          "parameterMapping": {
+            "521c8398": {
+              "source": {
+                "type": "column",
+                "id": "Sucursal",
+                "name": "Sucursal"
+              },
+              "target": {
+                "type": "parameter",
+                "id": "521c8398"
+              },
+              "id": "521c8398"
+            }
+          }
+        }
+      },
+      "size_y": 9,
+      "dashboard_id": 78,
+      "created_at": "2026-05-16T21:03:30.288665Z",
+      "row": 7
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": "2026-05-17T21:04:23.973397Z",
+        "description": null,
+        "archived": false,
+        "view_count": 93,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Fecha",
+            "lib/original-name": "Fecha",
+            "name": "Fecha",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Fecha",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Fecha",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Fecha",
+            "display_name": "Fecha",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 124,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 11.0
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Sucursal",
+            "lib/original-name": "Sucursal",
+            "name": "Sucursal",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Sucursal",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Sucursal",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Sucursal",
+            "display_name": "Sucursal",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 33,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 7.8695
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Modelo",
+            "lib/original-name": "Modelo",
+            "name": "Modelo",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Modelo",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Modelo",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Modelo",
+            "display_name": "Modelo",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 3,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 6.842
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Descripción",
+            "lib/original-name": "Descripción",
+            "name": "Descripción",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Descripción",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Descripción",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Descripción",
+            "display_name": "Descripción",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 1119,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 27.828
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Categoría NIIF",
+            "lib/original-name": "Categoría NIIF",
+            "name": "Categoría NIIF",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Categoría NIIF",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Categoría NIIF",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Categoría NIIF",
+            "display_name": "Categoría NIIF",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 8,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 18.083
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Tipo",
+            "lib/original-name": "Tipo",
+            "name": "Tipo",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Tipo",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Tipo",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Tipo",
+            "display_name": "Tipo",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 20,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 22.146
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Monto $ (ARS)",
+            "lib/original-name": "Monto $ (ARS)",
+            "name": "Monto $ (ARS)",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Monto $ (ARS)",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Monto $ (ARS)",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Monto $ (ARS)",
+            "display_name": "Monto $ (ARS)",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 987,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 30000.0,
+                  "q1": 57497.006867079064,
+                  "q3": 300058.5661642417,
+                  "max": 6968000.0,
+                  "sd": 475213.62262320623,
+                  "avg": 291191.85122
+                }
+              }
+            },
+            "base_type": "type/Float"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Clasificación",
+            "lib/original-name": "Clasificación",
+            "name": "Clasificación",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Clasificación",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Clasificación",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Clasificación",
+            "display_name": "Clasificación",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 3,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 8.527
+                }
+              }
+            },
+            "base_type": "type/Text"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 23,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 12,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "[N3] DETALLE FORENSE — TICKET A TICKET",
+        "document_id": null,
+        "last_used_at": "2026-05-17T21:50:30.935095Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": 64,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-05-17T21:04:23.975436Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "database": 2,
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT\n    TO_CHAR(fecha, 'DD Mon YYYY')            AS \"Fecha\",\n    sucursal                                 AS \"Sucursal\",\n    COALESCE(modelo, 'SIN MODELO')           AS \"Modelo\",\n    descripcion                              AS \"Descripción\",\n    COALESCE(categoria_niif_1, '—')          AS \"Categoría NIIF\",\n    COALESCE(categoria_niif_2, '—')          AS \"Tipo\",\n    monto                                    AS \"Monto $ (ARS)\",\n    CASE\n        WHEN PERCENT_RANK() OVER (PARTITION BY sucursal ORDER BY monto) >= 0.80 THEN '🔴 Riesgo'\n        WHEN PERCENT_RANK() OVER (PARTITION BY sucursal ORDER BY monto) >= 0.60 THEN '🟡 Atención'\n        ELSE '🟢 OK'\n    END                                      AS \"Clasificación\"\nFROM v_gastos_niif\nWHERE 1=1\n  [[AND fecha >= {{fecha_desde}}]]\n  [[AND fecha <= {{fecha_hasta}}]]\n  [[AND modelo = {{modelo}}]]\n  [[AND sucursal = {{sucursal}}]]\nORDER BY monto DESC\nLIMIT 2000;",
+              "template-tags": {
+                "fecha_desde": {
+                  "id": "4446d8d5-e46f-489c-8ac0-c55725b69b57",
+                  "display-name": "Fecha Desde",
+                  "type": "date",
+                  "name": "fecha_desde",
+                  "widget-type": "date/single"
+                },
+                "fecha_hasta": {
+                  "id": "38aaa7e6-24d4-4e42-8285-3b07d69ed0ad",
+                  "display-name": "Fecha Hasta",
+                  "type": "date",
+                  "name": "fecha_hasta",
+                  "widget-type": "date/single"
+                },
+                "modelo": {
+                  "display-name": "Modelo",
+                  "id": "a8871332-d85d-44d0-8506-9b2ef58035a3",
+                  "type": "text",
+                  "name": "modelo",
+                  "widget-type": "category"
+                },
+                "sucursal": {
+                  "display-name": "Sucursal",
+                  "id": "117a5cd8-fb7c-4b89-8bc3-555d14e2ecd8",
+                  "type": "text",
+                  "name": "sucursal",
+                  "widget-type": "category"
+                }
+              }
+            }
+          ]
+        },
+        "dimension_mappings": null,
+        "id": 239,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "display": "table",
+        "archived_directly": false,
+        "entity_id": "OOIPCWIXlmAe76hJ9TKuX",
+        "collection_preview": true,
+        "visualization_settings": {
+          "table.pivot_column": "Categoría NIIF",
+          "table.cell_column": "Monto $ (ARS)"
+        },
+        "metabase_version": "v0.60.4.4 (65c9d32)",
+        "parameters": [
+          {
+            "id": "4446d8d5-e46f-489c-8ac0-c55725b69b57",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_desde"
+              ]
+            ],
+            "name": "Fecha Desde",
+            "slug": "fecha_desde",
+            "isMultiSelect": false
+          },
+          {
+            "id": "38aaa7e6-24d4-4e42-8285-3b07d69ed0ad",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_hasta"
+              ]
+            ],
+            "name": "Fecha Hasta",
+            "slug": "fecha_hasta",
+            "isMultiSelect": false
+          },
+          {
+            "id": "a8871332-d85d-44d0-8506-9b2ef58035a3",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "modelo"
+              ]
+            ],
+            "name": "Modelo",
+            "slug": "modelo",
+            "isMultiSelect": false
+          },
+          {
+            "id": "117a5cd8-fb7c-4b89-8bc3-555d14e2ecd8",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "sucursal"
+              ]
+            ],
+            "name": "Sucursal",
+            "slug": "sucursal",
+            "isMultiSelect": false
+          }
+        ],
+        "dashboard_id": null,
+        "created_at": "2026-05-16T20:52:02.378285Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-05-17T20:59:27.834959Z",
+      "col": 0,
+      "id": 247,
+      "parameter_mappings": [
+        {
+          "parameter_id": "80406a79",
+          "card_id": 239,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_desde"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "76a25608",
+          "card_id": 239,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_hasta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "14de3ae3",
+          "card_id": 239,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "modelo"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "521c8398",
+          "card_id": 239,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "sucursal"
+            ]
+          ]
+        }
+      ],
+      "card_id": 239,
+      "entity_id": "fNZximEJZRHspSfvc1iSF",
+      "visualization_settings": {},
+      "size_y": 9,
+      "dashboard_id": 78,
+      "created_at": "2026-05-16T21:03:30.288665Z",
+      "row": 16
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": "2026-05-17T21:04:24.029496Z",
+        "description": null,
+        "archived": false,
+        "view_count": 93,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Fecha",
+            "lib/original-name": "Fecha",
+            "name": "Fecha",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Fecha",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Fecha",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Fecha",
+            "display_name": "Fecha",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 15,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 11.0
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Sucursal",
+            "lib/original-name": "Sucursal",
+            "name": "Sucursal",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Sucursal",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Sucursal",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Sucursal",
+            "display_name": "Sucursal",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 7.733333333333333
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Modelo",
+            "lib/original-name": "Modelo",
+            "name": "Modelo",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Modelo",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Modelo",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Modelo",
+            "display_name": "Modelo",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 3,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 9.066666666666666
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Descripción",
+            "lib/original-name": "Descripción",
+            "name": "Descripción",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Descripción",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Descripción",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Descripción",
+            "display_name": "Descripción",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 13,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 21.466666666666665
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Categoría NIIF",
+            "lib/original-name": "Categoría NIIF",
+            "name": "Categoría NIIF",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Categoría NIIF",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Categoría NIIF",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Categoría NIIF",
+            "display_name": "Categoría NIIF",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 3,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 20.133333333333333
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Tipo",
+            "lib/original-name": "Tipo",
+            "name": "Tipo",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Tipo",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Tipo",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Tipo",
+            "display_name": "Tipo",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 3,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 16.466666666666665
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Monto $ (ARS)",
+            "lib/original-name": "Monto $ (ARS)",
+            "name": "Monto $ (ARS)",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Monto $ (ARS)",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Monto $ (ARS)",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Monto $ (ARS)",
+            "display_name": "Monto $ (ARS)",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 15,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 2966330.0,
+                  "q1": 3082717.7275,
+                  "q3": 3707253.2399999998,
+                  "max": 6968000.0,
+                  "sd": 1016679.8789363337,
+                  "avg": 3640343.3606666666
+                }
+              }
+            },
+            "base_type": "type/Float"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "% del Total",
+            "lib/original-name": "% del Total",
+            "name": "% del Total",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "% del Total",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "% del Total",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "% del Total",
+            "display_name": "% del Total",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 0.5,
+                  "q1": 0.5,
+                  "q3": 0.6261387212474169,
+                  "max": 1.1,
+                  "sd": 0.15976172734359606,
+                  "avg": 0.5866666666666667
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 23,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 12,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "[N3] TOP 15 GASTOS DEL PERÍODO",
+        "document_id": null,
+        "last_used_at": "2026-05-17T21:50:30.935095Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": 35,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-05-17T21:04:24.031818Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "database": 2,
+          "stages": [
+            {
+              "native": "SELECT\n    TO_CHAR(fecha, 'DD Mon YYYY')            AS \"Fecha\",\n    sucursal                                 AS \"Sucursal\",\n    COALESCE(modelo, 'SIN MODELO')           AS \"Modelo\", -- <-- Columna agregada\n    descripcion                              AS \"Descripción\",\n    COALESCE(categoria_niif_1, '—')          AS \"Categoría NIIF\",\n    COALESCE(categoria_niif_2, '—')          AS \"Tipo\",\n    monto                                    AS \"Monto $ (ARS)\",\n    ROUND(\n        (monto / NULLIF(SUM(monto) OVER (), 0) * 100)::numeric,\n    1)                                       AS \"% del Total\"\nFROM v_gastos_niif\nWHERE 1=1\n  [[AND fecha >= {{fecha_desde}}]]\n  [[AND fecha <= {{fecha_hasta}}]]\n  [[AND modelo = {{modelo}}]]\n  [[AND sucursal = {{sucursal}}]]\n  [[AND categoria_niif_1 = {{categoria_niif}}]]\nORDER BY monto DESC\nLIMIT 15;",
+              "lib/type": "mbql.stage/native",
+              "template-tags": {
+                "fecha_desde": {
+                  "type": "date",
+                  "display-name": "Fecha Desde",
+                  "name": "fecha_desde",
+                  "id": "8b2d5bfb-ee8e-4c27-854a-8134fd95c6b1",
+                  "widget-type": "date/single"
+                },
+                "fecha_hasta": {
+                  "type": "date",
+                  "display-name": "Fecha Hasta",
+                  "name": "fecha_hasta",
+                  "id": "fedb77ff-5376-4558-89ca-da7e40aa6f4d",
+                  "widget-type": "date/single"
+                },
+                "modelo": {
+                  "display-name": "Modelo",
+                  "type": "text",
+                  "name": "modelo",
+                  "id": "2541793d-f388-4659-9e2c-1908f997b27a",
+                  "widget-type": "category"
+                },
+                "sucursal": {
+                  "display-name": "Sucursal",
+                  "type": "text",
+                  "name": "sucursal",
+                  "id": "8738de38-6433-4c31-b47a-ac0877406c90",
+                  "widget-type": "category"
+                },
+                "categoria_niif": {
+                  "type": "text",
+                  "name": "categoria_niif",
+                  "id": "acdcb2f7-f9fd-419f-ba71-068aea45728d",
+                  "display-name": "Categoria Niif"
+                }
+              }
+            }
+          ]
+        },
+        "dimension_mappings": null,
+        "id": 238,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "display": "table",
+        "archived_directly": false,
+        "entity_id": "FwKTJeFCg8ubL3cjQtZje",
+        "collection_preview": true,
+        "visualization_settings": {
+          "table.pivot_column": "Categoría NIIF",
+          "table.cell_column": "Monto $ (ARS)"
+        },
+        "metabase_version": "v0.60.4.4 (65c9d32)",
+        "parameters": [
+          {
+            "id": "8b2d5bfb-ee8e-4c27-854a-8134fd95c6b1",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_desde"
+              ]
+            ],
+            "name": "Fecha Desde",
+            "slug": "fecha_desde",
+            "isMultiSelect": false
+          },
+          {
+            "id": "fedb77ff-5376-4558-89ca-da7e40aa6f4d",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_hasta"
+              ]
+            ],
+            "name": "Fecha Hasta",
+            "slug": "fecha_hasta",
+            "isMultiSelect": false
+          },
+          {
+            "id": "2541793d-f388-4659-9e2c-1908f997b27a",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "modelo"
+              ]
+            ],
+            "name": "Modelo",
+            "slug": "modelo",
+            "isMultiSelect": false
+          },
+          {
+            "id": "8738de38-6433-4c31-b47a-ac0877406c90",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "sucursal"
+              ]
+            ],
+            "name": "Sucursal",
+            "slug": "sucursal",
+            "isMultiSelect": false
+          },
+          {
+            "id": "acdcb2f7-f9fd-419f-ba71-068aea45728d",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "categoria_niif"
+              ]
+            ],
+            "name": "Categoria Niif",
+            "slug": "categoria_niif",
+            "isMultiSelect": false
+          }
+        ],
+        "dashboard_id": null,
+        "created_at": "2026-05-16T19:59:24.986728Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-05-17T20:59:27.834959Z",
+      "col": 0,
+      "id": 248,
+      "parameter_mappings": [
+        {
+          "parameter_id": "80406a79",
+          "card_id": 238,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_desde"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "76a25608",
+          "card_id": 238,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_hasta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "14de3ae3",
+          "card_id": 238,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "modelo"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "521c8398",
+          "card_id": 238,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "sucursal"
+            ]
+          ]
+        }
+      ],
+      "card_id": 238,
+      "entity_id": "KObu3LjBHff4lLHDDaG-S",
+      "visualization_settings": {},
+      "size_y": 9,
+      "dashboard_id": 78,
+      "created_at": "2026-05-16T21:03:30.288665Z",
+      "row": 43
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": "2026-05-17T21:04:24.080687Z",
+        "description": null,
+        "archived": false,
+        "view_count": 97,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "timestamptz",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Mes",
+            "lib/original-name": "Mes",
+            "name": "Mes",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Mes",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Mes",
+              {
+                "base-type": "type/DateTimeWithLocalTZ"
+              }
+            ],
+            "effective_type": "type/DateTimeWithLocalTZ",
+            "lib/desired-column-alias": "Mes",
+            "display_name": "Mes",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 5,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/DateTime": {
+                  "earliest": "2025-12-31T23:00:00Z",
+                  "latest": "2026-04-30T22:00:00Z"
+                }
+              }
+            },
+            "base_type": "type/DateTimeWithLocalTZ"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Modelo",
+            "lib/original-name": "Modelo",
+            "name": "Modelo",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Modelo",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Modelo",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Modelo",
+            "display_name": "Modelo",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 6.105263157894737
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Ventas (ARS)",
+            "lib/original-name": "Ventas (ARS)",
+            "name": "Ventas (ARS)",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Ventas (ARS)",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Ventas (ARS)",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Ventas (ARS)",
+            "display_name": "Ventas (ARS)",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 19,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 15500.0,
+                  "q1": 154937731.8175,
+                  "q3": 677256276.595,
+                  "max": 1819565990.9799998,
+                  "sd": 536012199.0963208,
+                  "avg": 526271518.2542104
+                }
+              }
+            },
+            "base_type": "type/Float"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Gastos (ARS)",
+            "lib/original-name": "Gastos (ARS)",
+            "name": "Gastos (ARS)",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Gastos (ARS)",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Gastos (ARS)",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Gastos (ARS)",
+            "display_name": "Gastos (ARS)",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 18,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 0.0,
+                  "q1": 17180144.975,
+                  "q3": 90089351.00500001,
+                  "max": 121953389.38,
+                  "sd": 41955952.571774475,
+                  "avg": 51925271.82631579
+                }
+              }
+            },
+            "base_type": "type/Float"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Neto Estimado (ARS)",
+            "lib/original-name": "Neto Estimado (ARS)",
+            "name": "Neto Estimado (ARS)",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Neto Estimado (ARS)",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Neto Estimado (ARS)",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Neto Estimado (ARS)",
+            "display_name": "Neto Estimado (ARS)",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 19,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 10500.0,
+                  "q1": 136189592.4425,
+                  "q3": 576281234.085,
+                  "max": 1701171589.0999997,
+                  "sd": 498164035.932381,
+                  "avg": 474346246.4278947
+                }
+              }
+            },
+            "base_type": "type/Float"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Margen Neto %",
+            "lib/original-name": "Margen Neto %",
+            "name": "Margen Neto %",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Margen Neto %",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Margen Neto %",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "Margen Neto %",
+            "display_name": "Margen Neto %",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 16,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 67.7,
+                  "q1": 87.26568542494924,
+                  "q3": 92.65,
+                  "max": 100.0,
+                  "sd": 6.604920193328146,
+                  "avg": 88.79473684210527
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 23,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 12,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "[NUEVO] NETO ESTIMADO POR MODELO Y MES",
+        "document_id": null,
+        "last_used_at": "2026-05-17T21:50:30.935095Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": 109,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-05-17T21:04:24.082974Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "database": 2,
+          "stages": [
+            {
+              "native": "SELECT\n    DATE_TRUNC('month', fecha)               AS \"Mes\",\n    modelo                                   AS \"Modelo\",\n    SUM(ventas_brutas)                       AS \"Ventas (ARS)\",\n    SUM(gastos_total)                        AS \"Gastos (ARS)\",\n    SUM(neto_estimado)                       AS \"Neto Estimado (ARS)\",\n    ROUND(\n        (SUM(neto_estimado) / NULLIF(SUM(ventas_brutas), 0) * 100)::numeric,\n    1)                                       AS \"Margen Neto %\"\nFROM v_kpis_diarios\nWHERE 1=1\n  [[AND fecha >= {{fecha_desde}}]]\n  [[AND fecha <= {{fecha_hasta}}]]\n  [[AND modelo = {{modelo}}]]\n  [[AND sucursal = {{sucursal}}]] -- Conectado al filtro global por consistencia\nGROUP BY DATE_TRUNC('month', fecha), modelo\nORDER BY 1, 2;",
+              "lib/type": "mbql.stage/native",
+              "template-tags": {
+                "fecha_desde": {
+                  "name": "fecha_desde",
+                  "display-name": "Fecha Desde",
+                  "id": "7eacadeb-536d-4a1b-9a6c-75c8dc4710c4",
+                  "type": "date",
+                  "widget-type": "date/single"
+                },
+                "fecha_hasta": {
+                  "name": "fecha_hasta",
+                  "display-name": "Fecha Hasta",
+                  "id": "64edd6e6-c861-4fe1-8490-037ed15a3b75",
+                  "type": "date",
+                  "widget-type": "date/single"
+                },
+                "modelo": {
+                  "display-name": "Modelo",
+                  "name": "modelo",
+                  "id": "54433e9f-033b-426c-a101-ebbae8be1512",
+                  "type": "text",
+                  "widget-type": "category"
+                },
+                "sucursal": {
+                  "display-name": "Sucursal",
+                  "name": "sucursal",
+                  "id": "23cd2a9f-ac69-42f7-bbc1-0fa08bac811b",
+                  "type": "text",
+                  "widget-type": "category"
+                }
+              }
+            }
+          ]
+        },
+        "dimension_mappings": null,
+        "id": 244,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "display": "area",
+        "archived_directly": false,
+        "entity_id": "Z80UPX32jMFypS3aXzgLm",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.show_goal": false,
+          "graph.show_values": true,
+          "graph.series_order_dimension": "Modelo",
+          "graph.metrics": [
+            "Ventas (ARS)",
+            "Gastos (ARS)",
+            "Neto Estimado (ARS)",
+            "Margen Neto %"
+          ],
+          "graph.tooltip_columns": [
+            "[\"name\",\"Margen Neto %\"]",
+            "[\"name\",\"Gastos (ARS)\"]",
+            "[\"name\",\"Neto Estimado (ARS)\"]"
+          ],
+          "graph.label_value_formatting": "full",
+          "graph.series_order": [
+            {
+              "key": "COFO",
+              "color": "#F2A86F",
+              "enabled": true,
+              "name": "COFO"
+            },
+            {
+              "key": "FRANQUICIA",
+              "color": "#7172AD",
+              "enabled": true,
+              "name": "FRANQUICIA"
+            },
+            {
+              "key": "PROPIA",
+              "color": "#98D9D9",
+              "enabled": true,
+              "name": "PROPIA"
+            },
+            {
+              "name": "TEST",
+              "enabled": false,
+              "color": "#A989C5",
+              "key": "TEST"
+            }
+          ],
+          "graph.x_axis.scale": "timeseries",
+          "graph.dimensions": [
+            "Mes",
+            "Modelo"
+          ]
+        },
+        "metabase_version": "v0.60.4.4 (65c9d32)",
+        "parameters": [
+          {
+            "id": "7eacadeb-536d-4a1b-9a6c-75c8dc4710c4",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_desde"
+              ]
+            ],
+            "name": "Fecha Desde",
+            "slug": "fecha_desde",
+            "isMultiSelect": false
+          },
+          {
+            "id": "64edd6e6-c861-4fe1-8490-037ed15a3b75",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_hasta"
+              ]
+            ],
+            "name": "Fecha Hasta",
+            "slug": "fecha_hasta",
+            "isMultiSelect": false
+          },
+          {
+            "id": "54433e9f-033b-426c-a101-ebbae8be1512",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "modelo"
+              ]
+            ],
+            "name": "Modelo",
+            "slug": "modelo",
+            "isMultiSelect": false
+          },
+          {
+            "id": "23cd2a9f-ac69-42f7-bbc1-0fa08bac811b",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "sucursal"
+              ]
+            ],
+            "name": "Sucursal",
+            "slug": "sucursal",
+            "isMultiSelect": false
+          }
+        ],
+        "dashboard_id": null,
+        "created_at": "2026-05-16T21:00:58.047362Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-05-17T20:59:27.834959Z",
+      "col": 0,
+      "id": 249,
+      "parameter_mappings": [
+        {
+          "parameter_id": "80406a79",
+          "card_id": 244,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_desde"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "76a25608",
+          "card_id": 244,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_hasta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "14de3ae3",
+          "card_id": 244,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "modelo"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "521c8398",
+          "card_id": 244,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "sucursal"
+            ]
+          ]
+        }
+      ],
+      "card_id": 244,
+      "entity_id": "JKUtoaIwBvnU7LgFwRYkk",
+      "visualization_settings": {},
+      "size_y": 9,
+      "dashboard_id": 78,
+      "created_at": "2026-05-16T21:03:30.288665Z",
+      "row": 25
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": "2026-05-17T21:04:24.132955Z",
+        "description": null,
+        "archived": false,
+        "view_count": 92,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Sucursal",
+            "lib/original-name": "Sucursal",
+            "name": "Sucursal",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Sucursal",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Sucursal",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Sucursal",
+            "display_name": "Sucursal",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 43,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 8.720930232558139
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Modelo",
+            "lib/original-name": "Modelo",
+            "name": "Modelo",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Modelo",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Modelo",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Modelo",
+            "display_name": "Modelo",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 8.093023255813954
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Supervisor",
+            "lib/original-name": "Supervisor",
+            "name": "Supervisor",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Supervisor",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Supervisor",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Supervisor",
+            "display_name": "Supervisor",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 5,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 6.3023255813953485
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Ventas (ARS)",
+            "lib/original-name": "Ventas (ARS)",
+            "name": "Ventas (ARS)",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Ventas (ARS)",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Ventas (ARS)",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Ventas (ARS)",
+            "display_name": "Ventas (ARS)",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 43,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 272600.0,
+                  "q1": 81022997.3725,
+                  "q3": 327770035.88500005,
+                  "max": 1356480499.6999998,
+                  "sd": 229633746.80615357,
+                  "avg": 232538577.83325577
+                }
+              }
+            },
+            "base_type": "type/Float"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Gastos (ARS)",
+            "lib/original-name": "Gastos (ARS)",
+            "name": "Gastos (ARS)",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Gastos (ARS)",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Gastos (ARS)",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Gastos (ARS)",
+            "display_name": "Gastos (ARS)",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 38,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 0.0,
+                  "q1": 255197.5,
+                  "q3": 36588307.5,
+                  "max": 121395008.93999998,
+                  "sd": 28488362.292052966,
+                  "avg": 22943724.76046512
+                }
+              }
+            },
+            "base_type": "type/Float"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Neto Estimado (ARS)",
+            "lib/original-name": "Neto Estimado (ARS)",
+            "name": "Neto Estimado (ARS)",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Neto Estimado (ARS)",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Neto Estimado (ARS)",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Neto Estimado (ARS)",
+            "display_name": "Neto Estimado (ARS)",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 43,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 258600.0,
+                  "q1": 79891897.64500001,
+                  "q3": 312581950.30249995,
+                  "max": 1332816333.6999998,
+                  "sd": 219208917.22060278,
+                  "avg": 209594853.07279068
+                }
+              }
+            },
+            "base_type": "type/Float"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Ratio % promedio",
+            "lib/original-name": "Ratio % promedio",
+            "name": "Ratio % promedio",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Ratio % promedio",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Ratio % promedio",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "Ratio % promedio",
+            "display_name": "Ratio % promedio",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 38,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 0.0,
+                  "q1": 88.375,
+                  "q3": 1115.85,
+                  "max": 3211.2,
+                  "sd": 726.4633376519291,
+                  "avg": 713.3000000000001
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "% Gastos sin clasificar",
+            "lib/original-name": "% Gastos sin clasificar",
+            "name": "% Gastos sin clasificar",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "% Gastos sin clasificar",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "% Gastos sin clasificar",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "% Gastos sin clasificar",
+            "display_name": "% Gastos sin clasificar",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 2,
+                "nil%": 0.1395348837209302
+              },
+              "type": {
+                "type/Number": {
+                  "min": 0.0,
+                  "q1": 0.0,
+                  "q3": 0.0,
+                  "max": 0.0,
+                  "sd": 0.0,
+                  "avg": 0.0
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Semáforo",
+            "lib/original-name": "Semáforo",
+            "name": "Semáforo",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Semáforo",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Semáforo",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Semáforo",
+            "display_name": "Semáforo",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 3,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 7.790697674418604
+                }
+              }
+            },
+            "base_type": "type/Text"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 23,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 12,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "[NUEVO] SEMÁFORO CONSOLIDADO — RESUMEN EJECUTIVO",
+        "document_id": null,
+        "last_used_at": "2026-05-17T21:50:30.935095Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": 131,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-05-17T21:04:24.135549Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "database": 2,
+          "stages": [
+            {
+              "native": "SELECT\n    sucursal                                 AS \"Sucursal\",\n    modelo                                   AS \"Modelo\",\n    supervisor                               AS \"Supervisor\",\n    SUM(ventas_brutas)                       AS \"Ventas (ARS)\",\n    SUM(gastos_total)                        AS \"Gastos (ARS)\",\n    SUM(neto_estimado)                       AS \"Neto Estimado (ARS)\",\n    ROUND((AVG(ratio_gasto_venta) * 100)::numeric, 1)   AS \"Ratio % promedio\",\n    ROUND((AVG(gastos_sin_clasificar_pct))::numeric, 1) AS \"% Gastos sin clasificar\",\n    -- Semáforo blindado: detecta variaciones de texto o emojis\n    CASE\n        WHEN SUM(CASE WHEN LOWER(TRIM(semaforo_gasto)) LIKE '%rojo%' OR LOWER(TRIM(semaforo_gasto)) LIKE '%riesgo%' THEN 1 ELSE 0 END) > 0 THEN '🔴 Riesgo'\n        WHEN SUM(CASE WHEN LOWER(TRIM(semaforo_gasto)) LIKE '%amarillo%' OR LOWER(TRIM(semaforo_gasto)) LIKE '%atención%' THEN 1 ELSE 0 END) > 0 THEN '🟡 Atención'\n        ELSE '🟢 OK'\n    END                                      AS \"Semáforo\"\nFROM v_kpis_diarios\nWHERE 1=1\n  [[AND fecha >= {{fecha_desde}}]]\n  [[AND fecha <= {{fecha_hasta}}]]\n  [[AND modelo = {{modelo}}]]\n  [[AND sucursal = {{sucursal}}]]\nGROUP BY sucursal, modelo, supervisor\nORDER BY \"Ratio % promedio\" DESC;",
+              "lib/type": "mbql.stage/native",
+              "template-tags": {
+                "fecha_desde": {
+                  "name": "fecha_desde",
+                  "display-name": "Fecha Desde",
+                  "id": "6b13f72e-2c3e-4a9f-9ea2-be9a9e527c83",
+                  "type": "date",
+                  "widget-type": "date/single"
+                },
+                "fecha_hasta": {
+                  "name": "fecha_hasta",
+                  "display-name": "Fecha Hasta",
+                  "id": "41cafb81-d8d2-4408-9de0-7f48c6dc7675",
+                  "type": "date",
+                  "widget-type": "date/single"
+                },
+                "modelo": {
+                  "display-name": "Modelo",
+                  "name": "modelo",
+                  "id": "459121b1-e5ba-493b-801c-fb858cd898ba",
+                  "type": "text",
+                  "widget-type": "category"
+                },
+                "sucursal": {
+                  "display-name": "Sucursal",
+                  "name": "sucursal",
+                  "id": "9eaa2aad-9ebc-45b5-93d0-1855704b3984",
+                  "type": "text",
+                  "widget-type": "category"
+                }
+              }
+            }
+          ]
+        },
+        "dimension_mappings": null,
+        "id": 240,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "display": "table",
+        "archived_directly": false,
+        "entity_id": "GvA5SMBVqVR4qxLx6FZOe",
+        "collection_preview": true,
+        "visualization_settings": {
+          "table.pivot_column": "% Gastos sin clasificar",
+          "table.cell_column": "Ventas (ARS)"
+        },
+        "metabase_version": "v0.60.4.4 (65c9d32)",
+        "parameters": [
+          {
+            "id": "6b13f72e-2c3e-4a9f-9ea2-be9a9e527c83",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_desde"
+              ]
+            ],
+            "name": "Fecha Desde",
+            "slug": "fecha_desde",
+            "isMultiSelect": false
+          },
+          {
+            "id": "41cafb81-d8d2-4408-9de0-7f48c6dc7675",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_hasta"
+              ]
+            ],
+            "name": "Fecha Hasta",
+            "slug": "fecha_hasta",
+            "isMultiSelect": false
+          },
+          {
+            "id": "459121b1-e5ba-493b-801c-fb858cd898ba",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "modelo"
+              ]
+            ],
+            "name": "Modelo",
+            "slug": "modelo",
+            "isMultiSelect": false
+          },
+          {
+            "id": "9eaa2aad-9ebc-45b5-93d0-1855704b3984",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "sucursal"
+              ]
+            ],
+            "name": "Sucursal",
+            "slug": "sucursal",
+            "isMultiSelect": false
+          }
+        ],
+        "dashboard_id": null,
+        "created_at": "2026-05-16T20:53:22.221335Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-05-17T20:59:27.834959Z",
+      "col": 0,
+      "id": 250,
+      "parameter_mappings": [
+        {
+          "parameter_id": "80406a79",
+          "card_id": 240,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_desde"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "76a25608",
+          "card_id": 240,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_hasta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "14de3ae3",
+          "card_id": 240,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "modelo"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "521c8398",
+          "card_id": 240,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "sucursal"
+            ]
+          ]
+        }
+      ],
+      "card_id": 240,
+      "entity_id": "URATpe0dn9C3MM7aaK294",
+      "visualization_settings": {},
+      "size_y": 9,
+      "dashboard_id": 78,
+      "created_at": "2026-05-16T21:03:30.288665Z",
+      "row": 52
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": "2026-05-17T21:04:24.18743Z",
+        "description": null,
+        "archived": false,
+        "view_count": 92,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "timestamptz",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Mes",
+            "lib/original-name": "Mes",
+            "name": "Mes",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Mes",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Mes",
+              {
+                "base-type": "type/DateTimeWithLocalTZ"
+              }
+            ],
+            "effective_type": "type/DateTimeWithLocalTZ",
+            "lib/desired-column-alias": "Mes",
+            "display_name": "Mes",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 5,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/DateTime": {
+                  "earliest": "2025-12-31T23:00:00Z",
+                  "latest": "2026-04-30T22:00:00Z"
+                }
+              }
+            },
+            "base_type": "type/DateTimeWithLocalTZ"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Sucursal",
+            "lib/original-name": "Sucursal",
+            "name": "Sucursal",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Sucursal",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Sucursal",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Sucursal",
+            "display_name": "Sucursal",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 43,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 8.69
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Modelo",
+            "lib/original-name": "Modelo",
+            "name": "Modelo",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Modelo",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Modelo",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Modelo",
+            "display_name": "Modelo",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 7.98
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Ventas (ARS)",
+            "lib/original-name": "Ventas (ARS)",
+            "name": "Ventas (ARS)",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Ventas (ARS)",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Ventas (ARS)",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Ventas (ARS)",
+            "display_name": "Ventas (ARS)",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 200,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 15500.0,
+                  "q1": 14087742.642579066,
+                  "q3": 65837786.67907042,
+                  "max": 438845329.2,
+                  "sd": 60986024.13575642,
+                  "avg": 49995794.23415
+                }
+              }
+            },
+            "base_type": "type/Float"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Comandas",
+            "lib/original-name": "Comandas",
+            "name": "Comandas",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Comandas",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Comandas",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Comandas",
+            "display_name": "Comandas",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 199,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 2.0,
+                  "q1": 1380.6951173590728,
+                  "q3": 8040.944444444444,
+                  "max": 43772.0,
+                  "sd": 6832.882909736753,
+                  "avg": 5836.87
+                }
+              }
+            },
+            "base_type": "type/Float"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Ticket Promedio (ARS)",
+            "lib/original-name": "Ticket Promedio (ARS)",
+            "name": "Ticket Promedio (ARS)",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Ticket Promedio (ARS)",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Ticket Promedio (ARS)",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "Ticket Promedio (ARS)",
+            "display_name": "Ticket Promedio (ARS)",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 199,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 4315.0,
+                  "q1": 6209.544602273233,
+                  "q3": 10211.5,
+                  "max": 185882.0,
+                  "sd": 17251.817702633645,
+                  "avg": 12692.125
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "% Efectivo",
+            "lib/original-name": "% Efectivo",
+            "name": "% Efectivo",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "% Efectivo",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "% Efectivo",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "% Efectivo",
+            "display_name": "% Efectivo",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 170,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 2.4,
+                  "q1": 16.854070561058396,
+                  "q3": 36.725710975010806,
+                  "max": 89.0,
+                  "sd": 13.987586175235935,
+                  "avg": 26.8545
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 23,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 12,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "[NUEVO] TICKET PROMEDIO POR SUCURSAL Y MES",
+        "document_id": null,
+        "last_used_at": "2026-05-17T21:50:30.935095Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": 129,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-05-17T21:04:24.189404Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "database": 2,
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT\n    DATE_TRUNC('month', fecha)               AS \"Mes\",\n    sucursal                                 AS \"Sucursal\",\n    modelo                                   AS \"Modelo\",\n    SUM(ventas_brutas)                       AS \"Ventas (ARS)\",\n    SUM(comandas)                            AS \"Comandas\",\n    ROUND(\n        (SUM(ventas_brutas) / NULLIF(SUM(comandas), 0))::numeric,\n    0)                                       AS \"Ticket Promedio (ARS)\",\n    ROUND((AVG(pct_efectivo))::numeric, 1)   AS \"% Efectivo\"\nFROM v_kpis_diarios\nWHERE 1=1\n  [[AND fecha >= {{fecha_desde}}]]\n  [[AND fecha <= {{fecha_hasta}}]]\n  [[AND modelo = {{modelo}}]]\n  [[AND sucursal = {{sucursal}}]]\nGROUP BY DATE_TRUNC('month', fecha), sucursal, modelo\nORDER BY DATE_TRUNC('month', fecha), \"Ticket Promedio (ARS)\" DESC;",
+              "template-tags": {
+                "fecha_desde": {
+                  "type": "date",
+                  "display-name": "Fecha Desde",
+                  "name": "fecha_desde",
+                  "id": "088517ed-ddaf-496c-a511-c2c2a54c41df",
+                  "widget-type": "date/single"
+                },
+                "fecha_hasta": {
+                  "type": "date",
+                  "display-name": "Fecha Hasta",
+                  "name": "fecha_hasta",
+                  "id": "01284ca7-0348-4459-b4a2-3f8707061546",
+                  "widget-type": "date/single"
+                },
+                "modelo": {
+                  "display-name": "Modelo",
+                  "type": "text",
+                  "name": "modelo",
+                  "id": "d8f9892a-3e67-4e38-b48a-8a8aadb05859",
+                  "widget-type": "category"
+                },
+                "sucursal": {
+                  "display-name": "Sucursal",
+                  "type": "text",
+                  "name": "sucursal",
+                  "id": "32652b23-dc11-4dcc-948e-cfdff6478eee",
+                  "widget-type": "category"
+                }
+              }
+            }
+          ]
+        },
+        "dimension_mappings": null,
+        "id": 243,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "display": "table",
+        "archived_directly": false,
+        "entity_id": "8IYe7p0YSnULu2vbeSQb3",
+        "collection_preview": true,
+        "visualization_settings": {
+          "table.pivot_column": "% Efectivo",
+          "table.cell_column": "Ventas (ARS)"
+        },
+        "metabase_version": "v0.60.4.4 (65c9d32)",
+        "parameters": [
+          {
+            "id": "088517ed-ddaf-496c-a511-c2c2a54c41df",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_desde"
+              ]
+            ],
+            "name": "Fecha Desde",
+            "slug": "fecha_desde",
+            "isMultiSelect": false
+          },
+          {
+            "id": "01284ca7-0348-4459-b4a2-3f8707061546",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_hasta"
+              ]
+            ],
+            "name": "Fecha Hasta",
+            "slug": "fecha_hasta",
+            "isMultiSelect": false
+          },
+          {
+            "id": "d8f9892a-3e67-4e38-b48a-8a8aadb05859",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "modelo"
+              ]
+            ],
+            "name": "Modelo",
+            "slug": "modelo",
+            "isMultiSelect": false
+          },
+          {
+            "id": "32652b23-dc11-4dcc-948e-cfdff6478eee",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "sucursal"
+              ]
+            ],
+            "name": "Sucursal",
+            "slug": "sucursal",
+            "isMultiSelect": false
+          }
+        ],
+        "dashboard_id": null,
+        "created_at": "2026-05-16T20:59:07.546072Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-05-17T20:59:27.834959Z",
+      "col": 0,
+      "id": 251,
+      "parameter_mappings": [
+        {
+          "parameter_id": "80406a79",
+          "card_id": 243,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_desde"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "76a25608",
+          "card_id": 243,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_hasta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "14de3ae3",
+          "card_id": 243,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "modelo"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "521c8398",
+          "card_id": 243,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "sucursal"
+            ]
+          ]
+        }
+      ],
+      "card_id": 243,
+      "entity_id": "ZvFHudo5WX4NG4gBeTX1N",
+      "visualization_settings": {},
+      "size_y": 9,
+      "dashboard_id": 78,
+      "created_at": "2026-05-16T21:03:30.288665Z",
+      "row": 34
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": "2026-05-17T21:04:24.240051Z",
+        "description": null,
+        "archived": false,
+        "view_count": 94,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "timestamptz",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Mes",
+            "lib/original-name": "Mes",
+            "name": "Mes",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Mes",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Mes",
+              {
+                "base-type": "type/DateTimeWithLocalTZ"
+              }
+            ],
+            "effective_type": "type/DateTimeWithLocalTZ",
+            "lib/desired-column-alias": "Mes",
+            "display_name": "Mes",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 5,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/DateTime": {
+                  "earliest": "2025-12-31T23:00:00Z",
+                  "latest": "2026-04-30T22:00:00Z"
+                }
+              }
+            },
+            "base_type": "type/DateTimeWithLocalTZ"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Sucursal",
+            "lib/original-name": "Sucursal",
+            "name": "Sucursal",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Sucursal",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Sucursal",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Sucursal",
+            "display_name": "Sucursal",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 5,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 7.2
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Ratio %",
+            "lib/original-name": "Ratio %",
+            "name": "Ratio %",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Ratio %",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Ratio %",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "Ratio %",
+            "display_name": "Ratio %",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 25,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 0.0,
+                  "q1": 19.325,
+                  "q3": 30.35,
+                  "max": 50.3,
+                  "sd": 11.33991181623561,
+                  "avg": 25.312
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 23,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 12,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Tendencia Crítica: ¿Las peores 5 sucursales están corrigiendo su gasto?",
+        "document_id": null,
+        "last_used_at": "2026-05-17T21:50:30.935095Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": 217,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-05-17T21:04:24.244209Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "database": 2,
+          "stages": [
+            {
+              "native": "WITH top5 AS (\n    SELECT sucursal\n    FROM v_kpis_diarios\n    WHERE 1=1\n      [[AND fecha >= {{fecha_desde}}]]\n      [[AND fecha <= {{fecha_hasta}}]]\n      [[AND modelo = {{modelo}}]] -- Sincroniza el ranking con el dashboard\n      [[AND sucursal = {{sucursal}}]]\n    GROUP BY sucursal\n    ORDER BY SUM(gastos_total) / NULLIF(SUM(ventas_brutas), 0) DESC\n    LIMIT 5\n)\nSELECT\n    DATE_TRUNC('month', k.fecha)             AS \"Mes\",\n    k.sucursal                               AS \"Sucursal\",\n    ROUND(\n        (SUM(k.gastos_total) / NULLIF(SUM(k.ventas_brutas), 0) * 100)::numeric,\n    1)                                       AS \"Ratio %\"\nFROM v_kpis_diarios k\nINNER JOIN top5 ON k.sucursal = top5.sucursal\nWHERE 1=1\n  [[AND k.fecha >= {{fecha_desde}}]]\n  [[AND k.fecha <= {{fecha_hasta}}]]\n  [[AND k.modelo = {{modelo}}]] -- Sincroniza la evolución con el dashboard\n  [[AND k.sucursal = {{sucursal}}]]\nGROUP BY DATE_TRUNC('month', k.fecha), k.sucursal\nORDER BY 1, 2;",
+              "lib/type": "mbql.stage/native",
+              "template-tags": {
+                "fecha_desde": {
+                  "name": "fecha_desde",
+                  "display-name": "Fecha Desde",
+                  "id": "9323893f-381c-4277-94b3-646ad58d5c49",
+                  "type": "date",
+                  "widget-type": "date/single"
+                },
+                "fecha_hasta": {
+                  "name": "fecha_hasta",
+                  "display-name": "Fecha Hasta",
+                  "id": "ce596000-13d1-4303-a8eb-489c5abc1d76",
+                  "type": "date",
+                  "widget-type": "date/single"
+                },
+                "modelo": {
+                  "display-name": "Modelo",
+                  "name": "modelo",
+                  "id": "e9228d37-bbc8-4136-85a8-8cdb781a0877",
+                  "type": "text",
+                  "widget-type": "category"
+                },
+                "sucursal": {
+                  "display-name": "Sucursal",
+                  "name": "sucursal",
+                  "id": "7fbe50be-bea9-4e28-8940-07f8b814ea8d",
+                  "type": "text",
+                  "widget-type": "category"
+                }
+              }
+            }
+          ]
+        },
+        "dimension_mappings": null,
+        "id": 241,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "display": "line",
+        "archived_directly": false,
+        "entity_id": "ZqS4pZb2GthCwmEegO8_M",
+        "collection_preview": true,
+        "visualization_settings": {
+          "series_settings": {
+            "Corrientes": {
+              "color": "#E75454"
+            },
+            "Munro": {
+              "color": "#F9D45C"
+            }
+          },
+          "graph.dimensions": [
+            "Mes",
+            "Sucursal"
+          ],
+          "graph.series_order_dimension": null,
+          "graph.series_order": null,
+          "graph.x_axis.scale": "timeseries",
+          "graph.metrics": [
+            "Ratio %"
+          ]
+        },
+        "metabase_version": "v0.60.4.4 (65c9d32)",
+        "parameters": [
+          {
+            "id": "9323893f-381c-4277-94b3-646ad58d5c49",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_desde"
+              ]
+            ],
+            "name": "Fecha Desde",
+            "slug": "fecha_desde",
+            "isMultiSelect": false
+          },
+          {
+            "id": "ce596000-13d1-4303-a8eb-489c5abc1d76",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_hasta"
+              ]
+            ],
+            "name": "Fecha Hasta",
+            "slug": "fecha_hasta",
+            "isMultiSelect": false
+          },
+          {
+            "id": "e9228d37-bbc8-4136-85a8-8cdb781a0877",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "modelo"
+              ]
+            ],
+            "name": "Modelo",
+            "slug": "modelo",
+            "isMultiSelect": false
+          },
+          {
+            "id": "7fbe50be-bea9-4e28-8940-07f8b814ea8d",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "sucursal"
+              ]
+            ],
+            "name": "Sucursal",
+            "slug": "sucursal",
+            "isMultiSelect": false
+          }
+        ],
+        "dashboard_id": null,
+        "created_at": "2026-05-16T20:55:18.424403Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-05-17T20:59:27.834959Z",
+      "col": 0,
+      "id": 252,
+      "parameter_mappings": [
+        {
+          "parameter_id": "80406a79",
+          "card_id": 241,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_desde"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "76a25608",
+          "card_id": 241,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_hasta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "14de3ae3",
+          "card_id": 241,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "modelo"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "521c8398",
+          "card_id": 241,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "sucursal"
+            ]
+          ]
+        }
+      ],
+      "card_id": 241,
+      "entity_id": "6reN7yuQf_dgE94dAhZMg",
+      "visualization_settings": {},
+      "size_y": 8,
+      "dashboard_id": 78,
+      "created_at": "2026-05-16T21:03:30.288665Z",
+      "row": 61
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": "2026-05-17T21:04:24.294286Z",
+        "description": null,
+        "archived": false,
+        "view_count": 99,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Categoría",
+            "lib/original-name": "Categoría",
+            "name": "Categoría",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Categoría",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Categoría",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Categoría",
+            "display_name": "Categoría",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 24.5
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Monto Total",
+            "lib/original-name": "Monto Total",
+            "name": "Monto Total",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Monto Total",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Monto Total",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Monto Total",
+            "display_name": "Monto Total",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 5251381.98,
+                  "q1": 27735831.500000004,
+                  "q3": 251070414.125,
+                  "max": 285895566.0,
+                  "sd": 133310438.62972802,
+                  "avg": 139403122.8125
+                }
+              }
+            },
+            "base_type": "type/Float"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "% del Total",
+            "lib/original-name": "% del Total",
+            "name": "% del Total",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "% del Total",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "% del Total",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "% del Total",
+            "display_name": "% del Total",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 0.9,
+                  "q1": 4.95,
+                  "q3": 45.05,
+                  "max": 51.3,
+                  "sd": 23.937000647533097,
+                  "avg": 25.0
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          },
+          {
+            "database_type": "numeric",
+            "semantic_type": null,
+            "lib/deduplicated-name": "% Acumulado",
+            "lib/original-name": "% Acumulado",
+            "name": "% Acumulado",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "% Acumulado",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "% Acumulado",
+              {
+                "base-type": "type/Decimal"
+              }
+            ],
+            "effective_type": "type/Decimal",
+            "lib/desired-column-alias": "% Acumulado",
+            "display_name": "% Acumulado",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 4,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 51.3,
+                  "q1": 70.69999999999999,
+                  "q3": 99.55,
+                  "max": 100.0,
+                  "sd": 22.988747247294707,
+                  "avg": 85.125
+                }
+              }
+            },
+            "base_type": "type/Decimal"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 23,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 12,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Ley 80/20: ¿Qué rubros macro consumen nuestro presupuesto?",
+        "document_id": null,
+        "last_used_at": "2026-05-17T21:50:30.935095Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": 12,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-05-17T21:04:24.296429Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "database": 2,
+          "stages": [
+            {
+              "native": "WITH totales AS (\n    SELECT\n        -- Traductor forzado a NIIF Nivel 1 (Cumplimiento de Compliance)\n        CASE \n            WHEN UPPER(TRIM(categoria)) IN ('VARIABLE', 'LOGISTICA') THEN 'Costo de Ventas'\n            WHEN UPPER(TRIM(categoria)) = 'ESTRUCTURAL'              THEN 'Gastos de Personal'\n            WHEN UPPER(TRIM(categoria)) = 'OPERATIVO'                THEN 'Gastos de Administración y Operación'\n            WHEN UPPER(TRIM(categoria)) IN ('IMPUESTOS', 'RIESGO')   THEN 'Gastos Fiscales y Financieros'\n            ELSE 'Otros Gastos' \n        END                                   AS \"Categoría\",\n        SUM(monto)                            AS \"Monto Total\"\n    FROM bi_gastos_clasificados\n    WHERE 1=1\n      [[AND fecha >= {{fecha_desde}}]]\n      [[AND fecha <= {{fecha_hasta}}]]\n      [[AND modelo = {{modelo}}]]\n      [[AND sucursal = {{sucursal}}]]\n      -- Filtro aniquilador de basura contable (Cubre Nulos, Vacíos y textos 'nan')\n      AND categoria IS NOT NULL \n      AND TRIM(categoria) != ''\n      AND LOWER(TRIM(categoria)) NOT IN ('nan', 'nan\\n', 'sin clasificar')\n      AND categoria NOT ILIKE '%sin clasificar%'\n    GROUP BY 1\n),\ngran_total AS (\n    SELECT SUM(\"Monto Total\") AS total FROM totales\n)\nSELECT\n    t.\"Categoría\",\n    t.\"Monto Total\",\n    ROUND((t.\"Monto Total\" / NULLIF(g.total, 0) * 100)::numeric, 1)   AS \"% del Total\",\n    ROUND((SUM(t.\"Monto Total\") OVER (\n        ORDER BY t.\"Monto Total\" DESC\n        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n    ) / NULLIF(g.total, 0) * 100)::numeric, 1)                        AS \"% Acumulado\"\nFROM totales t\nCROSS JOIN gran_total g\nORDER BY t.\"Monto Total\" DESC;",
+              "lib/type": "mbql.stage/native",
+              "template-tags": {
+                "fecha_desde": {
+                  "name": "fecha_desde",
+                  "display-name": "Fecha Desde",
+                  "id": "bc4ca10d-b65d-4ab8-85b6-ab5d6d219a5c",
+                  "type": "date",
+                  "widget-type": "date/single"
+                },
+                "fecha_hasta": {
+                  "name": "fecha_hasta",
+                  "display-name": "Fecha Hasta",
+                  "id": "2a1e78f1-970b-4c53-a699-83f4e3acd1be",
+                  "type": "date",
+                  "widget-type": "date/single"
+                },
+                "modelo": {
+                  "display-name": "Modelo",
+                  "name": "modelo",
+                  "id": "ef199f15-b8a9-4549-b8ff-ce0f8bb146de",
+                  "type": "text",
+                  "widget-type": "category"
+                },
+                "sucursal": {
+                  "display-name": "Sucursal",
+                  "name": "sucursal",
+                  "id": "18e1b019-723d-4abd-aaaa-6c211482de25",
+                  "type": "text",
+                  "widget-type": "category"
+                }
+              }
+            }
+          ]
+        },
+        "dimension_mappings": null,
+        "id": 242,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "display": "combo",
+        "archived_directly": false,
+        "entity_id": "tXFhsjATZk3O56SazDkMd",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.show_goal": false,
+          "graph.show_values": true,
+          "graph.x_axis.labels_enabled": true,
+          "graph.label_value_frequency": "all",
+          "graph.metrics": [
+            "Monto Total",
+            "% Acumulado"
+          ],
+          "graph.label_value_formatting": "full",
+          "series_settings": {
+            "Monto Total": {
+              "display": "bar"
+            },
+            "% Acumulado": {
+              "display": "line",
+              "axis": "right"
+            }
+          },
+          "graph.x_axis.scale": "ordinal",
+          "graph.dimensions": [
+            "Categoría"
+          ],
+          "stackable.stack_type": null,
+          "graph.split_panels": false
+        },
+        "metabase_version": "v0.60.4.4 (65c9d32)",
+        "parameters": [
+          {
+            "id": "bc4ca10d-b65d-4ab8-85b6-ab5d6d219a5c",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_desde"
+              ]
+            ],
+            "name": "Fecha Desde",
+            "slug": "fecha_desde",
+            "isMultiSelect": false
+          },
+          {
+            "id": "2a1e78f1-970b-4c53-a699-83f4e3acd1be",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_hasta"
+              ]
+            ],
+            "name": "Fecha Hasta",
+            "slug": "fecha_hasta",
+            "isMultiSelect": false
+          },
+          {
+            "id": "ef199f15-b8a9-4549-b8ff-ce0f8bb146de",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "modelo"
+              ]
+            ],
+            "name": "Modelo",
+            "slug": "modelo",
+            "isMultiSelect": false
+          },
+          {
+            "id": "18e1b019-723d-4abd-aaaa-6c211482de25",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "sucursal"
+              ]
+            ],
+            "name": "Sucursal",
+            "slug": "sucursal",
+            "isMultiSelect": false
+          }
+        ],
+        "dashboard_id": null,
+        "created_at": "2026-05-16T20:58:01.156028Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-05-17T20:59:27.834959Z",
+      "col": 0,
+      "id": 254,
+      "parameter_mappings": [
+        {
+          "parameter_id": "80406a79",
+          "card_id": 242,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_desde"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "76a25608",
+          "card_id": 242,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_hasta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "14de3ae3",
+          "card_id": 242,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "modelo"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "521c8398",
+          "card_id": 242,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "sucursal"
+            ]
+          ]
+        }
+      ],
+      "card_id": 242,
+      "entity_id": "G8ZXlp3LzvNg6KtacoMiE",
+      "visualization_settings": {},
+      "size_y": 5,
+      "dashboard_id": 78,
+      "created_at": "2026-05-16T21:03:30.288665Z",
+      "row": 69
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": "2026-05-17T21:04:24.347394Z",
+        "description": null,
+        "archived": false,
+        "view_count": 97,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "timestamptz",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Semana",
+            "lib/original-name": "Semana",
+            "name": "Semana",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Semana",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Semana",
+              {
+                "base-type": "type/DateTimeWithLocalTZ"
+              }
+            ],
+            "effective_type": "type/DateTimeWithLocalTZ",
+            "lib/desired-column-alias": "Semana",
+            "display_name": "Semana",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 20,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/DateTime": {
+                  "earliest": "2025-12-28T23:00:00Z",
+                  "latest": "2026-05-10T22:00:00Z"
+                }
+              }
+            },
+            "base_type": "type/DateTimeWithLocalTZ"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Efectivo",
+            "lib/original-name": "Efectivo",
+            "name": "Efectivo",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Efectivo",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Efectivo",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Efectivo",
+            "display_name": "Efectivo",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 20,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 26211995.0,
+                  "q1": 84493090.585,
+                  "q3": 129566384.20999998,
+                  "max": 137475420.13,
+                  "sd": 28662325.774719067,
+                  "avg": 104647261.45699999
+                }
+              }
+            },
+            "base_type": "type/Float"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Online/Digital",
+            "lib/original-name": "Online/Digital",
+            "name": "Online/Digital",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Online/Digital",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Online/Digital",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Online/Digital",
+            "display_name": "Online/Digital",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 20,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 50741297.85,
+                  "q1": 150455878.18,
+                  "q3": 221072619.95000002,
+                  "max": 271968663.8299999,
+                  "sd": 52790466.34739591,
+                  "avg": 182295191.84099996
+                }
+              }
+            },
+            "base_type": "type/Float"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 23,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 12,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "N3] VENTAS EFECTIVO VS ONLINE — POR SEMANA",
+        "document_id": null,
+        "last_used_at": "2026-05-17T21:50:30.935095Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": 113,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-05-17T21:04:24.349079Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "database": 2,
+          "stages": [
+            {
+              "native": "SELECT\n    DATE_TRUNC('week', fecha)                AS \"Semana\",\n    SUM(vtas_efectivo)                       AS \"Efectivo\",\n    SUM(vtas_online)                         AS \"Online/Digital\"\nFROM v_kpis_diarios\nWHERE 1=1\n  [[AND fecha >= {{fecha_desde}}]]\n  [[AND fecha <= {{fecha_hasta}}]]\n  [[AND modelo = {{modelo}}]]\n  [[AND sucursal = {{sucursal}}]]\nGROUP BY DATE_TRUNC('week', fecha)\nORDER BY 1;",
+              "lib/type": "mbql.stage/native",
+              "template-tags": {
+                "fecha_desde": {
+                  "name": "fecha_desde",
+                  "display-name": "Fecha Desde",
+                  "id": "6a32ea9f-8c16-44cd-a450-66602ce38733",
+                  "type": "date",
+                  "widget-type": "date/single"
+                },
+                "fecha_hasta": {
+                  "name": "fecha_hasta",
+                  "display-name": "Fecha Hasta",
+                  "id": "f1e04985-9279-4752-bf00-a512db78729a",
+                  "type": "date",
+                  "widget-type": "date/single"
+                },
+                "modelo": {
+                  "display-name": "Modelo",
+                  "name": "modelo",
+                  "id": "c9b2df24-023b-47b8-b676-fe18858ca6d7",
+                  "type": "text",
+                  "widget-type": "category"
+                },
+                "sucursal": {
+                  "display-name": "Sucursal",
+                  "name": "sucursal",
+                  "id": "269a25d5-4b8f-4f65-a3c1-5d9cca9d4eb7",
+                  "type": "text",
+                  "widget-type": "category"
+                }
+              }
+            }
+          ]
+        },
+        "dimension_mappings": null,
+        "id": 237,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "display": "bar",
+        "archived_directly": false,
+        "entity_id": "3Pq5K0rnzXX1imywhDNQR",
+        "collection_preview": true,
+        "visualization_settings": {
+          "graph.show_trendline": false,
+          "graph.show_values": true,
+          "table.cell_column": "Online/Digital",
+          "graph.metrics": [
+            "Efectivo",
+            "Online/Digital"
+          ],
+          "graph.label_value_formatting": "compact",
+          "table.pivot_column": "Efectivo",
+          "graph.x_axis.scale": "timeseries",
+          "graph.dimensions": [
+            "Semana"
+          ],
+          "stackable.stack_type": "normalized",
+          "graph.split_panels": false
+        },
+        "metabase_version": "v0.60.4.4 (65c9d32)",
+        "parameters": [
+          {
+            "id": "6a32ea9f-8c16-44cd-a450-66602ce38733",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_desde"
+              ]
+            ],
+            "name": "Fecha Desde",
+            "slug": "fecha_desde",
+            "isMultiSelect": false
+          },
+          {
+            "id": "f1e04985-9279-4752-bf00-a512db78729a",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_hasta"
+              ]
+            ],
+            "name": "Fecha Hasta",
+            "slug": "fecha_hasta",
+            "isMultiSelect": false
+          },
+          {
+            "id": "c9b2df24-023b-47b8-b676-fe18858ca6d7",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "modelo"
+              ]
+            ],
+            "name": "Modelo",
+            "slug": "modelo",
+            "isMultiSelect": false
+          },
+          {
+            "id": "269a25d5-4b8f-4f65-a3c1-5d9cca9d4eb7",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "sucursal"
+              ]
+            ],
+            "name": "Sucursal",
+            "slug": "sucursal",
+            "isMultiSelect": false
+          }
+        ],
+        "dashboard_id": null,
+        "created_at": "2026-05-16T19:53:12.152349Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-05-17T20:59:27.834959Z",
+      "col": 0,
+      "id": 255,
+      "parameter_mappings": [
+        {
+          "parameter_id": "80406a79",
+          "card_id": 237,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_desde"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "76a25608",
+          "card_id": 237,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_hasta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "14de3ae3",
+          "card_id": 237,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "modelo"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "521c8398",
+          "card_id": 237,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "sucursal"
+            ]
+          ]
+        }
+      ],
+      "card_id": 237,
+      "entity_id": "QGCO6h8JaOmhmsOwd1U06",
+      "visualization_settings": {},
+      "size_y": 8,
+      "dashboard_id": 78,
+      "created_at": "2026-05-16T21:31:26.110523Z",
+      "row": 74
+    },
+    {
+      "size_x": 24,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": "2026-05-17T21:04:24.480868Z",
+        "description": null,
+        "archived": false,
+        "view_count": 76,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Mes",
+            "lib/original-name": "Mes",
+            "name": "Mes",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Mes",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Mes",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Mes",
+            "display_name": "Mes",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 5,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 8.0
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "timestamptz",
+            "semantic_type": null,
+            "lib/deduplicated-name": "fecha_orden",
+            "lib/original-name": "fecha_orden",
+            "name": "fecha_orden",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "fecha_orden",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "fecha_orden",
+              {
+                "base-type": "type/DateTimeWithLocalTZ"
+              }
+            ],
+            "effective_type": "type/DateTimeWithLocalTZ",
+            "lib/desired-column-alias": "fecha_orden",
+            "display_name": "fecha_orden",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 5,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/DateTime": {
+                  "earliest": "2025-12-31T23:00:00Z",
+                  "latest": "2026-04-30T22:00:00Z"
+                }
+              }
+            },
+            "base_type": "type/DateTimeWithLocalTZ"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Dinero en Punto Ciego (ARS)",
+            "lib/original-name": "Dinero en Punto Ciego (ARS)",
+            "name": "Dinero en Punto Ciego (ARS)",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Dinero en Punto Ciego (ARS)",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Dinero en Punto Ciego (ARS)",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Dinero en Punto Ciego (ARS)",
+            "display_name": "Dinero en Punto Ciego (ARS)",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 5,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 4556850.0,
+                  "q1": 8498925.825,
+                  "q3": 14057456.0025,
+                  "max": 14261478.839999998,
+                  "sd": 3944828.03495708,
+                  "avg": 10549126.066
+                }
+              }
+            },
+            "base_type": "type/Float"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 23,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 12,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Agujero Negro",
+        "document_id": null,
+        "last_used_at": "2026-05-17T21:50:30.935095Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": 8,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-05-17T21:04:24.483447Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "database": 2,
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT\n    TO_CHAR(DATE_TRUNC('month', fecha), 'TMMon YYYY') AS \"Mes\",\n    DATE_TRUNC('month', fecha)                        AS \"fecha_orden\",\n    COALESCE(SUM(monto), 0)                           AS \"Dinero en Punto Ciego (ARS)\"\nFROM bi_gastos_clasificados\nWHERE 1=1\n  [[AND fecha >= {{fecha_desde}}]]\n  [[AND fecha <= {{fecha_hasta}}]]\n  [[AND modelo = {{modelo}}]]\n  [[AND sucursal = {{sucursal}}]]\n  -- Atrapamos todas las variantes de basura contable\n  AND (\n      categoria IS NULL \n      OR TRIM(categoria) = ''\n      OR LOWER(TRIM(categoria)) IN ('nan', 'nan\\n', 'sin clasificar')\n      OR categoria ILIKE '%sin clasificar%'\n  )\nGROUP BY DATE_TRUNC('month', fecha)\nORDER BY DATE_TRUNC('month', fecha);",
+              "template-tags": {
+                "fecha_desde": {
+                  "name": "fecha_desde",
+                  "display-name": "Fecha Desde",
+                  "id": "d9182505-9317-4149-94f4-2a0ace8bbad0",
+                  "type": "date",
+                  "widget-type": "date/single"
+                },
+                "fecha_hasta": {
+                  "name": "fecha_hasta",
+                  "display-name": "Fecha Hasta",
+                  "id": "08ad538e-d816-40b6-96a8-ec914515c965",
+                  "type": "date",
+                  "widget-type": "date/single"
+                },
+                "modelo": {
+                  "display-name": "Modelo",
+                  "name": "modelo",
+                  "id": "4f5308f8-f5de-47d4-95ff-81478b124843",
+                  "type": "text",
+                  "widget-type": "category"
+                },
+                "sucursal": {
+                  "display-name": "Sucursal",
+                  "name": "sucursal",
+                  "id": "4d069b7c-313d-4d83-8a5f-9993832fd7ae",
+                  "type": "text",
+                  "widget-type": "category"
+                }
+              }
+            }
+          ]
+        },
+        "dimension_mappings": null,
+        "id": 245,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "display": "bar",
+        "archived_directly": false,
+        "entity_id": "YuMdLPQTeO45XVG9DUthU",
+        "collection_preview": true,
+        "visualization_settings": {
+          "scalar.segments": [
+            {
+              "min": 0,
+              "max": 1,
+              "color": "#E3595E",
+              "label": ""
+            }
+          ],
+          "graph.show_trendline": false,
+          "graph.show_values": true,
+          "graph.series_order_dimension": null,
+          "graph.metrics": [
+            "Dinero en Punto Ciego (ARS)"
+          ],
+          "graph.series_order": null,
+          "column_settings": {
+            "[\"name\",\"Dinero en Punto Ciego (ARS)\"]": {
+              "number_style": "currency",
+              "currency_style": "narrowSymbol",
+              "decimals": 0
+            }
+          },
+          "series_settings": {
+            "Dinero en Punto Ciego (ARS)": {
+              "color": "#E75454"
+            }
+          },
+          "graph.x_axis.scale": "ordinal",
+          "graph.dimensions": [
+            "Mes"
+          ]
+        },
+        "metabase_version": "v0.60.4.4 (65c9d32)",
+        "parameters": [
+          {
+            "id": "d9182505-9317-4149-94f4-2a0ace8bbad0",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_desde"
+              ]
+            ],
+            "name": "Fecha Desde",
+            "slug": "fecha_desde",
+            "isMultiSelect": false
+          },
+          {
+            "id": "08ad538e-d816-40b6-96a8-ec914515c965",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_hasta"
+              ]
+            ],
+            "name": "Fecha Hasta",
+            "slug": "fecha_hasta",
+            "isMultiSelect": false
+          },
+          {
+            "id": "4f5308f8-f5de-47d4-95ff-81478b124843",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "modelo"
+              ]
+            ],
+            "name": "Modelo",
+            "slug": "modelo",
+            "isMultiSelect": false
+          },
+          {
+            "id": "4d069b7c-313d-4d83-8a5f-9993832fd7ae",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "sucursal"
+              ]
+            ],
+            "name": "Sucursal",
+            "slug": "sucursal",
+            "isMultiSelect": false
+          }
+        ],
+        "dashboard_id": 78,
+        "created_at": "2026-05-17T19:26:23.572186Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-05-17T20:59:27.834959Z",
+      "col": 0,
+      "id": 256,
+      "parameter_mappings": [
+        {
+          "parameter_id": "80406a79",
+          "card_id": 245,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_desde"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "76a25608",
+          "card_id": 245,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_hasta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "14de3ae3",
+          "card_id": 245,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "modelo"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "521c8398",
+          "card_id": 245,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "sucursal"
+            ]
+          ]
+        }
+      ],
+      "card_id": 245,
+      "entity_id": "cGG9zz0RvgfCfhM9MIU7G",
+      "visualization_settings": {},
+      "size_y": 6,
+      "dashboard_id": 78,
+      "created_at": "2026-05-17T19:26:23.617063Z",
+      "row": 82
+    },
+    {
+      "size_x": 15,
+      "dashboard_tab_id": null,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": "2026-05-17T21:04:24.564525Z",
+        "description": null,
+        "archived": false,
+        "view_count": 74,
+        "collection_position": null,
+        "source_card_id": null,
+        "table_id": null,
+        "result_metadata": [
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Mes",
+            "lib/original-name": "Mes",
+            "name": "Mes",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Mes",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Mes",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Mes",
+            "display_name": "Mes",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 5,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 8.0
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Sucursal",
+            "lib/original-name": "Sucursal",
+            "name": "Sucursal",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Sucursal",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Sucursal",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Sucursal",
+            "display_name": "Sucursal",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 33,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 8.10576923076923
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "text",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Modelo",
+            "lib/original-name": "Modelo",
+            "name": "Modelo",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Modelo",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Modelo",
+              {
+                "base-type": "type/Text"
+              }
+            ],
+            "effective_type": "type/Text",
+            "lib/desired-column-alias": "Modelo",
+            "display_name": "Modelo",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 3,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Text": {
+                  "percent-json": 0.0,
+                  "percent-url": 0.0,
+                  "percent-email": 0.0,
+                  "percent-state": 0.0,
+                  "average-length": 7.326923076923077
+                }
+              }
+            },
+            "base_type": "type/Text"
+          },
+          {
+            "database_type": "int8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Cantidad de Tickets",
+            "lib/original-name": "Cantidad de Tickets",
+            "name": "Cantidad de Tickets",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Cantidad de Tickets",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Cantidad de Tickets",
+              {
+                "base-type": "type/BigInteger"
+              }
+            ],
+            "effective_type": "type/BigInteger",
+            "lib/desired-column-alias": "Cantidad de Tickets",
+            "display_name": "Cantidad de Tickets",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 13,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 1.0,
+                  "q1": 1.5906001785607486,
+                  "q3": 4.76986141339219,
+                  "max": 18.0,
+                  "sd": 3.1173075598508904,
+                  "avg": 3.7211538461538463
+                }
+              }
+            },
+            "base_type": "type/BigInteger"
+          },
+          {
+            "database_type": "float8",
+            "semantic_type": null,
+            "lib/deduplicated-name": "Monto Sin Clasificar (ARS)",
+            "lib/original-name": "Monto Sin Clasificar (ARS)",
+            "name": "Monto Sin Clasificar (ARS)",
+            "lib/source": "source/native",
+            "lib/source-column-alias": "Monto Sin Clasificar (ARS)",
+            "source": "native",
+            "field_ref": [
+              "field",
+              "Monto Sin Clasificar (ARS)",
+              {
+                "base-type": "type/Float"
+              }
+            ],
+            "effective_type": "type/Float",
+            "lib/desired-column-alias": "Monto Sin Clasificar (ARS)",
+            "display_name": "Monto Sin Clasificar (ARS)",
+            "fingerprint": {
+              "global": {
+                "distinct-count": 97,
+                "nil%": 0.0
+              },
+              "type": {
+                "type/Number": {
+                  "min": 1000.0,
+                  "q1": 22864.114108081565,
+                  "q3": 333405.0,
+                  "max": 7181920.1,
+                  "sd": 1185368.0523608713,
+                  "avg": 507169.52240384615
+                }
+              }
+            },
+            "base_type": "type/Float"
+          }
+        ],
+        "embedding_type": null,
+        "initially_published_at": null,
+        "can_write": true,
+        "card_schema": 23,
+        "database_id": 2,
+        "enable_embedding": false,
+        "collection_id": 12,
+        "query_type": "native",
+        "download_perms": "full",
+        "name": "Auditoría: Rendición de Cuentas por Sucursal",
+        "document_id": null,
+        "last_used_at": "2026-05-17T21:50:30.935095Z",
+        "type": "question",
+        "dimensions": null,
+        "query_average_duration": 10,
+        "creator_id": 1,
+        "moderation_reviews": [],
+        "updated_at": "2026-05-17T21:04:24.566857Z",
+        "made_public_by_id": null,
+        "embedding_params": null,
+        "cache_ttl": null,
+        "dataset_query": {
+          "lib/type": "mbql/query",
+          "database": 2,
+          "stages": [
+            {
+              "lib/type": "mbql.stage/native",
+              "native": "SELECT\n    TO_CHAR(DATE_TRUNC('month', g.fecha), 'TMMon YYYY') AS \"Mes\",\n    g.sucursal                                          AS \"Sucursal\",\n    g.modelo                                            AS \"Modelo\",\n    COUNT(*)                                            AS \"Cantidad de Tickets\",\n    SUM(g.monto)                                        AS \"Monto Sin Clasificar (ARS)\"\nFROM bi_gastos_clasificados g\nWHERE 1=1\n  [[AND g.fecha >= {{fecha_desde}}]]\n  [[AND g.fecha <= {{fecha_hasta}}]]\n  [[AND g.modelo = {{modelo}}]]\n  [[AND g.sucursal = {{sucursal}}]]\n  -- Capturamos el Agujero Negro\n  AND (\n      g.categoria IS NULL \n      OR TRIM(g.categoria) = ''\n      OR LOWER(TRIM(g.categoria)) IN ('nan', 'nan\\n', 'sin clasificar')\n      OR g.categoria ILIKE '%sin clasificar%'\n  )\nGROUP BY DATE_TRUNC('month', g.fecha), g.sucursal, g.modelo\nORDER BY DATE_TRUNC('month', g.fecha) DESC, \"Monto Sin Clasificar (ARS)\" DESC;",
+              "template-tags": {
+                "fecha_desde": {
+                  "type": "date",
+                  "display-name": "Fecha Desde",
+                  "name": "fecha_desde",
+                  "id": "8f850e5d-a992-4318-a7d5-fdd47fe2a6d6",
+                  "widget-type": "date/single"
+                },
+                "fecha_hasta": {
+                  "type": "date",
+                  "display-name": "Fecha Hasta",
+                  "name": "fecha_hasta",
+                  "id": "54433f48-1f4b-42de-b119-40d046318a31",
+                  "widget-type": "date/single"
+                },
+                "modelo": {
+                  "display-name": "Modelo",
+                  "type": "text",
+                  "name": "modelo",
+                  "id": "b97ce05a-21d5-4e46-8d3e-23647dabe1f0",
+                  "widget-type": "category"
+                },
+                "sucursal": {
+                  "display-name": "Sucursal",
+                  "type": "text",
+                  "name": "sucursal",
+                  "id": "33383f2d-5690-46d2-8568-ee16476c5338",
+                  "widget-type": "category"
+                }
+              }
+            }
+          ]
+        },
+        "dimension_mappings": null,
+        "id": 246,
+        "legacy_query": null,
+        "parameter_mappings": [],
+        "display": "table",
+        "archived_directly": false,
+        "entity_id": "WnnmUk9OwY2QXHK_2eCtH",
+        "collection_preview": true,
+        "visualization_settings": {
+          "table.pivot_column": "Modelo",
+          "table.cell_column": "Cantidad de Tickets"
+        },
+        "metabase_version": "v0.60.4.4 (65c9d32)",
+        "parameters": [
+          {
+            "id": "8f850e5d-a992-4318-a7d5-fdd47fe2a6d6",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_desde"
+              ]
+            ],
+            "name": "Fecha Desde",
+            "slug": "fecha_desde",
+            "isMultiSelect": false
+          },
+          {
+            "id": "54433f48-1f4b-42de-b119-40d046318a31",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "fecha_hasta"
+              ]
+            ],
+            "name": "Fecha Hasta",
+            "slug": "fecha_hasta",
+            "isMultiSelect": false
+          },
+          {
+            "id": "b97ce05a-21d5-4e46-8d3e-23647dabe1f0",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "modelo"
+              ]
+            ],
+            "name": "Modelo",
+            "slug": "modelo",
+            "isMultiSelect": false
+          },
+          {
+            "id": "33383f2d-5690-46d2-8568-ee16476c5338",
+            "type": "string/=",
+            "target": [
+              "variable",
+              [
+                "template-tag",
+                "sucursal"
+              ]
+            ],
+            "name": "Sucursal",
+            "slug": "sucursal",
+            "isMultiSelect": false
+          }
+        ],
+        "dashboard_id": 78,
+        "created_at": "2026-05-17T20:21:28.784365Z",
+        "public_uuid": null
+      },
+      "updated_at": "2026-05-17T21:49:42.981687Z",
+      "col": 0,
+      "id": 257,
+      "parameter_mappings": [
+        {
+          "parameter_id": "80406a79",
+          "card_id": 246,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_desde"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "76a25608",
+          "card_id": 246,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "fecha_hasta"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "14de3ae3",
+          "card_id": 246,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "modelo"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "521c8398",
+          "card_id": 246,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "sucursal"
+            ]
+          ]
+        }
+      ],
+      "card_id": 246,
+      "entity_id": "cO-RFdJrROul9FbiBJgXc",
+      "visualization_settings": {
+        "table.pivot_column": "Modelo",
+        "table.cell_column": "Cantidad de Tickets",
+        "column_settings": {
+          "[\"name\",\"Cantidad de Tickets\"]": {
+            "click_behavior": {
+              "type": "crossfilter"
+            }
+          }
+        }
+      },
+      "size_y": 9,
+      "dashboard_id": 78,
+      "created_at": "2026-05-17T20:21:28.80075Z",
+      "row": 88
+    }
+  ],
+  "embedding_type": null,
+  "initially_published_at": null,
+  "can_write": true,
+  "can_set_cache_policy": true,
+  "tabs": [],
+  "enable_embedding": false,
+  "collection_id": 12,
+  "show_in_getting_started": false,
+  "name": "TDE - Dashboard",
+  "is_remote_synced": false,
+  "width": "fixed",
+  "caveats": null,
+  "collection_authority_level": null,
+  "creator_id": 1,
+  "can_restore": false,
+  "moderation_reviews": [],
+  "updated_at": "2026-05-17T21:33:56.408173Z",
+  "made_public_by_id": null,
+  "embedding_params": null,
+  "cache_ttl": null,
+  "last_used_param_values": {},
+  "id": 78,
+  "last_viewed_at": "2026-05-17T21:50:30.911584Z",
+  "position": null,
+  "archived_directly": false,
+  "entity_id": "PSCsfSZ6Q13UyfQBN0NLA",
+  "param_fields": {},
+  "last-edit-info": {
+    "id": 1,
+    "email": "david@datalive.com",
+    "first_name": "David",
+    "last_name": null,
+    "timestamp": "2026-05-17T21:49:43.042028Z"
+  },
+  "collection": {
+    "authority_level": null,
+    "description": null,
+    "archived": false,
+    "workspace_id": null,
+    "slug": "tde",
+    "archive_operation_id": null,
+    "name": "TDE",
+    "is_remote_synced": false,
+    "personal_owner_id": null,
+    "type": null,
+    "is_sample": false,
+    "effective_location": "/",
+    "id": 12,
+    "archived_directly": null,
+    "entity_id": "yB-P7TAiF3pAkd2B9GqN7",
+    "location": "/",
+    "namespace": null,
+    "is_personal": false,
+    "created_at": "2026-05-13T06:46:13.639993Z"
+  },
+  "parameters": [
+    {
+      "name": "Fecha desde",
+      "slug": "fecha_desde",
+      "id": "80406a79",
+      "type": "date/single",
+      "sectionId": "date"
+    },
+    {
+      "name": "Fecha hasta",
+      "slug": "fecha_hasta",
+      "id": "76a25608",
+      "type": "date/single",
+      "sectionId": "date"
+    },
+    {
+      "name": "Modelo",
+      "slug": "modelo",
+      "id": "14de3ae3",
+      "type": "category",
+      "sectionId": "string",
+      "values_source_type": "static-list",
+      "values_source_config": {
+        "values": [
+          [
+            "COFO"
+          ],
+          [
+            "FRANQUICIA"
+          ],
+          [
+            "PROPIA"
+          ]
+        ]
+      },
+      "values_query_type": "list"
+    },
+    {
+      "name": "Sucursal",
+      "slug": "sucursal",
+      "id": "521c8398",
+      "type": "category",
+      "sectionId": "string",
+      "values_source_type": "card",
+      "values_source_config": {
+        "card_id": 243,
+        "value_field": [
+          "field",
+          "Sucursal",
+          {
+            "base-type": "type/Text"
+          }
+        ]
+      },
+      "values_query_type": "list"
+    }
+  ],
+  "auto_apply_filters": true,
+  "created_at": "2026-05-16T21:02:31.133095Z",
+  "public_uuid": null,
+  "points_of_interest": null,
+  "can_delete": false
+}

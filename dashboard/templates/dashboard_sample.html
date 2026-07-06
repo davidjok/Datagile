@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datalive — Resumen Ejecutivo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Colores de AuditFlow Landing v3 */
+            --bg:        #FDFCF9;
+            --bg2:       #F5F2EC;
+            --surface:   #FFFFFF;
+            
+            --ink:       #1A1814;
+            --ink2:      #4A453E;
+            --ink3:      #6B665E;
+            
+            --sb-bg:     #1A1814;
+            --sb-text:   #FDFCF9;
+            --sb-hover:  rgba(253,252,249,0.08);
+
+            --gold:      #BFA071;
+            --gold-bg:   #F5EDDA;
+            
+            --green:     #1A3A34;
+            --green-bg:  #E8EFEB;
+            --red:       #8B1A1A;
+            --red-bg:    #F5E4E4;
+            
+            --rule:      rgba(26,24,20,0.10);
+
+            --serif: 'Playfair Display', Georgia, serif;
+            --sans:  'Inter', -apple-system, sans-serif;
+            --mono:  'IBM Plex Mono', ui-monospace, monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background: var(--bg); 
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 14px;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR (Navegación principal) */
+        .sidebar {
+            width: 240px;
+            background: var(--sb-bg);
+            color: var(--sb-text);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--gold);
+        }
+
+        .logo {
+            padding: 24px;
+            font-family: var(--serif);
+            font-size: 20px;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .logo span { color: var(--gold); }
+
+        .nav-items { flex: 1; padding: 24px 0; }
+        .nav-item {
+            padding: 12px 24px;
+            cursor: pointer;
+            color: rgba(255,255,255,0.6);
+            transition: 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .nav-item:hover { background: var(--sb-hover); color: white; }
+        .nav-item.active {
+            background: var(--sb-hover);
+            color: white;
+            border-left-color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg2);
+            overflow-y: auto;
+        }
+
+        /* POWER BI STYLE FILTER BAR */
+        .filter-bar {
+            background: var(--surface);
+            padding: 16px 32px;
+            border-bottom: 1px solid var(--rule);
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .filter-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--ink3);
+            font-weight: 600;
+        }
+        .filter-select {
+            padding: 6px 12px;
+            border: 1px solid var(--rule);
+            background: var(--bg);
+            border-radius: 4px;
+            font-family: var(--sans);
+            font-size: 13px;
+            color: var(--ink);
+            min-width: 160px;
+            outline: none;
+            cursor: pointer;
+        }
+        .filter-select:focus { border-color: var(--gold); }
+
+        /* DASHBOARD CONTENT */
+        .content {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .page-header h1 {
+            font-family: var(--serif);
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+        .page-header p { color: var(--ink3); }
+
+        /* KPI CARDS */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .kpi-card {
+            background: var(--surface);
+            padding: 24px;
+            border: 1px solid var(--rule);
+            border-top: 3px solid var(--ink);
+        }
+        .kpi-card.highlight { border-top-color: var(--gold); background: var(--gold-bg); }
+        .kpi-card.alert { border-top-color: var(--red); }
+        
+        .kpi-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--ink3);
+            margin-bottom: 8px;
+        }
+        .kpi-value {
+            font-family: var(--mono);
+            font-size: 28px;
+            font-weight: 500;
+            color: var(--ink);
+        }
+        .kpi-sub {
+            font-size: 12px;
+            margin-top: 8px;
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .kpi-sub.negative { color: var(--red); }
+
+        /* DATA TABLES & CHARTS AREA */
+        .data-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--rule);
+            padding: 24px;
+        }
+        .panel-title {
+            font-family: var(--serif);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--rule);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th {
+            font-size: 12px;
+            color: var(--ink3);
+            text-transform: uppercase;
+            padding: 12px 8px;
+            border-bottom: 1px solid var(--rule);
+        }
+        td {
+            padding: 12px 8px;
+            border-bottom: 1px solid rgba(26,24,20,0.05);
+            font-size: 13px;
+        }
+        td.money { font-family: var(--mono); text-align: right; }
+        th.right { text-align: right; }
+
+        .tag {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .tag.ok { background: var(--green-bg); color: var(--green); }
+        .tag.warning { background: var(--red-bg); color: var(--red); }
+
+        /* MOCK CHART */
+        .mock-chart {
+            height: 200px;
+            width: 100%;
+            background: linear-gradient(to top, rgba(191,160,113,0.1), transparent);
+            border-bottom: 2px solid var(--gold);
+            position: relative;
+            margin-top: 16px;
+        }
+        .mock-line {
+            position: absolute;
+            bottom: 0; left: 0; right: 0; top: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,80 Q25,20 50,50 T100,10" fill="none" stroke="%23BFA071" stroke-width="2"/></svg>');
+            background-size: 100% 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo">Datalive<span>.</span></div>
+        <div class="nav-items">
+            <div class="nav-item active">1. Resumen Ejecutivo</div>
+            <div class="nav-item">2. Operaciones y Canales</div>
+            <div class="nav-item">3. Finanzas y Flujo de Caja</div>
+            <div class="nav-item">4. Auditoría y Mermas</div>
+            <div class="nav-item">5. Control Fiscal</div>
+        </div>
+    </div>
+
+    <!-- MAIN APP AREA -->
+    <div class="main">
+        
+        <!-- POWER BI STYLE FILTER BAR -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <span class="filter-label">Fecha</span>
+                <select class="filter-select">
+                    <option>Hoy (En vivo)</option>
+                    <option>Últimos 7 días</option>
+                    <option selected>Este Mes</option>
+                    <option>Mes Anterior</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Supervisor (tiendas.supervisor)</span>
+                <select class="filter-select">
+                    <option>Todos los supervisores</option>
+                    <option>Carlos Mendoza</option>
+                    <option>Ana Ledesma</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Modelo (tiendas.modelo)</span>
+                <select class="filter-select">
+                    <option>Todos los modelos</option>
+                    <option>Franquicia</option>
+                    <option>Local Propio</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <div class="page-header">
+                <h1>Resumen Ejecutivo</h1>
+                <p>Métricas consolidadas de la tabla <code>ventas</code> y <code>tiendas</code>.</p>
+            </div>
+
+            <!-- KPIS -->
+            <div class="kpi-grid">
+                <div class="kpi-card highlight">
+                    <div class="kpi-title">Ventas Totales (total_vtas)</div>
+                    <div class="kpi-value">$ 14.5M</div>
+                    <div class="kpi-sub">↑ +12% vs mes anterior</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Neto del Día (neto_dia)</div>
+                    <div class="kpi-value">$ 3.2M</div>
+                    <div class="kpi-sub">↑ +5% de rentabilidad</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Efectivo vs Online</div>
+                    <div class="kpi-value">42% / 58%</div>
+                    <div class="kpi-sub">vtas_efectivo / vtas_online</div>
+                </div>
+                <div class="kpi-card alert">
+                    <div class="kpi-title">Alertas de Fraude</div>
+                    <div class="kpi-value">3 Locales</div>
+                    <div class="kpi-sub negative">↓ Revisar tabla decomisos</div>
+                </div>
+            </div>
+
+            <!-- DATA TABLES & CHARTS -->
+            <div class="data-grid">
+                
+                <!-- TOP TIENDAS TABLE -->
+                <div class="panel">
+                    <div class="panel-title">
+                        <span>Rendimiento por Sucursal</span>
+                        <span style="color: var(--gold); font-size: 13px;">Ver reporte completo →</span>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sucursal (v_ventas_tiendas)</th>
+                                <th>Supervisor</th>
+                                <th>Comandas</th>
+                                <th class="right">Venta Total</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Palermo Hollywood</strong></td>
+                                <td>Ana Ledesma</td>
+                                <td>450</td>
+                                <td class="money">$ 2,450,000</td>
+                                <td><span class="tag ok">Óptimo</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Belgrano R</strong></td>
+                                <td>Carlos Mendoza</td>
+                                <td>380</td>
+                                <td class="money">$ 1,980,000</td>
+                                <td><span class="tag ok">Óptimo</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Caballito Centro</strong></td>
+                                <td>Ana Ledesma</td>
+                                <td>210</td>
+                                <td class="money">$ 850,000</td>
+                                <td><span class="tag warning">Descuadre</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- EVOLUTION CHART MOCK -->
+                <div class="panel">
+                    <div class="panel-title">Evolución de Ventas</div>
+                    <div class="mock-chart">
+                        <div class="mock-line"></div>
+                    </div>
+                    <div style="margin-top: 12px; font-size: 12px; color: var(--ink3); text-align: center;">
+                        Agrupado por fecha (tabla <code>ventas.fecha</code>)
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

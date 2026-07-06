@@ -1,0 +1,334 @@
+{
+  "cache_invalidated_at": "2026-05-17T21:04:24.480868Z",
+  "description": null,
+  "archived": false,
+  "view_count": 76,
+  "collection_position": null,
+  "source_card_id": null,
+  "table_id": null,
+  "can_run_adhoc_query": true,
+  "result_metadata": [
+    {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Mes",
+      "lib/original-name": "Mes",
+      "name": "Mes",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Mes",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "Mes",
+        {
+          "base-type": "type/Text"
+        }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Mes",
+      "display_name": "Mes",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 5,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/Text": {
+            "percent-json": 0.0,
+            "percent-url": 0.0,
+            "percent-email": 0.0,
+            "percent-state": 0.0,
+            "average-length": 8.0
+          }
+        }
+      },
+      "base_type": "type/Text"
+    },
+    {
+      "database_type": "timestamptz",
+      "semantic_type": null,
+      "lib/deduplicated-name": "fecha_orden",
+      "lib/original-name": "fecha_orden",
+      "name": "fecha_orden",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "fecha_orden",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "fecha_orden",
+        {
+          "base-type": "type/DateTimeWithLocalTZ"
+        }
+      ],
+      "effective_type": "type/DateTimeWithLocalTZ",
+      "lib/desired-column-alias": "fecha_orden",
+      "display_name": "fecha_orden",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 5,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/DateTime": {
+            "earliest": "2025-12-31T23:00:00Z",
+            "latest": "2026-04-30T22:00:00Z"
+          }
+        }
+      },
+      "base_type": "type/DateTimeWithLocalTZ"
+    },
+    {
+      "database_type": "float8",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Dinero en Punto Ciego (ARS)",
+      "lib/original-name": "Dinero en Punto Ciego (ARS)",
+      "name": "Dinero en Punto Ciego (ARS)",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Dinero en Punto Ciego (ARS)",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "Dinero en Punto Ciego (ARS)",
+        {
+          "base-type": "type/Float"
+        }
+      ],
+      "effective_type": "type/Float",
+      "lib/desired-column-alias": "Dinero en Punto Ciego (ARS)",
+      "display_name": "Dinero en Punto Ciego (ARS)",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 5,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/Number": {
+            "min": 4556850.0,
+            "q1": 8498925.825,
+            "q3": 14057456.0025,
+            "max": 14261478.839999998,
+            "sd": 3944828.03495708,
+            "avg": 10549126.066
+          }
+        }
+      },
+      "base_type": "type/Float"
+    }
+  ],
+  "embedding_type": null,
+  "creator": {
+    "email": "david@datalive.com",
+    "first_name": "David",
+    "is_data_analyst": false,
+    "last_login": "2026-05-23T11:45:29.877571Z",
+    "is_qbnewb": false,
+    "is_superuser": true,
+    "id": 1,
+    "last_name": null,
+    "tenant_id": null,
+    "date_joined": "2026-05-09T13:59:47.1704Z",
+    "common_name": "David"
+  },
+  "initially_published_at": null,
+  "can_write": true,
+  "card_schema": 23,
+  "database_id": 2,
+  "enable_embedding": false,
+  "collection_id": 12,
+  "query_type": "native",
+  "name": "Agujero Negro",
+  "last_query_start": "2026-05-17T21:50:30.854827Z",
+  "is_remote_synced": false,
+  "dashboard_count": 1,
+  "document_id": null,
+  "last_used_at": "2026-05-17T21:50:30.935095Z",
+  "dashboard": {
+    "name": "TDE - Dashboard",
+    "id": 78,
+    "moderation_status": null
+  },
+  "type": "question",
+  "dimensions": null,
+  "average_query_time": 16.88235294117647,
+  "creator_id": 1,
+  "can_restore": false,
+  "moderation_reviews": [],
+  "updated_at": "2026-05-17T21:04:24.483447Z",
+  "made_public_by_id": null,
+  "embedding_params": null,
+  "cache_ttl": null,
+  "dataset_query": {
+    "lib/type": "mbql/query",
+    "database": 2,
+    "stages": [
+      {
+        "lib/type": "mbql.stage/native",
+        "native": "SELECT\n    TO_CHAR(DATE_TRUNC('month', fecha), 'TMMon YYYY') AS \"Mes\",\n    DATE_TRUNC('month', fecha)                        AS \"fecha_orden\",\n    COALESCE(SUM(monto), 0)                           AS \"Dinero en Punto Ciego (ARS)\"\nFROM bi_gastos_clasificados\nWHERE 1=1\n  [[AND fecha >= {{fecha_desde}}]]\n  [[AND fecha <= {{fecha_hasta}}]]\n  [[AND modelo = {{modelo}}]]\n  [[AND sucursal = {{sucursal}}]]\n  -- Atrapamos todas las variantes de basura contable\n  AND (\n      categoria IS NULL \n      OR TRIM(categoria) = ''\n      OR LOWER(TRIM(categoria)) IN ('nan', 'nan\\n', 'sin clasificar')\n      OR categoria ILIKE '%sin clasificar%'\n  )\nGROUP BY DATE_TRUNC('month', fecha)\nORDER BY DATE_TRUNC('month', fecha);",
+        "template-tags": {
+          "fecha_desde": {
+            "name": "fecha_desde",
+            "display-name": "Fecha Desde",
+            "id": "d9182505-9317-4149-94f4-2a0ace8bbad0",
+            "type": "date",
+            "widget-type": "date/single"
+          },
+          "fecha_hasta": {
+            "name": "fecha_hasta",
+            "display-name": "Fecha Hasta",
+            "id": "08ad538e-d816-40b6-96a8-ec914515c965",
+            "type": "date",
+            "widget-type": "date/single"
+          },
+          "modelo": {
+            "display-name": "Modelo",
+            "name": "modelo",
+            "id": "4f5308f8-f5de-47d4-95ff-81478b124843",
+            "type": "text",
+            "widget-type": "category"
+          },
+          "sucursal": {
+            "display-name": "Sucursal",
+            "name": "sucursal",
+            "id": "4d069b7c-313d-4d83-8a5f-9993832fd7ae",
+            "type": "text",
+            "widget-type": "category"
+          }
+        }
+      }
+    ]
+  },
+  "dimension_mappings": null,
+  "id": 245,
+  "legacy_query": null,
+  "parameter_mappings": [],
+  "can_manage_db": true,
+  "display": "bar",
+  "archived_directly": false,
+  "entity_id": "YuMdLPQTeO45XVG9DUthU",
+  "param_fields": {},
+  "collection_preview": true,
+  "last-edit-info": {
+    "id": 1,
+    "email": "david@datalive.com",
+    "first_name": "David",
+    "last_name": null,
+    "timestamp": "2026-05-17T21:04:24.496333Z"
+  },
+  "visualization_settings": {
+    "scalar.segments": [
+      {
+        "min": 0,
+        "max": 1,
+        "color": "#E3595E",
+        "label": ""
+      }
+    ],
+    "graph.show_trendline": false,
+    "graph.show_values": true,
+    "graph.series_order_dimension": null,
+    "graph.metrics": [
+      "Dinero en Punto Ciego (ARS)"
+    ],
+    "graph.series_order": null,
+    "column_settings": {
+      "[\"name\",\"Dinero en Punto Ciego (ARS)\"]": {
+        "number_style": "currency",
+        "currency_style": "narrowSymbol",
+        "decimals": 0
+      }
+    },
+    "series_settings": {
+      "Dinero en Punto Ciego (ARS)": {
+        "color": "#E75454"
+      }
+    },
+    "graph.x_axis.scale": "ordinal",
+    "graph.dimensions": [
+      "Mes"
+    ]
+  },
+  "collection": {
+    "authority_level": null,
+    "description": null,
+    "archived": false,
+    "workspace_id": null,
+    "slug": "tde",
+    "archive_operation_id": null,
+    "name": "TDE",
+    "is_remote_synced": false,
+    "personal_owner_id": null,
+    "type": null,
+    "is_sample": false,
+    "id": 12,
+    "archived_directly": null,
+    "entity_id": "yB-P7TAiF3pAkd2B9GqN7",
+    "location": "/",
+    "namespace": null,
+    "is_personal": false,
+    "created_at": "2026-05-13T06:46:13.639993Z"
+  },
+  "metabase_version": "v0.60.4.4 (65c9d32)",
+  "parameters": [
+    {
+      "id": "d9182505-9317-4149-94f4-2a0ace8bbad0",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "fecha_desde"
+        ]
+      ],
+      "name": "Fecha Desde",
+      "slug": "fecha_desde",
+      "isMultiSelect": false
+    },
+    {
+      "id": "08ad538e-d816-40b6-96a8-ec914515c965",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "fecha_hasta"
+        ]
+      ],
+      "name": "Fecha Hasta",
+      "slug": "fecha_hasta",
+      "isMultiSelect": false
+    },
+    {
+      "id": "4f5308f8-f5de-47d4-95ff-81478b124843",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "modelo"
+        ]
+      ],
+      "name": "Modelo",
+      "slug": "modelo",
+      "isMultiSelect": false
+    },
+    {
+      "id": "4d069b7c-313d-4d83-8a5f-9993832fd7ae",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "sucursal"
+        ]
+      ],
+      "name": "Sucursal",
+      "slug": "sucursal",
+      "isMultiSelect": false
+    }
+  ],
+  "dashboard_id": 78,
+  "created_at": "2026-05-17T19:26:23.572186Z",
+  "parameter_usage_count": 0,
+  "public_uuid": null,
+  "can_delete": false
+}

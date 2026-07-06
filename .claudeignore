@@ -1,0 +1,10 @@
+venv/
+descargas/
+debug_screenshots/
+datalive.db
+datalive.db-shm
+datalive.db-wal
+looker_studio/*.csv
+*.log
+__pycache__/
+scratch/

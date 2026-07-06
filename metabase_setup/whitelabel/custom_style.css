@@ -1,0 +1,87 @@
+/* ==========================================================================
+   AGILEARNING WHITELABEL - CUSTOM CSS FOR METABASE
+   Identity: Authority, Forensics, Rigor (Loss Prevention & Audit)
+   Client: Tienda de Empanadas
+   ========================================================================== */
+
+/* 1. Hide Metabase Native Logos in login page */
+div[data-testid="login-page"] svg.jmjV_, 
+div[data-testid="login-page"] svg.nkgzw, 
+div[data-testid="login-page"] svg[data-testid="main-logo"], 
+div[data-testid="login-page"] .Logo, 
+div[data-testid="login-page"] .Login-logo {
+    display: none !important;
+}
+
+/* Hide header logo for white labeling (navbar replace) */
+header a[href="/"] > svg, 
+nav a[href="/"] > svg, 
+div[class*="LogoContainer"] a > svg {
+    display: none !important;
+}
+
+/* Hide Metabase subtle branding footer */
+.metabase-branding, [class*="Branding"], .Branding {
+    display: none !important;
+}
+
+/* 2. Custom Logo Injector Wrappers on Login Page */
+.client-logo-wrapper {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-top: 10px !important;
+    margin-bottom: 24px !important;
+    width: 100% !important;
+    text-align: center !important;
+}
+
+.client-logo-wrapper img {
+    height: 110px !important;
+    max-width: 85% !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+.agilearning-co-brand {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    margin-top: 28px !important;
+    padding-top: 24px !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+    width: 100% !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .agilearning-co-brand {
+        border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+}
+
+.agilearning-co-brand img {
+    height: 110px !important;
+    max-width: 80% !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+/* 3. Navbar specific styles */
+.agilearning-nav-logo-container {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    height: 100% !important;
+    padding-left: 15px !important;
+}
+
+.agilearning-nav-logo-container img {
+    height: 40px !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    display: block !important;
+}

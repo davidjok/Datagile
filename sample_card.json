@@ -1,0 +1,50 @@
+--- Card 235: VENTAS POR MODELO — MENSUAL ---
+{
+  "lib/type": "mbql/query",
+  "database": 2,
+  "stages": [
+    {
+      "lib/type": "mbql.stage/native",
+      "native": "SELECT\n    DATE_TRUNC('month', fecha)               AS \"Mes\",\n    modelo                                   AS \"Modelo\",\n    SUM(ventas_brutas)                       AS \"Ventas (ARS)\",\n    ROUND(\n        (SUM(gastos_total) / NULLIF(SUM(ventas_brutas), 0) * 100)::numeric,\n    1)                                       AS \"Ratio %\"\nFROM bi_kpis_diarios\nWHERE 1=1\n  [[AND fecha >= {{fecha_desde}}::date]]\n  [[AND fecha <= {{fecha_hasta}}::date]] [[AND DATE_TRUNC('month', fecha) = DATE_TRUNC('month', {{mes}}::date)]]\n  [[AND modelo = {{modelo}}]]\n  [[AND sucursal = {{sucursal}}]]\nGROUP BY DATE_TRUNC('month', fecha), modelo\nORDER BY DATE_TRUNC('month', fecha), modelo;",
+      "template-tags": {
+        "fecha_desde": {
+          "type": "date",
+          "display-name": "Fecha Desde",
+          "name": "fecha_desde",
+          "id": "50ea5a0a-ef34-4642-ae76-594729475d6a",
+          "widget-type": "date/single"
+        },
+        "fecha_hasta": {
+          "type": "date",
+          "display-name": "Fecha Hasta",
+          "name": "fecha_hasta",
+          "id": "cc30a94a-945f-471c-bf90-0076b7ecfe3a",
+          "widget-type": "date/single"
+        },
+        "modelo": {
+          "display-name": "Modelo",
+          "type": "text",
+          "name": "modelo",
+          "id": "cf1891ab-1977-41cf-85e2-fef3e32ab66b",
+          "widget-type": "category"
+        },
+        "sucursal": {
+          "display-name": "Sucursal",
+          "type": "text",
+          "name": "sucursal",
+          "id": "00e41aad-1c53-4f58-a92f-d15282761896",
+          "widget-type": "category"
+        },
+        "mes": {
+          "widget-type": "date/single",
+          "id": "1ecfea6d-a703-431e-8582-f6fd44cce6a8",
+          "name": "mes",
+          "display-name": "Mes",
+          "type": "date",
+          "required": false,
+          "default": null
+        }
+      }
+    }
+  ]
+}

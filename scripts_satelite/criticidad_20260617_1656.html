@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa de Criticidad Semanal — Año 2026 — Semana 24</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      margin:0; padding:0;
+      font-family:'Inter',Arial,sans-serif;
+      background:#0d1117; color:#e5e7eb;
+    }
+  </style>
+</head>
+<body>
+<div style="max-width:900px;margin:0 auto;padding:20px 16px;">
+
+  <!-- ─── HEADER ─── -->
+  <div style="background:linear-gradient(135deg,#111827 0%,#1f2937 100%);
+              border:1px solid #374151;border-radius:12px;
+              padding:32px 36px;margin-bottom:20px;">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div style="color:#6b7280;font-size:11px;font-weight:700;letter-spacing:2px;
+                    text-transform:uppercase;margin-bottom:8px;">
+          Sistema de Alertas Tempranas · TDE Control Tower
+        </div>
+        <h1 style="margin:0 0 6px;font-size:26px;font-weight:800;color:#f9fafb;line-height:1.2;">
+          Mapa de Criticidad Semanal
+        </h1>
+        <div style="color:#9ca3af;font-size:13px;">
+          Período analizado: <strong style="color:#d1d5db;">Año 2026 — Semana 24</strong>
+          &nbsp;·&nbsp; Generado: 17/06/2026 16:56
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:11px;color:#6b7280;margin-bottom:4px;">DIRECTOR DE OPERACIONES</div>
+        <div style="font-size:13px;color:#9ca3af;">Confidencial — Uso Interno</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── RESUMEN EJECUTIVO GLOBAL ─── -->
+  <div style="background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.25); border-radius:12px; padding:20px 24px; margin-bottom:24px;">
+    <div style="display:flex; align-items:center; gap:14px;">
+      <span style="font-size:28px; line-height:1;">📊</span>
+      <div>
+        <div style="color:#9ca3af; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px;">Resumen Ejecutivo Global</div>
+        <div style="color:#f3f4f6; font-size:15px; font-weight:600; margin-top:4px; line-height:1.4;">
+          El capital consolidado en riesgo inmediato de auditoría asciende a <strong style="color:#ef4444; font-size:18px; font-weight:800;">$52,561,649</strong> para las tiendas críticas detectadas esta semana.
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ─── KPI CARDS ─── -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px;">
+    <div style="background:#111827;border:1px solid #374151;border-radius:10px;padding:20px 16px;
+                border-left:3px solid #ef4444;">
+      <div style="color:#6b7280;font-size:11px;font-weight:600;letter-spacing:1px;
+                  text-transform:uppercase;">Tiendas Críticas</div>
+      <div style="font-size:32px;font-weight:800;color:#ef4444;margin:6px 0 2px;">15</div>
+      <div style="font-size:11px;color:#9ca3af;">semáforo ROJO</div>
+    </div>
+    <div style="background:#111827;border:1px solid #374151;border-radius:10px;padding:20px 16px;
+                border-left:3px solid #f59e0b;">
+      <div style="color:#6b7280;font-size:11px;font-weight:600;letter-spacing:1px;
+                  text-transform:uppercase;">Bajo Vigilancia</div>
+      <div style="font-size:32px;font-weight:800;color:#f59e0b;margin:6px 0 2px;">6</div>
+      <div style="font-size:11px;color:#9ca3af;">semáforo AMARILLO</div>
+    </div>
+    <div style="background:#111827;border:1px solid #374151;border-radius:10px;padding:20px 16px;
+                border-left:3px solid #a78bfa;">
+      <div style="color:#6b7280;font-size:11px;font-weight:600;letter-spacing:1px;
+                  text-transform:uppercase;">Pagos Dup.</div>
+      <div style="font-size:32px;font-weight:800;color:#a78bfa;margin:6px 0 2px;">0</div>
+      <div style="font-size:11px;color:#9ca3af;">últ. 3 semanas</div>
+    </div>
+    <div style="background:#111827;border:1px solid #374151;border-radius:10px;padding:20px 16px;
+                border-left:3px solid #22d3ee;">
+      <div style="color:#6b7280;font-size:11px;font-weight:600;letter-spacing:1px;
+                  text-transform:uppercase;">Picos en Varios</div>
+      <div style="font-size:32px;font-weight:800;color:#22d3ee;margin:6px 0 2px;">42</div>
+      <div style="font-size:11px;color:#9ca3af;">&gt;30% s/ histórico</div>
+    </div>
+  </div>
+
+  <!-- ─── LEYENDA ─── -->
+  <div style="background:#111827;border:1px solid #374151;border-radius:8px;
+              padding:14px 20px;margin-bottom:28px;display:flex;gap:24px;flex-wrap:wrap;
+              align-items:center;">
+    <span style="color:#6b7280;font-size:11px;font-weight:700;text-transform:uppercase;
+                 letter-spacing:1px;">Score:</span>
+    <span style="font-size:12px;color:#ef4444;font-weight:600;">⬤ ROJO ≥ 40 pts</span>
+    <span style="font-size:12px;color:#f59e0b;font-weight:600;">⬤ AMARILLO ≥ 15 pts</span>
+    <span style="font-size:12px;color:#22c55e;font-weight:600;">⬤ VERDE &lt; 15 pts</span>
+    <span style="font-size:12px;color:#9ca3af;">·</span>
+    <span style="font-size:12px;color:#9ca3af;">Desvío crit.: ±15% · Rojo: ±40%</span>
+    <span style="font-size:12px;color:#9ca3af;">· Historial: 4 sem. mín.</span>
+  </div>
+
+  <!-- ─── TIENDAS POR PRIORIDAD ─── -->
+  
+        <div style="margin-bottom:32px; background:#111827; border:1px solid #1f2937; border-radius:12px; padding:24px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1px solid #1f2937;padding-bottom:12px;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:20px;">🏢</span>
+              <h2 style="margin:0;color:#f3f4f6;font-size:16px;font-weight:800;letter-spacing:0.5px;">TIENDAS PROPIAS</h2>
+              <span style="background:#ef444422;color:#ef4444;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;border:1px solid #ef444444;text-transform:uppercase;letter-spacing:0.5px;">
+                Fuga de Caja Central
+              </span>
+            </div>
+            <div style="color:#9ca3af;font-size:12px;font-weight:500;">
+              5 alerta(s) mostrada(s)
+            </div>
+          </div>
+          
+          <div style="background:rgba(239, 68, 68, 0.05); border-left:4px solid #ef4444; padding:12px 16px; border-radius:0 8px 8px 0; margin-bottom:18px;">
+            <strong style="color:#ef4444; font-size:13px; text-transform:uppercase; letter-spacing:0.5px;">Resumen Ejecutivo:</strong>
+            <span style="color:#e5e7eb; font-size:14px; margin-left:4px; font-weight:500;">Top 5 Fugas Propias representan $19,826,529 en riesgo inmediato.</span>
+          </div>
+
+          
+            <table style="width:100%;border-collapse:collapse;">
+              <thead>
+                <tr style="background:#111827;border-bottom:2px solid #374151;">
+                  <th style="padding:10px 12px;text-align:left;color:#6b7280;font-size:11px;
+                              font-weight:600;letter-spacing:1px;text-transform:uppercase;">Tienda</th>
+                  <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                              font-weight:600;letter-spacing:1px;text-transform:uppercase;">Estado</th>
+                  <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                              font-weight:600;letter-spacing:1px;text-transform:uppercase;">Score</th>
+                  <th style="padding:10px 12px;text-align:left;color:#6b7280;font-size:11px;
+                              font-weight:600;letter-spacing:1px;text-transform:uppercase;">Hallazgos Forenses (Acción Inmediata)</th>
+                </tr>
+              </thead>
+              <tbody>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">BERNAL</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $7,408,497</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">115</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 203% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 COGS disminuida en 98% vs promedio histórico (Último registro: 2-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 92% vs promedio histórico (Último registro: 3-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $3,263,648 en categoría 'Varios' (ALQUILER) el 10-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,000,600 en categoría 'Varios' (ENCINA, ELIAS) el 5-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Bolivar CABA</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $3,741,042</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">70</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 68% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 77% vs promedio histórico (Último registro: 4-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,115,250 en categoría 'Varios' (PAGO DE BEBIDAS COCA COLA) el 3-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Caseros</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $2,154,495</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">70</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 52% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 93% vs promedio histórico (Último registro: 9-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $902,500 en categoría 'Varios' (LESCANO, SARA CAMILA DEL ROSA) el 4-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Triunvirato</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $6,132,883</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">65</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 190% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,890,000 en categoría 'Varios' (PAGO ALQUILER MES JUNIO 2026) el 12-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $885,600 en categoría 'Varios' (MARLETTA, SEBASTIAN) el 4-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">LP5</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $389,612</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">60</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Nómina disminuida en 94% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,135,600 en categoría 'Varios' (PERDOMO, LUIS AVIEL) el 4-Junio.</div></td>
+    </tr></tbody>
+            </table>
+        </div>
+        <div style="margin-bottom:32px; background:#111827; border:1px solid #1f2937; border-radius:12px; padding:24px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1px solid #1f2937;padding-bottom:12px;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:20px;">🏪</span>
+              <h2 style="margin:0;color:#f3f4f6;font-size:16px;font-weight:800;letter-spacing:0.5px;">TIENDAS COFO</h2>
+              <span style="background:#f59e0b22;color:#f59e0b;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;border:1px solid #f59e0b44;text-transform:uppercase;letter-spacing:0.5px;">
+                Fuga de Caja Mixta
+              </span>
+            </div>
+            <div style="color:#9ca3af;font-size:12px;font-weight:500;">
+              6 alerta(s) mostrada(s)
+            </div>
+          </div>
+          
+          <div style="background:rgba(245, 158, 11, 0.05); border-left:4px solid #f59e0b; padding:12px 16px; border-radius:0 8px 8px 0; margin-bottom:18px;">
+            <strong style="color:#f59e0b; font-size:13px; text-transform:uppercase; letter-spacing:0.5px;">Resumen Ejecutivo:</strong>
+            <span style="color:#e5e7eb; font-size:14px; margin-left:4px; font-weight:500;">Top 5 Fugas COFO representan $15,827,070 en riesgo inmediato.</span>
+          </div>
+
+          
+            <table style="width:100%;border-collapse:collapse;">
+              <thead>
+                <tr style="background:#111827;border-bottom:2px solid #374151;">
+                  <th style="padding:10px 12px;text-align:left;color:#6b7280;font-size:11px;
+                              font-weight:600;letter-spacing:1px;text-transform:uppercase;">Tienda</th>
+                  <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                              font-weight:600;letter-spacing:1px;text-transform:uppercase;">Estado</th>
+                  <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                              font-weight:600;letter-spacing:1px;text-transform:uppercase;">Score</th>
+                  <th style="padding:10px 12px;text-align:left;color:#6b7280;font-size:11px;
+                              font-weight:600;letter-spacing:1px;text-transform:uppercase;">Hallazgos Forenses (Acción Inmediata)</th>
+                </tr>
+              </thead>
+              <tbody>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Curapaligue</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $2,491,955</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">90</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 162% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 52% vs promedio histórico (Último registro: 9-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,234,980 en categoría 'Varios' (PAGO DE ALQUILER) el 8-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $600,000 en categoría 'Varios' (Bolivar, Joselin) el 6-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Urquiza</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $1,811,181</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">80</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Impuestos y Cargas Fiscales excedida en 1362% vs promedio histórico (Último registro: 30-Mayo).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 31% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 49% vs promedio histórico (Último registro: 10-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,380,000 en categoría 'Varios' (ALQUILER LOCAL) el 5-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Beiro</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $1,383,492</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">70</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 62% vs promedio histórico (Último registro: 14-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 100% vs promedio histórico (Último registro: 3-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $940,840 en categoría 'Varios' (PAGO DE ALQUILER (porcentaje en efectivo)) el 4-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Calasanz</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $4,822,037</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">65</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 160% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,418,808 en categoría 'Varios' (PAGO DE ALQUILER MES DE JUNIO) el 10-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,000,000 en categoría 'Varios' (Franquero) el 4-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">LP2</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $2,641,306</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">65</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 68% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,245,000 en categoría 'Varios' (Franquero) el 1-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,400,000 en categoría 'Varios' (Franquero) el 11-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Ayacucho</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $2,677,099</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#f59e0b;font-weight:700;font-size:16px;">30</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 25% vs promedio histórico (Último registro: 14-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,500,000 en categoría 'Varios' (Alquiler) el 5-Junio.</div></td>
+    </tr></tbody>
+            </table>
+        </div>
+        <div style="margin-bottom:32px; background:#111827; border:1px solid #1f2937; border-radius:12px; padding:24px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1px solid #1f2937;padding-bottom:12px;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:20px;">🤝</span>
+              <h2 style="margin:0;color:#f3f4f6;font-size:16px;font-weight:800;letter-spacing:0.5px;">FRANQUICIAS</h2>
+              <span style="background:#a78bfa22;color:#a78bfa;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;border:1px solid #a78bfa44;text-transform:uppercase;letter-spacing:0.5px;">
+                Destrucción de Margen y Daño de Marca
+              </span>
+            </div>
+            <div style="color:#9ca3af;font-size:12px;font-weight:500;">
+              10 alerta(s) mostrada(s)
+            </div>
+          </div>
+          
+          <div style="background:rgba(167, 139, 250, 0.05); border-left:4px solid #a78bfa; padding:12px 16px; border-radius:0 8px 8px 0; margin-bottom:18px;">
+            <strong style="color:#a78bfa; font-size:13px; text-transform:uppercase; letter-spacing:0.5px;">Resumen Ejecutivo:</strong>
+            <span style="color:#e5e7eb; font-size:14px; margin-left:4px; font-weight:500;">Top 5 Desvíos Franquicias representan $16,908,050 en riesgo inmediato.</span>
+          </div>
+
+          
+            <table style="width:100%;border-collapse:collapse;">
+              <thead>
+                <tr style="background:#111827;border-bottom:2px solid #374151;">
+                  <th style="padding:10px 12px;text-align:left;color:#6b7280;font-size:11px;
+                              font-weight:600;letter-spacing:1px;text-transform:uppercase;">Tienda</th>
+                  <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                              font-weight:600;letter-spacing:1px;text-transform:uppercase;">Estado</th>
+                  <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                              font-weight:600;letter-spacing:1px;text-transform:uppercase;">Score</th>
+                  <th style="padding:10px 12px;text-align:left;color:#6b7280;font-size:11px;
+                              font-weight:600;letter-spacing:1px;text-transform:uppercase;">Hallazgos Forenses (Acción Inmediata)</th>
+                </tr>
+              </thead>
+              <tbody>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Burzaco</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $13,072,964</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">135</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 112% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 86% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Impuestos y Cargas Fiscales disminuida en 85% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,838,037 en categoría 'Varios' (Saldo semana 18 al 24/5) el 31-Mayo.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,838,037 en categoría 'Varios' (Saldo semana 18 al 24/5) el 1-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,608,320 en categoría 'Varios' (saldo semana 25 al 31/05) el 8-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Podesta</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $1,149,651</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">110</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 44% vs promedio histórico (Último registro: 14-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 98% vs promedio histórico (Último registro: 29-Mayo).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $471,510 en categoría 'Varios' (coca) el 9-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $443,200 en categoría 'Varios' (coca) el 26-Mayo.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $583,330 en categoría 'Varios' (propina pasada por qr) el 2-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Neuquen</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Neuquén</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $705,059</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">90</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 48% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 54% vs promedio histórico (Último registro: 1-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $337,000 en categoría 'Varios' (PIZZAS) el 27-Mayo.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $335,000 en categoría 'Varios' (PIZZAS) el 11-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Florencio Varela</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $91,097</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">90</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 82% vs promedio histórico (Último registro: 14-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 84% vs promedio histórico (Último registro: 11-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $16,000 en categoría 'Varios' (Dips x 100) el 6-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $32,000 en categoría 'Varios' (Papelera / servilletas y bolsas camiseta) el 8-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Scalabrini</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $1,759,811</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">75</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 96% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 18% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $328,000 en categoría 'Varios' (Franquero) el 10-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $700,000 en categoría 'Varios' (Franquero) el 5-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Neuquen Centro</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Neuquén</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $8,488</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#f59e0b;font-weight:700;font-size:16px;">35</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 35% vs promedio histórico (Último registro: 3-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 45% vs promedio histórico (Último registro: 27-Mayo).</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">San Martin</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $40,812</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#f59e0b;font-weight:700;font-size:16px;">30</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 31% vs promedio histórico (Último registro: 11-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $50,000 en categoría 'Varios' (empanadas recargo envio) el 5-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Gascon</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $11,000</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#f59e0b;font-weight:700;font-size:16px;">25</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 122% vs promedio histórico (Último registro: 28-Mayo).</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">LP8</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $36,593</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#f59e0b;font-weight:700;font-size:16px;">20</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $110,000 en categoría 'Varios' (PAN) el 6-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Villa Madero</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $32,575</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#f59e0b;font-weight:700;font-size:16px;">20</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $74,000 en categoría 'Varios' (CONTADOR) el 27-Mayo.</div></td>
+    </tr></tbody>
+            </table>
+        </div>
+
+  <!-- ─── RUTA DE AUDITORÍA ─── -->
+  
+        <div style="margin-top:40px; background:#111827; border:1px solid #1f2937; border-radius:12px; padding:24px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;border-bottom:1px solid #1f2937;padding-bottom:12px;">
+            <div style="width:4px;height:24px;background:#f97316;border-radius:2px;"></div>
+            <h2 style="margin:0;color:#f3f4f6;font-size:16px;font-weight:800;">
+              🗺️ Ruta de Auditoría Sugerida
+            </h2>
+          </div>
+          <p style="color:#9ca3af;font-size:13px;margin:0 0 16px 4px;">
+            Orden de visita optimizado por corredor geográfico y gravedad financiera para el top de tiendas críticas seleccionadas.
+            El n° indica la secuencia recomendada.
+          </p>
+          <table style="width:100%;border-collapse:collapse;">
+            <thead>
+              <tr style="background:#111827;border-bottom:2px solid #374151;">
+                <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                            font-weight:600;letter-spacing:1px;text-transform:uppercase;">Visita</th>
+                <th style="padding:10px 12px;text-align:left;color:#6b7280;font-size:11px;
+                            font-weight:600;letter-spacing:1px;text-transform:uppercase;">Tienda</th>
+                <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                            font-weight:600;letter-spacing:1px;text-transform:uppercase;">Estado</th>
+                <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                            font-weight:600;letter-spacing:1px;text-transform:uppercase;">Score</th>
+                <th style="padding:10px 12px;text-align:left;color:#6b7280;font-size:11px;
+                            font-weight:600;letter-spacing:1px;text-transform:uppercase;">Hallazgos Forenses (Acción Inmediata)</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td colspan="5" style="padding:8px 12px 4px;background:#111827;">
+                    <span style="color:#6b7280;font-size:11px;font-weight:700;
+                                 letter-spacing:1px;text-transform:uppercase;">
+                      📍 Buenos Aires
+                    </span>
+                  </td>
+                </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#1</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">BERNAL</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $7,408,497</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">115</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 203% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 COGS disminuida en 98% vs promedio histórico (Último registro: 2-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 92% vs promedio histórico (Último registro: 3-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $3,263,648 en categoría 'Varios' (ALQUILER) el 10-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,000,600 en categoría 'Varios' (ENCINA, ELIAS) el 5-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#2</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Curapaligue</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $2,491,955</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">90</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 162% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 52% vs promedio histórico (Último registro: 9-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,234,980 en categoría 'Varios' (PAGO DE ALQUILER) el 8-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $600,000 en categoría 'Varios' (Bolivar, Joselin) el 6-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#3</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Urquiza</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $1,811,181</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">80</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Impuestos y Cargas Fiscales excedida en 1362% vs promedio histórico (Último registro: 30-Mayo).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 31% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 49% vs promedio histórico (Último registro: 10-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,380,000 en categoría 'Varios' (ALQUILER LOCAL) el 5-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#4</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Bolivar CABA</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $3,741,042</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">70</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 68% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 77% vs promedio histórico (Último registro: 4-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,115,250 en categoría 'Varios' (PAGO DE BEBIDAS COCA COLA) el 3-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#5</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Caseros</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $2,154,495</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">70</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 52% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 93% vs promedio histórico (Último registro: 9-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $902,500 en categoría 'Varios' (LESCANO, SARA CAMILA DEL ROSA) el 4-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#6</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Beiro</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $1,383,492</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">70</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 62% vs promedio histórico (Último registro: 14-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 100% vs promedio histórico (Último registro: 3-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $940,840 en categoría 'Varios' (PAGO DE ALQUILER (porcentaje en efectivo)) el 4-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#7</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Triunvirato</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $6,132,883</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">65</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 190% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,890,000 en categoría 'Varios' (PAGO ALQUILER MES JUNIO 2026) el 12-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $885,600 en categoría 'Varios' (MARLETTA, SEBASTIAN) el 4-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#8</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Calasanz</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $4,822,037</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">65</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 160% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,418,808 en categoría 'Varios' (PAGO DE ALQUILER MES DE JUNIO) el 10-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,000,000 en categoría 'Varios' (Franquero) el 4-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#9</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">LP2</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $2,641,306</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">65</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 68% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,245,000 en categoría 'Varios' (Franquero) el 1-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,400,000 en categoría 'Varios' (Franquero) el 11-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#10</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">LP5</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $389,612</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">60</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Nómina disminuida en 94% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,135,600 en categoría 'Varios' (PERDOMO, LUIS AVIEL) el 4-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#11</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Ayacucho</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $2,677,099</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#f59e0b;font-weight:700;font-size:16px;">30</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 25% vs promedio histórico (Último registro: 14-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,500,000 en categoría 'Varios' (Alquiler) el 5-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#12</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Burzaco</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $13,072,964</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">135</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 112% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 86% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Impuestos y Cargas Fiscales disminuida en 85% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,838,037 en categoría 'Varios' (Saldo semana 18 al 24/5) el 31-Mayo.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,838,037 en categoría 'Varios' (Saldo semana 18 al 24/5) el 1-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,608,320 en categoría 'Varios' (saldo semana 25 al 31/05) el 8-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#13</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Podesta</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $1,149,651</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">110</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 44% vs promedio histórico (Último registro: 14-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 98% vs promedio histórico (Último registro: 29-Mayo).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $471,510 en categoría 'Varios' (coca) el 9-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $443,200 en categoría 'Varios' (coca) el 26-Mayo.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $583,330 en categoría 'Varios' (propina pasada por qr) el 2-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#14</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Florencio Varela</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $91,097</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">90</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 82% vs promedio histórico (Último registro: 14-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 84% vs promedio histórico (Último registro: 11-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $16,000 en categoría 'Varios' (Dips x 100) el 6-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $32,000 en categoría 'Varios' (Papelera / servilletas y bolsas camiseta) el 8-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#15</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Scalabrini</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $1,759,811</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">75</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 96% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 18% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $328,000 en categoría 'Varios' (Franquero) el 10-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $700,000 en categoría 'Varios' (Franquero) el 5-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#16</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">San Martin</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $40,812</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#f59e0b;font-weight:700;font-size:16px;">30</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 31% vs promedio histórico (Último registro: 11-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $50,000 en categoría 'Varios' (empanadas recargo envio) el 5-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#17</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Gascon</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $11,000</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#f59e0b;font-weight:700;font-size:16px;">25</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 122% vs promedio histórico (Último registro: 28-Mayo).</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#18</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">LP8</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $36,593</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#f59e0b;font-weight:700;font-size:16px;">20</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $110,000 en categoría 'Varios' (PAN) el 6-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#19</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Villa Madero</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $32,575</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#f59e0b;font-weight:700;font-size:16px;">20</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $74,000 en categoría 'Varios' (CONTADOR) el 27-Mayo.</div></td>
+    </tr>
+                <tr>
+                  <td colspan="5" style="padding:8px 12px 4px;background:#111827;">
+                    <span style="color:#6b7280;font-size:11px;font-weight:700;
+                                 letter-spacing:1px;text-transform:uppercase;">
+                      📍 Neuquén
+                    </span>
+                  </td>
+                </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#20</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Neuquen</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Neuquén</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $705,059</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#ef4444;font-weight:700;font-size:16px;">90</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 48% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 54% vs promedio histórico (Último registro: 1-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $337,000 en categoría 'Varios' (PIZZAS) el 27-Mayo.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $335,000 en categoría 'Varios' (PIZZAS) el 11-Junio.</div></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;vertical-align:top;">#21</td>
+      <td style="padding:14px 12px;vertical-align:top;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Neuquen Centro</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Neuquén</div>
+        <div style="color:#ef4444;font-size:11px;font-weight:600;margin-top:4px;">Riesgo: $8,488</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;vertical-align:top;color:#f59e0b;font-weight:700;font-size:16px;">35</td>
+      <td style="padding:14px 12px;vertical-align:top;"><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 35% vs promedio histórico (Último registro: 3-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 45% vs promedio histórico (Último registro: 27-Mayo).</div></td>
+    </tr></tbody>
+          </table>
+        </div>
+
+  <!-- ─── PAGOS DUPLICADOS ─── -->
+  
+
+  <!-- ─── FOOTER ─── -->
+  <div style="margin-top:48px;padding:20px 0;border-top:1px solid #1f2937;text-align:center;">
+    <div style="color:#6b7280;font-size:11px;line-height:1.8;">
+      Este reporte es generado automáticamente por el sistema <strong>TDE Control Tower</strong>.<br>
+      Los datos provienen de la base de datos productiva (read-only) · 17/06/2026 16:56<br>
+      <span style="color:#374151;">─────────────────────────────────────</span><br>
+      <em>Para consultas sobre este reporte, contactar al equipo de Data Engineering.</em>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

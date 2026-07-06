@@ -1,0 +1,6 @@
+cod_producto,descripcion,precio_venta,costo_produccion,fecha_vigencia,activo
+PAN-001,pan lactal,1200.0,550.0,2026-05-31,True
+MED-001,medialuna de grasa,350.0,120.0,2026-05-31,True
+CRI-001,criollito,180.0,60.0,2026-05-31,True
+EMP-CAR,empanada carne suave,450.0,210.0,2026-05-31,True
+EMP-JAM,empanada jamon y queso,450.0,200.0,2026-05-31,True

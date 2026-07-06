@@ -1,0 +1,484 @@
+{
+  "cache_invalidated_at": "2026-05-17T21:04:23.973397Z",
+  "description": null,
+  "archived": false,
+  "view_count": 93,
+  "collection_position": null,
+  "source_card_id": null,
+  "table_id": null,
+  "can_run_adhoc_query": true,
+  "result_metadata": [
+    {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Fecha",
+      "lib/original-name": "Fecha",
+      "name": "Fecha",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Fecha",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "Fecha",
+        {
+          "base-type": "type/Text"
+        }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Fecha",
+      "display_name": "Fecha",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 124,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/Text": {
+            "percent-json": 0.0,
+            "percent-url": 0.0,
+            "percent-email": 0.0,
+            "percent-state": 0.0,
+            "average-length": 11.0
+          }
+        }
+      },
+      "base_type": "type/Text"
+    },
+    {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Sucursal",
+      "lib/original-name": "Sucursal",
+      "name": "Sucursal",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Sucursal",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "Sucursal",
+        {
+          "base-type": "type/Text"
+        }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Sucursal",
+      "display_name": "Sucursal",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 33,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/Text": {
+            "percent-json": 0.0,
+            "percent-url": 0.0,
+            "percent-email": 0.0,
+            "percent-state": 0.0,
+            "average-length": 7.8695
+          }
+        }
+      },
+      "base_type": "type/Text"
+    },
+    {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Modelo",
+      "lib/original-name": "Modelo",
+      "name": "Modelo",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Modelo",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "Modelo",
+        {
+          "base-type": "type/Text"
+        }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Modelo",
+      "display_name": "Modelo",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 3,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/Text": {
+            "percent-json": 0.0,
+            "percent-url": 0.0,
+            "percent-email": 0.0,
+            "percent-state": 0.0,
+            "average-length": 6.842
+          }
+        }
+      },
+      "base_type": "type/Text"
+    },
+    {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Descripción",
+      "lib/original-name": "Descripción",
+      "name": "Descripción",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Descripción",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "Descripción",
+        {
+          "base-type": "type/Text"
+        }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Descripción",
+      "display_name": "Descripción",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 1119,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/Text": {
+            "percent-json": 0.0,
+            "percent-url": 0.0,
+            "percent-email": 0.0,
+            "percent-state": 0.0,
+            "average-length": 27.828
+          }
+        }
+      },
+      "base_type": "type/Text"
+    },
+    {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Categoría NIIF",
+      "lib/original-name": "Categoría NIIF",
+      "name": "Categoría NIIF",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Categoría NIIF",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "Categoría NIIF",
+        {
+          "base-type": "type/Text"
+        }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Categoría NIIF",
+      "display_name": "Categoría NIIF",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 8,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/Text": {
+            "percent-json": 0.0,
+            "percent-url": 0.0,
+            "percent-email": 0.0,
+            "percent-state": 0.0,
+            "average-length": 18.083
+          }
+        }
+      },
+      "base_type": "type/Text"
+    },
+    {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Tipo",
+      "lib/original-name": "Tipo",
+      "name": "Tipo",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Tipo",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "Tipo",
+        {
+          "base-type": "type/Text"
+        }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Tipo",
+      "display_name": "Tipo",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 20,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/Text": {
+            "percent-json": 0.0,
+            "percent-url": 0.0,
+            "percent-email": 0.0,
+            "percent-state": 0.0,
+            "average-length": 22.146
+          }
+        }
+      },
+      "base_type": "type/Text"
+    },
+    {
+      "database_type": "float8",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Monto $ (ARS)",
+      "lib/original-name": "Monto $ (ARS)",
+      "name": "Monto $ (ARS)",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Monto $ (ARS)",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "Monto $ (ARS)",
+        {
+          "base-type": "type/Float"
+        }
+      ],
+      "effective_type": "type/Float",
+      "lib/desired-column-alias": "Monto $ (ARS)",
+      "display_name": "Monto $ (ARS)",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 987,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/Number": {
+            "min": 30000.0,
+            "q1": 57497.006867079064,
+            "q3": 300058.5661642417,
+            "max": 6968000.0,
+            "sd": 475213.62262320623,
+            "avg": 291191.85122
+          }
+        }
+      },
+      "base_type": "type/Float"
+    },
+    {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Clasificación",
+      "lib/original-name": "Clasificación",
+      "name": "Clasificación",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Clasificación",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "Clasificación",
+        {
+          "base-type": "type/Text"
+        }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Clasificación",
+      "display_name": "Clasificación",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 3,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/Text": {
+            "percent-json": 0.0,
+            "percent-url": 0.0,
+            "percent-email": 0.0,
+            "percent-state": 0.0,
+            "average-length": 8.527
+          }
+        }
+      },
+      "base_type": "type/Text"
+    }
+  ],
+  "embedding_type": null,
+  "creator": {
+    "email": "david@datalive.com",
+    "first_name": "David",
+    "is_data_analyst": false,
+    "last_login": "2026-05-23T11:45:29.877571Z",
+    "is_qbnewb": false,
+    "is_superuser": true,
+    "id": 1,
+    "last_name": null,
+    "tenant_id": null,
+    "date_joined": "2026-05-09T13:59:47.1704Z",
+    "common_name": "David"
+  },
+  "initially_published_at": null,
+  "can_write": true,
+  "card_schema": 23,
+  "database_id": 2,
+  "enable_embedding": false,
+  "collection_id": 12,
+  "query_type": "native",
+  "name": "[N3] DETALLE FORENSE — TICKET A TICKET",
+  "last_query_start": "2026-05-17T21:50:30.48524Z",
+  "is_remote_synced": false,
+  "dashboard_count": 1,
+  "document_id": null,
+  "last_used_at": "2026-05-17T21:50:30.935095Z",
+  "dashboard": null,
+  "type": "question",
+  "dimensions": null,
+  "average_query_time": 140.68235294117648,
+  "creator_id": 1,
+  "can_restore": false,
+  "moderation_reviews": [],
+  "updated_at": "2026-05-17T21:04:23.975436Z",
+  "made_public_by_id": null,
+  "embedding_params": null,
+  "cache_ttl": null,
+  "dataset_query": {
+    "lib/type": "mbql/query",
+    "database": 2,
+    "stages": [
+      {
+        "lib/type": "mbql.stage/native",
+        "native": "SELECT\n    TO_CHAR(fecha, 'DD Mon YYYY')            AS \"Fecha\",\n    sucursal                                 AS \"Sucursal\",\n    COALESCE(modelo, 'SIN MODELO')           AS \"Modelo\",\n    descripcion                              AS \"Descripción\",\n    COALESCE(categoria_niif_1, '—')          AS \"Categoría NIIF\",\n    COALESCE(categoria_niif_2, '—')          AS \"Tipo\",\n    monto                                    AS \"Monto $ (ARS)\",\n    CASE\n        WHEN PERCENT_RANK() OVER (PARTITION BY sucursal ORDER BY monto) >= 0.80 THEN '🔴 Riesgo'\n        WHEN PERCENT_RANK() OVER (PARTITION BY sucursal ORDER BY monto) >= 0.60 THEN '🟡 Atención'\n        ELSE '🟢 OK'\n    END                                      AS \"Clasificación\"\nFROM v_gastos_niif\nWHERE 1=1\n  [[AND fecha >= {{fecha_desde}}]]\n  [[AND fecha <= {{fecha_hasta}}]]\n  [[AND modelo = {{modelo}}]]\n  [[AND sucursal = {{sucursal}}]]\nORDER BY monto DESC\nLIMIT 2000;",
+        "template-tags": {
+          "fecha_desde": {
+            "id": "4446d8d5-e46f-489c-8ac0-c55725b69b57",
+            "display-name": "Fecha Desde",
+            "type": "date",
+            "name": "fecha_desde",
+            "widget-type": "date/single"
+          },
+          "fecha_hasta": {
+            "id": "38aaa7e6-24d4-4e42-8285-3b07d69ed0ad",
+            "display-name": "Fecha Hasta",
+            "type": "date",
+            "name": "fecha_hasta",
+            "widget-type": "date/single"
+          },
+          "modelo": {
+            "display-name": "Modelo",
+            "id": "a8871332-d85d-44d0-8506-9b2ef58035a3",
+            "type": "text",
+            "name": "modelo",
+            "widget-type": "category"
+          },
+          "sucursal": {
+            "display-name": "Sucursal",
+            "id": "117a5cd8-fb7c-4b89-8bc3-555d14e2ecd8",
+            "type": "text",
+            "name": "sucursal",
+            "widget-type": "category"
+          }
+        }
+      }
+    ]
+  },
+  "dimension_mappings": null,
+  "id": 239,
+  "legacy_query": null,
+  "parameter_mappings": [],
+  "can_manage_db": true,
+  "display": "table",
+  "archived_directly": false,
+  "entity_id": "OOIPCWIXlmAe76hJ9TKuX",
+  "param_fields": {},
+  "collection_preview": true,
+  "last-edit-info": {
+    "id": 1,
+    "email": "david@datalive.com",
+    "first_name": "David",
+    "last_name": null,
+    "timestamp": "2026-05-17T21:04:23.986882Z"
+  },
+  "visualization_settings": {
+    "table.pivot_column": "Categoría NIIF",
+    "table.cell_column": "Monto $ (ARS)"
+  },
+  "collection": {
+    "authority_level": null,
+    "description": null,
+    "archived": false,
+    "workspace_id": null,
+    "slug": "tde",
+    "archive_operation_id": null,
+    "name": "TDE",
+    "is_remote_synced": false,
+    "personal_owner_id": null,
+    "type": null,
+    "is_sample": false,
+    "id": 12,
+    "archived_directly": null,
+    "entity_id": "yB-P7TAiF3pAkd2B9GqN7",
+    "location": "/",
+    "namespace": null,
+    "is_personal": false,
+    "created_at": "2026-05-13T06:46:13.639993Z"
+  },
+  "metabase_version": "v0.60.4.4 (65c9d32)",
+  "parameters": [
+    {
+      "id": "4446d8d5-e46f-489c-8ac0-c55725b69b57",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "fecha_desde"
+        ]
+      ],
+      "name": "Fecha Desde",
+      "slug": "fecha_desde",
+      "isMultiSelect": false
+    },
+    {
+      "id": "38aaa7e6-24d4-4e42-8285-3b07d69ed0ad",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "fecha_hasta"
+        ]
+      ],
+      "name": "Fecha Hasta",
+      "slug": "fecha_hasta",
+      "isMultiSelect": false
+    },
+    {
+      "id": "a8871332-d85d-44d0-8506-9b2ef58035a3",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "modelo"
+        ]
+      ],
+      "name": "Modelo",
+      "slug": "modelo",
+      "isMultiSelect": false
+    },
+    {
+      "id": "117a5cd8-fb7c-4b89-8bc3-555d14e2ecd8",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "sucursal"
+        ]
+      ],
+      "name": "Sucursal",
+      "slug": "sucursal",
+      "isMultiSelect": false
+    }
+  ],
+  "dashboard_id": null,
+  "created_at": "2026-05-16T20:52:02.378285Z",
+  "parameter_usage_count": 0,
+  "public_uuid": null,
+  "can_delete": false
+}

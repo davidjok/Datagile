@@ -1,0 +1,332 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#  docker-compose.staging.yml  —  Arquitectura Multi-Tenant TDE Control Tower
+#  Destino : Hostinger KVM (Ubuntu 22.04 LTS)
+#  Revisión: v1.0 — Mayo 2026
+# ══════════════════════════════════════════════════════════════════════════════
+#
+#  Variables requeridas en el archivo .env raíz del proyecto:
+#    DB_USER, DB_PASSWORD, DB_NAME_TDE, DB_NAME_METABASE_TDE
+#    METABASE_TDE_PORT, NPM_HTTP_PORT, NPM_HTTPS_PORT, NPM_ADMIN_PORT
+#    POSTGRES_CLUSTER_PORT
+#    TDE_TIMEZONE, MB_SITE_LOCALE
+#
+#  Lanzar con:
+#    docker compose -f docker-compose.staging.yml up -d
+# ══════════════════════════════════════════════════════════════════════════════
+
+networks:
+  # Red interna para tráfico entre servicios (nunca expuesta al exterior)
+  backend-net:
+    driver: bridge
+    name: tde_backend_net
+
+  # Red exclusiva del proxy — conecta nginx-proxy-manager con los servicios web
+  proxy-net:
+    driver: bridge
+    name: tde_proxy_net
+
+volumes:
+  # ─── PostgreSQL ────────────────────────────────────────────────────────────
+  pgdata_cluster:
+    name: pgdata_cluster
+
+  # ─── Nginx Proxy Manager ──────────────────────────────────────────────────
+  npm_data:
+    name: npm_data
+  npm_letsencrypt:
+    name: npm_letsencrypt
+
+  # ─── Metabase TDE ─────────────────────────────────────────────────────────
+  metabase_tde_data:
+    name: metabase_tde_data
+
+  # ─── Staging Environment Volumes ──────────────────────────────────────────
+  pgdata_staging:
+    name: pgdata_staging
+  metabase_staging_data:
+    name: metabase_staging_data
+
+
+services:
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # 1. NGINX PROXY MANAGER
+  #    - Gestión de subdominios y certificados SSL (Let's Encrypt) vía UI web
+  #    - Panel admin disponible en: http://<HOST_IP>:${NPM_ADMIN_PORT}
+  #    - Clientes futuros sólo requieren añadir un nuevo proxy host aquí
+  # ════════════════════════════════════════════════════════════════════════════
+  nginx-proxy-manager:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: nginx_proxy_manager
+    restart: unless-stopped
+    ports:
+      - "80:80"         # Tráfico HTTP público
+      - "443:443"      # Tráfico HTTPS público (SSL)
+      - "127.0.0.1:81:81"        # Panel de administración NPM (Seguro)
+    volumes:
+      - npm_data:/data
+      - npm_letsencrypt:/etc/letsencrypt
+    networks:
+      - proxy-net
+    healthcheck:
+      test: ["CMD", "/bin/check-health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+    labels:
+      com.tde.role: "reverse-proxy"
+      com.tde.client: "shared"
+
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # 2. POSTGRES CLUSTER
+  #    - Motor de base de datos único y compartido (multi-tenant por schema/BD)
+  #    - Cada cliente tendrá su propia base de datos aislada (DB_NAME_TDE, etc.)
+  #    - Puerto externo configurable via ${POSTGRES_CLUSTER_PORT} (default 5433)
+  # ════════════════════════════════════════════════════════════════════════════
+  postgres-cluster:
+    image: postgres:15-alpine
+    container_name: postgres_cluster
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:         "${DB_USER}"
+      POSTGRES_PASSWORD:     "${DB_PASSWORD}"
+      # Base de datos por defecto — se crean las de cliente en init scripts
+      POSTGRES_DB:           "postgres"
+      POSTGRES_INITDB_ARGS:  "--locale=es_ES.utf8 --encoding=UTF8"
+      PGTZ:                  "${TDE_TIMEZONE:-Europe/Madrid}"
+    ports:
+      # Exponemos externamente sólo si se necesita acceso directo (ej: DBeaver)
+      # Mapeado a 127.0.0.1 para que solo responda a través de localhost / túnel SSH.
+      - "127.0.0.1:${POSTGRES_CLUSTER_PORT:-5433}:5432"
+    volumes:
+      - pgdata_cluster:/var/lib/postgresql/data
+      # Scripts de inicialización: crean las BDs de cada cliente automáticamente
+      - ./clientes/tde/config/init_db_tde.sql:/docker-entrypoint-initdb.d/01_init_tde.sql:ro
+    networks:
+      - backend-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER:-postgres}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+    labels:
+      com.tde.role: "database"
+      com.tde.client: "shared"
+
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # 2b. POSTGRES STAGING
+  #    - Motor de base de datos aislado para pruebas y desarrollo
+  # ════════════════════════════════════════════════════════════════════════════
+  postgres-staging:
+    image: postgres:15-alpine
+    container_name: postgres_staging
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:         "staging_admin"
+      POSTGRES_PASSWORD:     "${DB_PASSWORD_STAGING_ADMIN}"
+      POSTGRES_DB:           "postgres"
+      POSTGRES_INITDB_ARGS:  "--locale=es_ES.utf8 --encoding=UTF8"
+      PGTZ:                  "${TDE_TIMEZONE:-Europe/Madrid}"
+    ports:
+      - "127.0.0.1:${POSTGRES_STAGING_PORT:-5434}:5432"
+    volumes:
+      - pgdata_staging:/var/lib/postgresql/data
+      - ./clientes/tde/config/init_db_staging.sql:/docker-entrypoint-initdb.d/01_init_staging.sql:ro
+    networks:
+      - backend-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U staging_admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+    labels:
+      com.tde.role: "database"
+      com.tde.client: "staging"
+
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # 3. METABASE — Instancia exclusiva TDE
+  #    - Aislada por nombre de contenedor y volumen propio
+  #    - Apunta ÚNICAMENTE a la BD TDE en postgres-cluster
+  #    - Accesible via nginx-proxy-manager en: metabase.tde.<dominio>.com
+  #    - Puerto interno ${METABASE_TDE_PORT} — sólo accesible vía proxy
+  # ════════════════════════════════════════════════════════════════════════════
+  metabase-tde:
+    image: metabase/metabase:v0.62.1
+    container_name: metabase_tde
+    user: "1000:1000"
+    restart: unless-stopped
+    depends_on:
+      postgres-cluster:
+        condition: service_healthy
+    expose:
+      # No publicamos directamente — el proxy maneja el acceso externo
+      - "${METABASE_TDE_PORT:-3000}"
+    environment:
+      # ── Base de datos interna de Metabase (preguntas, dashboards, usuarios) ──
+      MB_DB_TYPE:          "postgres"
+      MB_DB_HOST:          "postgres-cluster"
+      MB_DB_PORT:          "5432"
+      MB_DB_DBNAME:        "${DB_NAME_METABASE_TDE}"
+      MB_DB_USER:          "${MB_DB_USER:-app_user}"
+      MB_DB_PASS:          "${MB_DB_PASS:-sD8dCCA2a7wXh+AURH6G4cPijXJrPZfxRE87YsdD4g0=}"
+
+      # ── Locale y timezone ────────────────────────────────────────────────
+      MB_SITE_LOCALE:      "${MB_SITE_LOCALE:-es}"
+      MB_TIMEZONE:         "${TDE_TIMEZONE:-Europe/Madrid}"
+      JAVA_TOOL_OPTIONS:   >-
+        -Duser.timezone=${TDE_TIMEZONE:-Europe/Madrid}
+        -Duser.language=es
+        -Duser.country=ES
+        -Xmx1g
+
+      # ── Identificador de instancia (multi-tenant) ─────────────────────────
+      MB_SITE_NAME:        "TDE Control Tower — BI"
+
+    volumes:
+      # Almacén de plugins / caché propio para TDE
+      - metabase_tde_data:/metabase-data
+    networks:
+      - backend-net    # Para conectar a postgres-cluster
+      - proxy-net      # Para ser alcanzable por nginx-proxy-manager
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:${METABASE_TDE_PORT:-3000}/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s     # Metabase tarda ~90s en arrancar
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+    labels:
+      com.tde.role:   "bi-dashboard"
+      com.tde.client: "tde"
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # 3b. METABASE STAGING
+  #    - Aislado por nombre de contenedor y volumen propio
+  #    - Apunta ÚNICAMENTE a la BD de Staging
+  # ════════════════════════════════════════════════════════════════════════════
+  metabase-staging:
+    image: metabase/metabase:v0.62.1
+    container_name: metabase_staging
+    user: "1000:1000"
+    restart: unless-stopped
+    depends_on:
+      postgres-staging:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${METABASE_STAGING_PORT:-3001}:3000"
+    environment:
+      MB_DB_TYPE:          "postgres"
+      MB_DB_HOST:          "postgres-staging"
+      MB_DB_PORT:          "5432"
+      MB_DB_DBNAME:        "${DB_NAME_METABASE_STAGING:-metabase_staging_internal}"
+      MB_DB_USER:          "${MB_DB_USER_STAGING:-metabase_staging_owner}"
+      MB_DB_PASS:          "${MB_DB_PASS_STAGING:-v4jU7Vp3IO5RgXyeyN79fDneOxa5Ln4B}"
+      MB_SITE_LOCALE:      "${MB_SITE_LOCALE:-es}"
+      MB_TIMEZONE:         "${TDE_TIMEZONE:-Europe/Madrid}"
+      JAVA_TOOL_OPTIONS:   >-
+        -Duser.timezone=${TDE_TIMEZONE:-Europe/Madrid}
+        -Duser.language=es
+        -Duser.country=ES
+        -Xmx1g
+      MB_SITE_NAME:        "TDE Control Tower — Staging BI"
+    volumes:
+      - metabase_staging_data:/metabase-data
+    networks:
+      - backend-net
+      - proxy-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 120s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+    labels:
+      com.tde.role:   "bi-dashboard"
+      com.tde.client: "staging"
+
+  cloudflare-tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflare_tunnel
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+    networks:
+      - proxy-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "2"
+
+  # ════════════════════════════════════════════════════════════════════════════
+  # 4. SCRAPER Y CONSOLIDADOR (TDE)
+  #    - Scraper de Playwright ejecutándose como usuario no-root 'scraper'
+  #    - Corre src/scheduler.py internamente (ejecución diaria y al iniciar)
+  # ════════════════════════════════════════════════════════════════════════════
+  scraper:
+    build: .
+    container_name: scraper_datalive
+    user: "1000:1000"
+    restart: unless-stopped
+    depends_on:
+      postgres-cluster:
+        condition: service_healthy
+    volumes:
+      - ./descargas:/app/descargas
+      - ./logs:/app/logs
+      - ./.env:/app/.env
+    environment:
+      - DB_HOST=postgres-cluster
+      - DB_PORT=5432
+      - DB_NAME=${DB_NAME_TDE:-postgres_datalive}
+      - DB_USER=${DB_USER}
+      - DB_PASS=${DB_PASSWORD}
+      - PYTHONPATH=/app
+    command: tail -f /dev/null
+    networks:
+      - backend-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "3"
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  TEMPLATE PARA AGREGAR UN NUEVO CLIENTE (ejemplo: cliente "acme")
+#  Duplicar el bloque metabase-tde renombrando el servicio y ajustando:
+#    container_name: metabase_acme
+#    MB_DB_DBNAME:   "${DB_NAME_METABASE_ACME}"
+#    MB_SITE_NAME:   "ACME — BI"
+#    volumes:        - metabase_acme_data:/metabase-data
+#  Agregar el init SQL en: ./clientes/acme/config/init_db_acme.sql
+# ══════════════════════════════════════════════════════════════════════════════

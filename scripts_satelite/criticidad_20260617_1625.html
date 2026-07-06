@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa de Criticidad Semanal — Año 2026 — Semana 24</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      margin:0; padding:0;
+      font-family:'Inter',Arial,sans-serif;
+      background:#0d1117; color:#e5e7eb;
+    }
+  </style>
+</head>
+<body>
+<div style="max-width:900px;margin:0 auto;padding:20px 16px;">
+
+  <!-- ─── HEADER ─── -->
+  <div style="background:linear-gradient(135deg,#111827 0%,#1f2937 100%);
+              border:1px solid #374151;border-radius:12px;
+              padding:32px 36px;margin-bottom:28px;">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div style="color:#6b7280;font-size:11px;font-weight:700;letter-spacing:2px;
+                    text-transform:uppercase;margin-bottom:8px;">
+          Sistema de Alertas Tempranas · TDE Control Tower
+        </div>
+        <h1 style="margin:0 0 6px;font-size:26px;font-weight:800;color:#f9fafb;line-height:1.2;">
+          Mapa de Criticidad Semanal
+        </h1>
+        <div style="color:#9ca3af;font-size:13px;">
+          Período analizado: <strong style="color:#d1d5db;">Año 2026 — Semana 24</strong>
+          &nbsp;·&nbsp; Generado: 17/06/2026 16:25
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:11px;color:#6b7280;margin-bottom:4px;">DIRECTOR DE OPERACIONES</div>
+        <div style="font-size:13px;color:#9ca3af;">Confidencial — Uso Interno</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── KPI CARDS ─── -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px;">
+    <div style="background:#111827;border:1px solid #374151;border-radius:10px;padding:20px 16px;
+                border-left:3px solid #ef4444;">
+      <div style="color:#6b7280;font-size:11px;font-weight:600;letter-spacing:1px;
+                  text-transform:uppercase;">Tiendas Críticas</div>
+      <div style="font-size:32px;font-weight:800;color:#ef4444;margin:6px 0 2px;">24</div>
+      <div style="font-size:11px;color:#9ca3af;">semáforo ROJO</div>
+    </div>
+    <div style="background:#111827;border:1px solid #374151;border-radius:10px;padding:20px 16px;
+                border-left:3px solid #f59e0b;">
+      <div style="color:#6b7280;font-size:11px;font-weight:600;letter-spacing:1px;
+                  text-transform:uppercase;">Bajo Vigilancia</div>
+      <div style="font-size:32px;font-weight:800;color:#f59e0b;margin:6px 0 2px;">6</div>
+      <div style="font-size:11px;color:#9ca3af;">semáforo AMARILLO</div>
+    </div>
+    <div style="background:#111827;border:1px solid #374151;border-radius:10px;padding:20px 16px;
+                border-left:3px solid #a78bfa;">
+      <div style="color:#6b7280;font-size:11px;font-weight:600;letter-spacing:1px;
+                  text-transform:uppercase;">Pagos Dup.</div>
+      <div style="font-size:32px;font-weight:800;color:#a78bfa;margin:6px 0 2px;">0</div>
+      <div style="font-size:11px;color:#9ca3af;">últ. 3 semanas</div>
+    </div>
+    <div style="background:#111827;border:1px solid #374151;border-radius:10px;padding:20px 16px;
+                border-left:3px solid #22d3ee;">
+      <div style="color:#6b7280;font-size:11px;font-weight:600;letter-spacing:1px;
+                  text-transform:uppercase;">Picos en Varios</div>
+      <div style="font-size:32px;font-weight:800;color:#22d3ee;margin:6px 0 2px;">42</div>
+      <div style="font-size:11px;color:#9ca3af;">&gt;30% s/ histórico</div>
+    </div>
+  </div>
+
+  <!-- ─── LEYENDA ─── -->
+  <div style="background:#111827;border:1px solid #374151;border-radius:8px;
+              padding:14px 20px;margin-bottom:28px;display:flex;gap:24px;flex-wrap:wrap;
+              align-items:center;">
+    <span style="color:#6b7280;font-size:11px;font-weight:700;text-transform:uppercase;
+                 letter-spacing:1px;">Score:</span>
+    <span style="font-size:12px;color:#ef4444;font-weight:600;">⬤ ROJO ≥ 40 pts</span>
+    <span style="font-size:12px;color:#f59e0b;font-weight:600;">⬤ AMARILLO ≥ 15 pts</span>
+    <span style="font-size:12px;color:#22c55e;font-weight:600;">⬤ VERDE &lt; 15 pts</span>
+    <span style="font-size:12px;color:#9ca3af;">·</span>
+    <span style="font-size:12px;color:#9ca3af;">Desvío crit.: ±15% · Rojo: ±40%</span>
+    <span style="font-size:12px;color:#9ca3af;">· Historial: 4 sem. mín.</span>
+  </div>
+
+  <!-- ─── TIENDAS POR PRIORIDAD ─── -->
+  
+            <div style="margin-bottom:32px;">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                <div style="width:4px;height:24px;background:#f97316;border-radius:2px;"></div>
+                <h2 style="margin:0;color:#f97316;font-size:16px;font-weight:700;
+                            letter-spacing:0.5px;">PRIORIDAD 1 — PROPIAS & COFO (Riesgo Caja Central)</h2>
+                <span style="margin-left:auto;background:#f9731622;color:#f97316;
+                             padding:2px 10px;border-radius:12px;font-size:12px;
+                             font-weight:600;border:1px solid #f9731644;">
+                  15 tienda(s)
+                </span>
+              </div>
+              <table style="width:100%;border-collapse:collapse;">
+                <thead>
+                  <tr style="background:#111827;border-bottom:2px solid #374151;">
+                    <th style="padding:10px 12px;text-align:left;color:#6b7280;font-size:11px;
+                                font-weight:600;letter-spacing:1px;text-transform:uppercase;">Tienda</th>
+                    <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                                font-weight:600;letter-spacing:1px;text-transform:uppercase;">Estado</th>
+                    <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                                font-weight:600;letter-spacing:1px;text-transform:uppercase;">Score</th>
+                    <th style="padding:10px 12px;text-align:left;color:#6b7280;font-size:11px;
+                                font-weight:600;letter-spacing:1px;text-transform:uppercase;">Hallazgos</th>
+                  </tr>
+                </thead>
+                <tbody>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">BERNAL</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">115</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +203.3% (+$3.250.483)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">COGS: -98.1% ($-332.566)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -92.3% ($-78.301)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +190.8% (+$3.181.835)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +58.5% (+$976.178)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Curapaligue</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">90</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +161.6% (+$1.050.247)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: +51.7% (+$30.000)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +187.8% (+$1.167.016)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Pico Varios: +39.4% (+$244.691)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Urquiza</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">80</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Impuestos y Cargas Fis: +1362.3% (+$372.645)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Otros Gastos Operativo: -30.7% ($-288.452)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: +49.2% (+$34.641)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +147.9% (+$1.403.896)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Beiro</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">70</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: -62.0% ($-275.633)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -99.8% ($-108.905)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +282.2% (+$1.383.492)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Bolivar CABA</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">70</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: -68.5% ($-741.498)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -77.2% ($-137.968)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +311.5% (+$3.741.042)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Caseros</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">70</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: -52.1% ($-260.518)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -92.9% ($-109.834)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +362.5% (+$2.154.495)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Calasanz</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">65</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +160.5% (+$1.962.513)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +146.0% (+$1.890.522)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +74.8% (+$969.002)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">LP2</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">65</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +67.7% (+$819.080)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +84.4% (+$1.119.813)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +52.9% (+$702.413)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Triunvirato</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">65</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +190.3% (+$2.160.319)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +165.9% (+$2.056.026)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +154.6% (+$1.916.537)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">LP5</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">60</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Nómina y Cargas Social: -93.8% ($-150.150)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Pico Varios: +38.2% (+$389.612)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Munro</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">45</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +107.9% (+$1.416.972)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +88.6% (+$1.282.596)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Paternal</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">45</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: -54.3% ($-669.537)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +73.4% (+$1.091.062)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Ecuador</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">45</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -98.9% ($-228.456)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +122.9% (+$1.287.573)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">B. Mitre</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">45</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -95.6% ($-162.088)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +101.3% (+$1.105.889)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Ayacucho</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#f59e0b;font-weight:700;font-size:16px;">30</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Otros Gastos Operativo: +25.4% (+$365.525)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +149.6% (+$2.311.574)</span></td>
+    </tr></tbody>
+              </table>
+            </div>
+            <div style="margin-bottom:32px;">
+              <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                <div style="width:4px;height:24px;background:#a78bfa;border-radius:2px;"></div>
+                <h2 style="margin:0;color:#a78bfa;font-size:16px;font-weight:700;
+                            letter-spacing:0.5px;">PRIORIDAD 2 — FRANQUICIAS (Riesgo Margen Comercial)</h2>
+                <span style="margin-left:auto;background:#a78bfa22;color:#a78bfa;
+                             padding:2px 10px;border-radius:12px;font-size:12px;
+                             font-weight:600;border:1px solid #a78bfa44;">
+                  15 tienda(s)
+                </span>
+              </div>
+              <table style="width:100%;border-collapse:collapse;">
+                <thead>
+                  <tr style="background:#111827;border-bottom:2px solid #374151;">
+                    <th style="padding:10px 12px;text-align:left;color:#6b7280;font-size:11px;
+                                font-weight:600;letter-spacing:1px;text-transform:uppercase;">Tienda</th>
+                    <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                                font-weight:600;letter-spacing:1px;text-transform:uppercase;">Estado</th>
+                    <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                                font-weight:600;letter-spacing:1px;text-transform:uppercase;">Score</th>
+                    <th style="padding:10px 12px;text-align:left;color:#6b7280;font-size:11px;
+                                font-weight:600;letter-spacing:1px;text-transform:uppercase;">Hallazgos</th>
+                  </tr>
+                </thead>
+                <tbody>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Burzaco</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">135</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +112.1% (+$2.249.198)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -86.5% ($-301.566)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Impuestos y Cargas Fis: -84.6% ($-100.826)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +240.0% (+$5.573.298)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +140.8% (+$3.269.620)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +85.3% (+$1.980.848)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Podesta</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">110</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +43.5% (+$215.330)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -97.6% ($-71.857)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +84.4% (+$325.230)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +80.6% (+$310.830)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +77.4% (+$298.260)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Neuquen</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Neuquén</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">90</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +47.6% (+$207.655)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: +54.2% (+$63.271)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +57.1% (+$279.417)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Pico Varios: +31.6% (+$154.717)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Florencio Varela</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">90</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +82.2% (+$31.539)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -84.1% ($-30.778)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +65.0% (+$29.974)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +64.2% (+$29.584)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Scalabrini</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">75</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +95.8% (+$700.229)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">SG&A: -18.5% ($-22.771)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +81.9% (+$689.151)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +44.0% (+$370.431)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Quilmes 2</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">70</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: +260.6% (+$82.455)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: -51.4% ($-13.656)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +180.4% (+$73.415)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Belgrano</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">65</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +114.4% (+$902.141)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +105.9% (+$933.860)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +85.4% (+$752.760)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Lacroze</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">50</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Otros Gastos Operativo: +36.7% (+$40.709)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +73.5% (+$86.748)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +69.8% (+$82.418)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Plottier</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Neuquén</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">45</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: +248.4% (+$171.480)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +100.5% (+$415.285)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Hurlingham</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">45</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: -83.6% ($-145.849)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +184.7% (+$296.363)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Neuquen Centro</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Neuquén</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#f59e0b;font-weight:700;font-size:16px;">35</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Otros Gastos Operativo: -34.7% ($-17.430)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: +45.4% (+$8.488)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">San Martin</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#f59e0b;font-weight:700;font-size:16px;">30</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Otros Gastos Operativo: -31.4% ($-2.750)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +444.2% (+$40.812)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Gascon</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#f59e0b;font-weight:700;font-size:16px;">25</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: +122.2% (+$11.000)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">LP8</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#f59e0b;font-weight:700;font-size:16px;">20</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +49.9% (+$36.593)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Villa Madero</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#f59e0b;font-weight:700;font-size:16px;">20</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +53.0% (+$32.575)</span></td>
+    </tr></tbody>
+              </table>
+            </div>
+
+  <!-- ─── RUTA DE AUDITORÍA ─── -->
+  
+        <div style="margin-top:40px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <div style="width:4px;height:24px;background:#f97316;border-radius:2px;"></div>
+            <h2 style="margin:0;color:#f97316;font-size:16px;font-weight:700;">
+              🗺️ Ruta de Auditoría Sugerida
+            </h2>
+          </div>
+          <p style="color:#9ca3af;font-size:13px;margin:0 0 16px 16px;">
+            Orden de visita optimizado por corredor geográfico y gravedad financiera.
+            El n° indica la secuencia recomendada.
+          </p>
+          <table style="width:100%;border-collapse:collapse;">
+            <thead>
+              <tr style="background:#111827;border-bottom:2px solid #374151;">
+                <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                            font-weight:600;letter-spacing:1px;text-transform:uppercase;">Visita</th>
+                <th style="padding:10px 12px;text-align:left;color:#6b7280;font-size:11px;
+                            font-weight:600;letter-spacing:1px;text-transform:uppercase;">Tienda</th>
+                <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                            font-weight:600;letter-spacing:1px;text-transform:uppercase;">Estado</th>
+                <th style="padding:10px 12px;text-align:center;color:#6b7280;font-size:11px;
+                            font-weight:600;letter-spacing:1px;text-transform:uppercase;">Score</th>
+                <th style="padding:10px 12px;text-align:left;color:#6b7280;font-size:11px;
+                            font-weight:600;letter-spacing:1px;text-transform:uppercase;">Hallazgos</th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <td colspan="5" style="padding:8px 12px 4px;background:#111827;">
+                    <span style="color:#6b7280;font-size:11px;font-weight:700;
+                                 letter-spacing:1px;text-transform:uppercase;">
+                      📍 Buenos Aires
+                    </span>
+                  </td>
+                </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#1</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">BERNAL</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">115</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +203.3% (+$3.250.483)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">COGS: -98.1% ($-332.566)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -92.3% ($-78.301)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +190.8% (+$3.181.835)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +58.5% (+$976.178)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#2</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Curapaligue</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">90</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +161.6% (+$1.050.247)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: +51.7% (+$30.000)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +187.8% (+$1.167.016)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Pico Varios: +39.4% (+$244.691)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#3</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Urquiza</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">80</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Impuestos y Cargas Fis: +1362.3% (+$372.645)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Otros Gastos Operativo: -30.7% ($-288.452)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: +49.2% (+$34.641)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +147.9% (+$1.403.896)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#4</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Beiro</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">70</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: -62.0% ($-275.633)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -99.8% ($-108.905)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +282.2% (+$1.383.492)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#5</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Bolivar CABA</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">70</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: -68.5% ($-741.498)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -77.2% ($-137.968)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +311.5% (+$3.741.042)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#6</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Caseros</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">70</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: -52.1% ($-260.518)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -92.9% ($-109.834)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +362.5% (+$2.154.495)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#7</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Calasanz</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">65</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +160.5% (+$1.962.513)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +146.0% (+$1.890.522)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +74.8% (+$969.002)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#8</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">LP2</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">65</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +67.7% (+$819.080)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +84.4% (+$1.119.813)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +52.9% (+$702.413)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#9</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Triunvirato</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">65</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +190.3% (+$2.160.319)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +165.9% (+$2.056.026)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +154.6% (+$1.916.537)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#10</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">LP5</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">60</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Nómina y Cargas Social: -93.8% ($-150.150)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Pico Varios: +38.2% (+$389.612)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#11</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Munro</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">45</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +107.9% (+$1.416.972)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +88.6% (+$1.282.596)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#12</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Paternal</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">45</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: -54.3% ($-669.537)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +73.4% (+$1.091.062)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#13</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Ecuador</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">45</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -98.9% ($-228.456)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +122.9% (+$1.287.573)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#14</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">B. Mitre</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">45</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -95.6% ($-162.088)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +101.3% (+$1.105.889)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#15</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Ayacucho</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#f59e0b;font-weight:700;font-size:16px;">30</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Otros Gastos Operativo: +25.4% (+$365.525)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +149.6% (+$2.311.574)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#16</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Burzaco</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">135</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +112.1% (+$2.249.198)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -86.5% ($-301.566)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Impuestos y Cargas Fis: -84.6% ($-100.826)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +240.0% (+$5.573.298)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +140.8% (+$3.269.620)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +85.3% (+$1.980.848)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#17</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Podesta</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">110</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +43.5% (+$215.330)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -97.6% ($-71.857)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +84.4% (+$325.230)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +80.6% (+$310.830)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +77.4% (+$298.260)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#18</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Florencio Varela</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">90</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +82.2% (+$31.539)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: -84.1% ($-30.778)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +65.0% (+$29.974)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +64.2% (+$29.584)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#19</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Scalabrini</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">75</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +95.8% (+$700.229)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">SG&A: -18.5% ($-22.771)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +81.9% (+$689.151)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +44.0% (+$370.431)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#20</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Quilmes 2</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">70</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: +260.6% (+$82.455)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: -51.4% ($-13.656)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +180.4% (+$73.415)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#21</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Belgrano</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">65</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +114.4% (+$902.141)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +105.9% (+$933.860)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +85.4% (+$752.760)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#22</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Lacroze</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">50</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Otros Gastos Operativo: +36.7% (+$40.709)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +73.5% (+$86.748)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +69.8% (+$82.418)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#23</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Hurlingham</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">45</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: -83.6% ($-145.849)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +184.7% (+$296.363)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#24</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">San Martin</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#f59e0b;font-weight:700;font-size:16px;">30</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Otros Gastos Operativo: -31.4% ($-2.750)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +444.2% (+$40.812)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#25</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Gascon</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#f59e0b;font-weight:700;font-size:16px;">25</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: +122.2% (+$11.000)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#26</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">LP8</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#f59e0b;font-weight:700;font-size:16px;">20</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +49.9% (+$36.593)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#27</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Villa Madero</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Buenos Aires</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#f59e0b;font-weight:700;font-size:16px;">20</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +53.0% (+$32.575)</span></td>
+    </tr>
+                <tr>
+                  <td colspan="5" style="padding:8px 12px 4px;background:#111827;">
+                    <span style="color:#6b7280;font-size:11px;font-weight:700;
+                                 letter-spacing:1px;text-transform:uppercase;">
+                      📍 Neuquén
+                    </span>
+                  </td>
+                </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#28</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Neuquen</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Neuquén</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">90</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Otros Gastos Operativo: +47.6% (+$207.655)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: +54.2% (+$63.271)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +57.1% (+$279.417)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Pico Varios: +31.6% (+$154.717)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(239,68,68,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#29</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Plottier</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Neuquén</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#ef444422;color:#ef4444;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #ef444455;">ROJO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#ef4444;font-weight:700;font-size:16px;">45</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: +248.4% (+$171.480)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">Pico Varios: +100.5% (+$415.285)</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #1f2937;background:rgba(245,158,11,0.12);">
+      <td style="color:#f97316;font-weight:700;font-size:16px;text-align:center;">#30</td>
+      <td style="padding:14px 12px;">
+        <div style="font-weight:700;color:#f3f4f6;font-size:14px;">Neuquen Centro</div>
+        <div style="color:#9ca3af;font-size:12px;margin-top:2px;">📍 Neuquén</div>
+      </td>
+      <td style="padding:14px 12px;text-align:center;">
+        <span style="background:#f59e0b22;color:#f59e0b;padding:4px 12px;border-radius:20px;
+                     font-weight:700;font-size:12px;border:1px solid #f59e0b55;">AMARILLO</span>
+      </td>
+      <td style="padding:14px 12px;text-align:center;color:#f59e0b;font-weight:700;font-size:16px;">35</td>
+      <td style="padding:14px 12px;"><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#f59e0b;background:rgba(245,158,11,0.12);border:1px solid #f59e0b33;margin:2px 2px 2px 0;">Otros Gastos Operativo: -34.7% ($-17.430)</span><span style="display:inline-block;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:600;color:#ef4444;background:rgba(239,68,68,0.12);border:1px solid #ef444433;margin:2px 2px 2px 0;">SG&A: +45.4% (+$8.488)</span></td>
+    </tr></tbody>
+          </table>
+        </div>
+
+  <!-- ─── PAGOS DUPLICADOS ─── -->
+  
+
+  <!-- ─── FOOTER ─── -->
+  <div style="margin-top:48px;padding:20px 0;border-top:1px solid #1f2937;text-align:center;">
+    <div style="color:#6b7280;font-size:11px;line-height:1.8;">
+      Este reporte es generado automáticamente por el sistema <strong>TDE Control Tower</strong>.<br>
+      Los datos provienen de la base de datos productiva (read-only) · 17/06/2026 16:25<br>
+      <span style="color:#374151;">─────────────────────────────────────</span><br>
+      <em>Para consultas sobre este reporte, contactar al equipo de Data Engineering.</em>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

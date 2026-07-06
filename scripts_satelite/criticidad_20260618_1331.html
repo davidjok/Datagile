@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa de Criticidad Semanal — Año 2026 — Semana 24</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      margin:0; padding:0;
+      font-family:'Inter',Arial,sans-serif;
+      background:#0d1117; color:#e5e7eb;
+      text-align:center;
+    }
+    
+    /* Responsive overrides */
+    @media (max-width: 600px) {
+      .main-container {
+        padding: 12px 8px !important;
+      }
+      .header-container {
+        padding: 20px 16px !important;
+        margin-bottom: 16px !important;
+      }
+      .header-title {
+        font-size: 20px !important;
+      }
+      .global-summary-card {
+        padding: 16px !important;
+        margin-bottom: 16px !important;
+      }
+      .global-summary-text {
+        font-size: 13px !important;
+        line-height: 1.35 !important;
+      }
+      .kpi-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+        margin-bottom: 16px !important;
+      }
+      .kpi-card {
+        padding: 14px 10px !important;
+      }
+      .kpi-title {
+        font-size: 9px !important;
+      }
+      .kpi-value {
+        font-size: 24px !important;
+        margin: 4px 0 2px !important;
+      }
+      .legend-container {
+        gap: 8px 12px !important;
+        padding: 10px 14px !important;
+        margin-bottom: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="main-container" style="max-width:900px;margin:0 auto;padding:20px 16px;">
+
+  <!-- ─── HEADER ─── -->
+  <div class="header-container" style="background:linear-gradient(135deg,#111827 0%,#1f2937 100%);
+              border:1px solid #374151;border-radius:12px;
+              padding:32px 36px;margin-bottom:20px;text-align:left;">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div style="color:#6b7280;font-size:10px;font-weight:700;letter-spacing:2px;
+                    text-transform:uppercase;margin-bottom:8px;">
+          Sistema de Alertas Tempranas · TDE Control Tower
+        </div>
+        <h1 class="header-title" style="margin:0 0 6px;font-size:24px;font-weight:800;color:#f9fafb;line-height:1.2;">
+          Mapa de Criticidad Semanal
+        </h1>
+        <div style="color:#9ca3af;font-size:12px;">
+          Período analizado: <strong style="color:#d1d5db;">Año 2026 — Semana 24</strong>
+          &nbsp;·&nbsp; Generado: 18/06/2026 13:31
+        </div>
+      </div>
+      <div style="text-align:right;flex-shrink:0;">
+        <div style="font-size:10px;color:#6b7280;margin-bottom:4px;">DIRECTOR DE OPERACIONES</div>
+        <div style="font-size:12px;color:#9ca3af;font-weight:600;">Confidencial — Uso Interno</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── RESUMEN EJECUTIVO GLOBAL ─── -->
+  <div class="global-summary-card" style="background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.25); border-radius:12px; padding:20px 24px; margin-bottom:24px; text-align:left;">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span style="font-size:24px; line-height:1; flex-shrink:0;">📊</span>
+      <div>
+        <div style="color:#9ca3af; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px;">Resumen Ejecutivo Global</div>
+        <div class="global-summary-text" style="color:#f3f4f6; font-size:14px; font-weight:600; margin-top:4px; line-height:1.4;">
+          El capital consolidado en riesgo inmediato de auditoría asciende a <strong style="color:#ef4444; font-size:17px; font-weight:800;">$48,014,124</strong> para las tiendas críticas detectadas esta semana.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── KPI CARDS ─── -->
+  <div class="kpi-container" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px;">
+    <div class="kpi-card" style="background:#111827;border:1px solid #374151;border-radius:10px;padding:20px 16px;
+                border-left:3px solid #ef4444;text-align:left;">
+      <div class="kpi-title" style="color:#6b7280;font-size:10px;font-weight:600;letter-spacing:0.5px;
+                  text-transform:uppercase;">Tiendas Críticas</div>
+      <div class="kpi-value" style="font-size:32px;font-weight:800;color:#ef4444;margin:6px 0 2px;">15</div>
+      <div style="font-size:11px;color:#9ca3af;">semáforo ROJO</div>
+    </div>
+    <div class="kpi-card" style="background:#111827;border:1px solid #374151;border-radius:10px;padding:20px 16px;
+                border-left:3px solid #f59e0b;text-align:left;">
+      <div class="kpi-title" style="color:#6b7280;font-size:10px;font-weight:600;letter-spacing:0.5px;
+                  text-transform:uppercase;">Bajo Vigilancia</div>
+      <div class="kpi-value" style="font-size:32px;font-weight:800;color:#f59e0b;margin:6px 0 2px;">6</div>
+      <div style="font-size:11px;color:#9ca3af;">semáforo AMARILLO</div>
+    </div>
+    <div class="kpi-card" style="background:#111827;border:1px solid #374151;border-radius:10px;padding:20px 16px;
+                border-left:3px solid #a78bfa;text-align:left;">
+      <div class="kpi-title" style="color:#6b7280;font-size:10px;font-weight:600;letter-spacing:0.5px;
+                  text-transform:uppercase;">Pagos Dup.</div>
+      <div class="kpi-value" style="font-size:32px;font-weight:800;color:#a78bfa;margin:6px 0 2px;">0</div>
+      <div style="font-size:11px;color:#9ca3af;">últ. 3 semanas</div>
+    </div>
+    <div class="kpi-card" style="background:#111827;border:1px solid #374151;border-radius:10px;padding:20px 16px;
+                border-left:3px solid #22d3ee;text-align:left;">
+      <div class="kpi-title" style="color:#6b7280;font-size:10px;font-weight:600;letter-spacing:0.5px;
+                  text-transform:uppercase;">Picos en Varios</div>
+      <div class="kpi-value" style="font-size:32px;font-weight:800;color:#22d3ee;margin:6px 0 2px;">42</div>
+      <div style="font-size:11px;color:#9ca3af;">&gt;30% s/ histórico</div>
+    </div>
+  </div>
+
+  <!-- ─── LEYENDA ─── -->
+  <div class="legend-container" style="background:#111827;border:1px solid #374151;border-radius:8px;
+              padding:14px 20px;margin-bottom:28px;display:flex;gap:24px;flex-wrap:wrap;
+              align-items:center;justify-content:center;">
+    <span style="color:#6b7280;font-size:11px;font-weight:700;text-transform:uppercase;
+                 letter-spacing:1px;">Score:</span>
+    <span style="font-size:12px;color:#ef4444;font-weight:600;">⬤ ROJO ≥ 40 pts</span>
+    <span style="font-size:12px;color:#f59e0b;font-weight:600;">⬤ AMARILLO ≥ 15 pts</span>
+    <span style="font-size:12px;color:#22c55e;font-weight:600;">⬤ VERDE &lt; 15 pts</span>
+    <span style="font-size:12px;color:#9ca3af;">·</span>
+    <span style="font-size:12px;color:#9ca3af;">Desvío crit.: ±15% · Rojo: ±40%</span>
+    <span style="font-size:12px;color:#9ca3af;">· Historial: 4 sem. mín.</span>
+  </div>
+
+  <!-- ─── TIENDAS POR PRIORIDAD ─── -->
+  
+        <div style="margin-bottom:24px; background:#111827; border:1px solid #1f2937; border-radius:12px; padding:20px;">
+          
+          <!-- Header de Sección -->
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid #1f2937;padding-bottom:12px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-align:left;">
+              <span style="font-size:18px;vertical-align:middle;">🏢</span>
+              <h2 style="margin:0;color:#f3f4f6;font-size:15px;font-weight:800;letter-spacing:0.5px;vertical-align:middle;display:inline-block;">TIENDAS PROPIAS</h2>
+              <span style="background:#ef444422;color:#ef4444;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;border:1px solid #ef444444;text-transform:uppercase;letter-spacing:0.5px;vertical-align:middle;display:inline-block;margin-top:2px;">
+                Fuga de Caja Central
+              </span>
+            </div>
+            <div style="color:#9ca3af;font-size:11px;font-weight:500;margin-top:2px;">
+              6 alerta(s)
+            </div>
+          </div>
+          
+          <!-- Resumen Ejecutivo -->
+          <div style="background:rgba(239, 68, 68, 0.05); border-left:4px solid #ef4444; padding:10px 14px; border-radius:0 6px 6px 0; margin-bottom:16px; text-align:left;">
+            <strong style="color:#ef4444; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Resumen Ejecutivo:</strong>
+            <span style="color:#e5e7eb; font-size:13px; margin-left:4px; font-weight:500;">Top 5 Fugas Propias representan $20,878,623 en riesgo inmediato.</span>
+          </div>
+
+          
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            BERNAL
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $7,405,854
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">115</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 203% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 COGS disminuida en 98% vs promedio histórico (Último registro: 2-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 92% vs promedio histórico (Último registro: 3-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $3,263,648 en categoría 'Varios' (ALQUILER) el 10-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,000,600 en categoría 'Varios' (ENCINA, ELIAS) el 5-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Bolivar CABA
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $3,741,042
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">70</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 69% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 76% vs promedio histórico (Último registro: 4-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,115,250 en categoría 'Varios' (PAGO DE BEBIDAS COCA COLA) el 3-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Caseros
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $1,983,683
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">70</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 64% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 93% vs promedio histórico (Último registro: 9-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $902,500 en categoría 'Varios' (LESCANO, SARA CAMILA DEL ROSA) el 4-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Triunvirato
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $6,131,868
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">65</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 190% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,890,000 en categoría 'Varios' (PAGO ALQUILER MES JUNIO 2026) el 12-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $885,600 en categoría 'Varios' (MARLETTA, SEBASTIAN) el 4-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Ecuador
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $1,287,573
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">45</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 99% vs promedio histórico (Último registro: 3-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,108,980 en categoría 'Varios' (CAMPOS, SEBASTIAN) el 4-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #f59e0b; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            LP5
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $328,603
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#f59e0b22; color:#f59e0b; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #f59e0b33; text-transform:uppercase; letter-spacing:0.5px;">
+            AMARILLO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">20</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,135,600 en categoría 'Varios' (PERDOMO, LUIS AVIEL) el 4-Junio.</div>
+      </div>
+      
+    </div>
+        </div>
+        <div style="margin-bottom:24px; background:#111827; border:1px solid #1f2937; border-radius:12px; padding:20px;">
+          
+          <!-- Header de Sección -->
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid #1f2937;padding-bottom:12px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-align:left;">
+              <span style="font-size:18px;vertical-align:middle;">🏪</span>
+              <h2 style="margin:0;color:#f3f4f6;font-size:15px;font-weight:800;letter-spacing:0.5px;vertical-align:middle;display:inline-block;">TIENDAS COFO</h2>
+              <span style="background:#f59e0b22;color:#f59e0b;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;border:1px solid #f59e0b44;text-transform:uppercase;letter-spacing:0.5px;vertical-align:middle;display:inline-block;margin-top:2px;">
+                Fuga de Caja Mixta
+              </span>
+            </div>
+            <div style="color:#9ca3af;font-size:11px;font-weight:500;margin-top:2px;">
+              5 alerta(s)
+            </div>
+          </div>
+          
+          <!-- Resumen Ejecutivo -->
+          <div style="background:rgba(245, 158, 11, 0.05); border-left:4px solid #f59e0b; padding:10px 14px; border-radius:0 6px 6px 0; margin-bottom:16px; text-align:left;">
+            <strong style="color:#f59e0b; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Resumen Ejecutivo:</strong>
+            <span style="color:#e5e7eb; font-size:13px; margin-left:4px; font-weight:500;">Top 5 Fugas COFO representan $13,054,033 en riesgo inmediato.</span>
+          </div>
+
+          
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Curapaligue
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $2,397,264
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">90</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 156% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 66% vs promedio histórico (Último registro: 9-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,234,980 en categoría 'Varios' (PAGO DE ALQUILER) el 8-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $600,000 en categoría 'Varios' (Bolivar, Joselin) el 6-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Urquiza
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $1,818,244
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">80</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Impuestos y Cargas Fiscales excedida en 1362% vs promedio histórico (Último registro: 30-Mayo).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 28% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 66% vs promedio histórico (Último registro: 10-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,380,000 en categoría 'Varios' (ALQUILER LOCAL) el 5-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Beiro
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $1,383,492
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">70</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 63% vs promedio histórico (Último registro: 14-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 100% vs promedio histórico (Último registro: 3-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $940,840 en categoría 'Varios' (PAGO DE ALQUILER (porcentaje en efectivo)) el 4-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Calasanz
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $4,822,037
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">65</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 160% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,418,808 en categoría 'Varios' (PAGO DE ALQUILER MES DE JUNIO) el 10-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,000,000 en categoría 'Varios' (Franquero) el 4-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            LP2
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $2,632,997
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">65</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 66% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,245,000 en categoría 'Varios' (Franquero) el 1-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,400,000 en categoría 'Varios' (Franquero) el 11-Junio.</div>
+      </div>
+      
+    </div>
+        </div>
+        <div style="margin-bottom:24px; background:#111827; border:1px solid #1f2937; border-radius:12px; padding:20px;">
+          
+          <!-- Header de Sección -->
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-bottom:1px solid #1f2937;padding-bottom:12px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-align:left;">
+              <span style="font-size:18px;vertical-align:middle;">🤝</span>
+              <h2 style="margin:0;color:#f3f4f6;font-size:15px;font-weight:800;letter-spacing:0.5px;vertical-align:middle;display:inline-block;">FRANQUICIAS</h2>
+              <span style="background:#a78bfa22;color:#a78bfa;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;border:1px solid #a78bfa44;text-transform:uppercase;letter-spacing:0.5px;vertical-align:middle;display:inline-block;margin-top:2px;">
+                Destrucción de Margen y Daño de Marca
+              </span>
+            </div>
+            <div style="color:#9ca3af;font-size:11px;font-weight:500;margin-top:2px;">
+              10 alerta(s)
+            </div>
+          </div>
+          
+          <!-- Resumen Ejecutivo -->
+          <div style="background:rgba(167, 139, 250, 0.05); border-left:4px solid #a78bfa; padding:10px 14px; border-radius:0 6px 6px 0; margin-bottom:16px; text-align:left;">
+            <strong style="color:#a78bfa; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;">Resumen Ejecutivo:</strong>
+            <span style="color:#e5e7eb; font-size:13px; margin-left:4px; font-weight:500;">Top 5 Desvíos Franquicias representan $14,081,467 en riesgo inmediato.</span>
+          </div>
+
+          
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Burzaco
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $11,809,002
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">135</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 81% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 85% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Impuestos y Cargas Fiscales disminuida en 85% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,838,037 en categoría 'Varios' (Saldo semana 18 al 24/5) el 31-Mayo.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,838,037 en categoría 'Varios' (Saldo semana 18 al 24/5) el 1-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,608,320 en categoría 'Varios' (saldo semana 25 al 31/05) el 8-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Podesta
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $1,178,710
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">110</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 52% vs promedio histórico (Último registro: 14-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 97% vs promedio histórico (Último registro: 29-Mayo).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $471,510 en categoría 'Varios' (coca) el 9-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $443,200 en categoría 'Varios' (coca) el 26-Mayo.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $583,330 en categoría 'Varios' (propina pasada por qr) el 2-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Florencio Varela
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $93,709
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">90</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 96% vs promedio histórico (Último registro: 14-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 83% vs promedio histórico (Último registro: 11-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $16,000 en categoría 'Varios' (Dips x 100) el 6-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $32,000 en categoría 'Varios' (Papelera / servilletas y bolsas camiseta) el 8-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Neuquen
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Neuquén</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $710,228
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">75</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 34% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 166% vs promedio histórico (Último registro: 1-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $337,000 en categoría 'Varios' (PIZZAS) el 27-Mayo.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $335,000 en categoría 'Varios' (PIZZAS) el 11-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Quilmes 2
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $158,849
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">70</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 298% vs promedio histórico (Último registro: 9-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 47% vs promedio histórico (Último registro: 1-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $70,500 en categoría 'Varios' (medialumsas) el 8-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #f59e0b; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Neuquen Centro
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Neuquén</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $8,488
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#f59e0b22; color:#f59e0b; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #f59e0b33; text-transform:uppercase; letter-spacing:0.5px;">
+            AMARILLO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">35</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 35% vs promedio histórico (Último registro: 3-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 45% vs promedio histórico (Último registro: 27-Mayo).</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #f59e0b; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            San Martin
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $40,812
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#f59e0b22; color:#f59e0b; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #f59e0b33; text-transform:uppercase; letter-spacing:0.5px;">
+            AMARILLO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">30</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 31% vs promedio histórico (Último registro: 11-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $50,000 en categoría 'Varios' (empanadas recargo envio) el 5-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #f59e0b; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Gascon
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $12,500
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#f59e0b22; color:#f59e0b; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #f59e0b33; text-transform:uppercase; letter-spacing:0.5px;">
+            AMARILLO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">25</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 167% vs promedio histórico (Último registro: 28-Mayo).</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #f59e0b; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            LP8
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $36,593
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#f59e0b22; color:#f59e0b; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #f59e0b33; text-transform:uppercase; letter-spacing:0.5px;">
+            AMARILLO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">20</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $110,000 en categoría 'Varios' (PAN) el 6-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #f59e0b; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            Villa Madero
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $32,575
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#f59e0b22; color:#f59e0b; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #f59e0b33; text-transform:uppercase; letter-spacing:0.5px;">
+            AMARILLO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">20</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $74,000 en categoría 'Varios' (CONTADOR) el 27-Mayo.</div>
+      </div>
+      
+    </div>
+        </div>
+
+  <!-- ─── RUTA DE AUDITORÍA ─── -->
+  
+        <div style="margin-top:24px; background:#111827; border:1px solid #1f2937; border-radius:12px; padding:20px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;border-bottom:1px solid #1f2937;padding-bottom:12px;">
+            <div style="width:4px;height:24px;background:#f97316;border-radius:2px;"></div>
+            <h2 style="margin:0;color:#f3f4f6;font-size:16px;font-weight:800;text-align:left;">
+              🗺️ Ruta de Auditoría Sugerida
+            </h2>
+          </div>
+          <p style="color:#9ca3af;font-size:13px;margin:0 0 16px 4px;line-height:1.4;text-align:left;">
+            Orden de visita optimizado por corredor geográfico y gravedad financiera para el top de tiendas críticas seleccionadas.
+          </p>
+          
+                <div style="color:#6b7280; font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin:16px 0 8px 4px; text-align:left;">
+                  📍 Corredor: Buenos Aires
+                </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          1
+        </span>BERNAL
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $7,405,854
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">115</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 203% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 COGS disminuida en 98% vs promedio histórico (Último registro: 2-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 92% vs promedio histórico (Último registro: 3-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $3,263,648 en categoría 'Varios' (ALQUILER) el 10-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,000,600 en categoría 'Varios' (ENCINA, ELIAS) el 5-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          2
+        </span>Curapaligue
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $2,397,264
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">90</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 156% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 66% vs promedio histórico (Último registro: 9-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,234,980 en categoría 'Varios' (PAGO DE ALQUILER) el 8-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $600,000 en categoría 'Varios' (Bolivar, Joselin) el 6-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          3
+        </span>Urquiza
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $1,818,244
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">80</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Impuestos y Cargas Fiscales excedida en 1362% vs promedio histórico (Último registro: 30-Mayo).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 28% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 66% vs promedio histórico (Último registro: 10-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,380,000 en categoría 'Varios' (ALQUILER LOCAL) el 5-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          4
+        </span>Bolivar CABA
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $3,741,042
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">70</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 69% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 76% vs promedio histórico (Último registro: 4-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,115,250 en categoría 'Varios' (PAGO DE BEBIDAS COCA COLA) el 3-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          5
+        </span>Caseros
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $1,983,683
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">70</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 64% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 93% vs promedio histórico (Último registro: 9-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $902,500 en categoría 'Varios' (LESCANO, SARA CAMILA DEL ROSA) el 4-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          6
+        </span>Beiro
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $1,383,492
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">70</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 63% vs promedio histórico (Último registro: 14-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 100% vs promedio histórico (Último registro: 3-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $940,840 en categoría 'Varios' (PAGO DE ALQUILER (porcentaje en efectivo)) el 4-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          7
+        </span>Triunvirato
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $6,131,868
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">65</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 190% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,890,000 en categoría 'Varios' (PAGO ALQUILER MES JUNIO 2026) el 12-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $885,600 en categoría 'Varios' (MARLETTA, SEBASTIAN) el 4-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          8
+        </span>Calasanz
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $4,822,037
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">65</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 160% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,418,808 en categoría 'Varios' (PAGO DE ALQUILER MES DE JUNIO) el 10-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,000,000 en categoría 'Varios' (Franquero) el 4-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          9
+        </span>LP2
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $2,632,997
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">65</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 66% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,245,000 en categoría 'Varios' (Franquero) el 1-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,400,000 en categoría 'Varios' (Franquero) el 11-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          10
+        </span>Ecuador
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $1,287,573
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">45</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 99% vs promedio histórico (Último registro: 3-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,108,980 en categoría 'Varios' (CAMPOS, SEBASTIAN) el 4-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #f59e0b; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          11
+        </span>LP5
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $328,603
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#f59e0b22; color:#f59e0b; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #f59e0b33; text-transform:uppercase; letter-spacing:0.5px;">
+            AMARILLO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">20</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $1,135,600 en categoría 'Varios' (PERDOMO, LUIS AVIEL) el 4-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          12
+        </span>Burzaco
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $11,809,002
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">135</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 81% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 85% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Impuestos y Cargas Fiscales disminuida en 85% vs promedio histórico (Último registro: 12-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,838,037 en categoría 'Varios' (Saldo semana 18 al 24/5) el 31-Mayo.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,838,037 en categoría 'Varios' (Saldo semana 18 al 24/5) el 1-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $2,608,320 en categoría 'Varios' (saldo semana 25 al 31/05) el 8-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          13
+        </span>Podesta
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $1,178,710
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">110</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 52% vs promedio histórico (Último registro: 14-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 97% vs promedio histórico (Último registro: 29-Mayo).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $471,510 en categoría 'Varios' (coca) el 9-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $443,200 en categoría 'Varios' (coca) el 26-Mayo.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $583,330 en categoría 'Varios' (propina pasada por qr) el 2-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          14
+        </span>Florencio Varela
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $93,709
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">90</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 96% vs promedio histórico (Último registro: 14-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A disminuida en 83% vs promedio histórico (Último registro: 11-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $16,000 en categoría 'Varios' (Dips x 100) el 6-Junio.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $32,000 en categoría 'Varios' (Papelera / servilletas y bolsas camiseta) el 8-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          15
+        </span>Quilmes 2
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $158,849
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">70</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 298% vs promedio histórico (Último registro: 9-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 47% vs promedio histórico (Último registro: 1-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $70,500 en categoría 'Varios' (medialumsas) el 8-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #f59e0b; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          16
+        </span>San Martin
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $40,812
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#f59e0b22; color:#f59e0b; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #f59e0b33; text-transform:uppercase; letter-spacing:0.5px;">
+            AMARILLO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">30</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 31% vs promedio histórico (Último registro: 11-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $50,000 en categoría 'Varios' (empanadas recargo envio) el 5-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #f59e0b; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          17
+        </span>Gascon
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $12,500
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#f59e0b22; color:#f59e0b; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #f59e0b33; text-transform:uppercase; letter-spacing:0.5px;">
+            AMARILLO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">25</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 167% vs promedio histórico (Último registro: 28-Mayo).</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #f59e0b; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          18
+        </span>LP8
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $36,593
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#f59e0b22; color:#f59e0b; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #f59e0b33; text-transform:uppercase; letter-spacing:0.5px;">
+            AMARILLO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">20</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $110,000 en categoría 'Varios' (PAN) el 6-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #f59e0b; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          19
+        </span>Villa Madero
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Buenos Aires</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $32,575
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#f59e0b22; color:#f59e0b; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #f59e0b33; text-transform:uppercase; letter-spacing:0.5px;">
+            AMARILLO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">20</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $74,000 en categoría 'Varios' (CONTADOR) el 27-Mayo.</div>
+      </div>
+      
+    </div>
+                <div style="color:#6b7280; font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin:16px 0 8px 4px; text-align:left;">
+                  📍 Corredor: Neuquén
+                </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #ef4444; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          20
+        </span>Neuquen
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Neuquén</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $710,228
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#ef444422; color:#ef4444; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #ef444433; text-transform:uppercase; letter-spacing:0.5px;">
+            ROJO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">75</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos excedida en 34% vs promedio histórico (Último registro: 13-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 166% vs promedio histórico (Último registro: 1-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $337,000 en categoría 'Varios' (PIZZAS) el 27-Mayo.</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">⚠️ Salto de $335,000 en categoría 'Varios' (PIZZAS) el 11-Junio.</div>
+      </div>
+      
+    </div>
+    <div style="background:#1b2230; border:1px solid #1f2937; border-radius:10px; 
+                padding:16px; margin-bottom:12px; border-left:4px solid #f59e0b; text-align:left;">
+      
+      <!-- Fila superior: Tienda e Info -->
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:nowrap;">
+        <div>
+          <div style="font-weight:700; color:#f3f4f6; font-size:14px; line-height:1.2;">
+            
+        <span style="display:inline-flex; align-items:center; justify-content:center; 
+                     background:#f97316; color:#0d1117; font-weight:800; font-size:12px; 
+                     width:22px; height:22px; border-radius:50%; margin-right:8px; vertical-align:middle;">
+          21
+        </span>Neuquen Centro
+          </div>
+          <div style="color:#9ca3af; font-size:12px; margin-top:2px;">📍 Neuquén</div>
+          
+    <div style="display:inline-block; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); 
+                color:#ef4444; font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; margin-top:6px;">
+      Riesgo: $8,488
+    </div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <span style="background:#f59e0b22; color:#f59e0b; padding:2px 8px; border-radius:12px;
+                       font-weight:700; font-size:10px; border:1px solid #f59e0b33; text-transform:uppercase; letter-spacing:0.5px;">
+            AMARILLO
+          </span>
+          <div style="font-size:11px; color:#9ca3af; margin-top:4px; font-weight:600;">
+            Score: <strong style="color:#f3f4f6; font-size:12px;">35</strong>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Línea divisoria si hay hallazgos -->
+      <div style="height:1px; background:#1f2937; margin:10px 0;"></div>
+      
+      <!-- Detalle de Hallazgos -->
+      <div>
+        <div style="color:#6b7280; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">
+          Hallazgos Forenses
+        </div>
+        <div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 Otros Gastos Operativos disminuida en 35% vs promedio histórico (Último registro: 3-Junio).</div><div style="margin-bottom:6px; font-size:13px; line-height:1.4; color:#f3f4f6;">📉 SG&A excedida en 45% vs promedio histórico (Último registro: 27-Mayo).</div>
+      </div>
+      
+    </div>
+        </div>
+
+  <!-- ─── PAGOS DUPLICADOS ─── -->
+  
+
+  <!-- ─── FOOTER ─── -->
+  <div style="margin-top:48px;padding:20px 0;border-top:1px solid #1f2937;text-align:center;">
+    <div style="color:#6b7280;font-size:11px;line-height:1.8;">
+      Este reporte es generado automáticamente por el sistema <strong>TDE Control Tower</strong>.<br>
+      Los datos provienen de la base de datos productiva (read-only) · 18/06/2026 13:31<br>
+      <span style="color:#374151;">─────────────────────────────────────</span><br>
+      <em>Para consultas sobre este reporte, contactar al equipo de Data Engineering.</em>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

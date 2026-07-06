@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datalive — Panel de Control</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg:        #FDFCF9;
+      --bg2:       #F5F2EC;
+      --surface:   #FFFFFF;
+      --ink:       #1A1814;
+      --ink2:      #4A453E;
+      --ink3:      #6B665E;
+      --sb-bg:     #1A1814;
+      --sb-text:   #FDFCF9;
+      --sb-hover:  rgba(253,252,249,0.08);
+      --gold:      #BFA071;
+      --gold-bg:   #F5EDDA;
+      --green:     #1A3A34;
+      --green-bg:  #E8EFEB;
+      --amber:     #7A4F00;
+      --amber-bg:  #FFF3CD;
+      --red:       #8B1A1A;
+      --red-bg:    #F5E4E4;
+      --rule:      rgba(26,24,20,0.10);
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans:  'Inter', -apple-system, sans-serif;
+      --mono:  'IBM Plex Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 240px;
+      min-width: 240px;
+      background: var(--sb-bg);
+      color: var(--sb-text);
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--gold);
+    }
+    .logo {
+      padding: 24px;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      letter-spacing: 0.3px;
+    }
+    .logo span { color: var(--gold); }
+    .logo-sub { font-size: 11px; font-weight: 400; opacity: 0.45; margin-top: 2px; font-family: var(--sans); }
+
+    .nav-items { flex: 1; padding: 20px 0; overflow-y: auto; }
+    .nav-section {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.28);
+      padding: 16px 24px 6px;
+      font-weight: 600;
+    }
+    .nav-item {
+      padding: 11px 24px;
+      cursor: pointer;
+      color: rgba(255,255,255,0.56);
+      transition: all 0.15s;
+      border-left: 3px solid transparent;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-item:hover { background: var(--sb-hover); color: rgba(255,255,255,0.85); }
+    .nav-item.active {
+      background: var(--sb-hover);
+      color: #fff;
+      border-left-color: var(--gold);
+      font-weight: 600;
+    }
+    .nav-item .icon { font-size: 15px; width: 18px; text-align: center; }
+    .nav-item .badge {
+      margin-left: auto;
+      font-size: 10px;
+      background: rgba(191,160,113,0.25);
+      color: var(--gold);
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+
+    .sidebar-footer {
+      padding: 16px 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+    }
+    #sb-last-update { color: var(--gold); font-family: var(--mono); }
+
+    /* ── MAIN ── */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg2);
+      overflow: hidden;
+    }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      background: var(--surface);
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      gap: 20px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      flex-shrink: 0;
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .filter-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--ink3);
+      font-weight: 600;
+    }
+    .filter-select, .filter-input {
+      padding: 7px 10px;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      border-radius: 4px;
+      font-family: var(--sans);
+      font-size: 13px;
+      color: var(--ink);
+      min-width: 140px;
+      outline: none;
+      cursor: pointer;
+      height: 34px;
+    }
+    .filter-select:focus, .filter-input:focus { border-color: var(--gold); }
+    .filter-input[type="date"] { min-width: 130px; }
+
+    .filter-divider { width: 1px; background: var(--rule); align-self: stretch; margin: 0 4px; }
+
+    .btn {
+      padding: 7px 18px;
+      border-radius: 4px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-secondary { background: var(--bg2); color: var(--ink2); border: 1px solid var(--rule); }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-sm { padding: 5px 12px; font-size: 12px; height: 28px; }
+
+    #btn-reset { background: transparent; color: var(--ink3); border: 1px solid var(--rule); }
+
+    /* ── CONTENT AREA ── */
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 32px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .page-header h1 {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .page-header p { color: var(--ink3); font-size: 13px; margin-top: 3px; }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+
+    /* ── STATUS BAR ── */
+    .status-bar {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: 10px 20px;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink3);
+    }
+    .status-item { display: flex; align-items: center; gap: 6px; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .status-dot.amber { background: #D4A017; }
+    .status-dot.red { background: var(--red); }
+    #filter-desc { font-weight: 500; color: var(--ink2); }
+
+    /* ── KPI GRID ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      padding: 22px;
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--ink);
+      position: relative;
+    }
+    .kpi-card.highlight { border-top-color: var(--gold); background: var(--gold-bg); }
+    .kpi-card.positive { border-top-color: var(--green); }
+    .kpi-card.negative { border-top-color: var(--red); }
+
+    .kpi-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ink3);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-family: var(--mono);
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      margin-top: 10px;
+      color: var(--ink3);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .kpi-sub .pill {
+      background: var(--bg2);
+      padding: 2px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .kpi-sub .pill.green { background: var(--green-bg); color: var(--green); }
+    .kpi-sub .pill.amber { background: var(--amber-bg); color: var(--amber); }
+    .kpi-sub .pill.red   { background: var(--red-bg);   color: var(--red);   }
+
+    /* ── DATA GRID ── */
+    .data-grid { display: grid; grid-template-columns: 3fr 2fr; gap: 20px; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+    }
+    .panel-head {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .panel-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .panel-actions { display: flex; gap: 8px; align-items: center; }
+    .panel-body { padding: 0; overflow-x: auto; }
+    .panel-body.padded { padding: 20px 22px; }
+
+    /* ── TABLE ── */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead th {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink3);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--rule);
+      white-space: nowrap;
+      background: var(--bg);
+      cursor: pointer;
+      user-select: none;
+    }
+    thead th:hover { color: var(--ink); }
+    thead th .sort-icon { font-size: 10px; opacity: 0.4; margin-left: 3px; }
+    thead th.sorted .sort-icon { opacity: 1; color: var(--gold); }
+    tbody tr { border-bottom: 1px solid rgba(26,24,20,0.05); }
+    tbody tr:hover { background: var(--bg2); }
+    tbody td {
+      padding: 11px 12px;
+      vertical-align: middle;
+      color: var(--ink2);
+    }
+    td.mono { font-family: var(--mono); color: var(--ink); }
+    td.right, th.right { text-align: right; }
+    td.center { text-align: center; }
+
+    /* bar sparkline inside cell */
+    .bar-wrap { display: flex; align-items: center; gap: 8px; }
+    .bar-bg { flex: 1; height: 4px; background: var(--bg2); border-radius: 2px; min-width: 60px; }
+    .bar-fill { height: 4px; background: var(--gold); border-radius: 2px; }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .tag.ok      { background: var(--green-bg); color: var(--green); }
+    .tag.warning { background: var(--amber-bg); color: var(--amber); }
+    .tag.alert   { background: var(--red-bg);   color: var(--red);   }
+
+    /* ── CHART ── */
+    .chart-wrap { padding: 16px 20px; height: 280px; position: relative; }
+
+    /* ── DATOS BASE ── */
+    .datos-base-section {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+    }
+    .datos-base-toggle {
+      padding: 16px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .datos-base-toggle:hover { background: var(--bg2); }
+    .datos-base-toggle.open { border-bottom-color: var(--rule); }
+    .toggle-title { font-family: var(--serif); font-size: 16px; font-weight: 600; }
+    .toggle-arrow { font-size: 18px; transition: transform 0.2s; color: var(--ink3); }
+    .toggle-arrow.open { transform: rotate(180deg); }
+
+    .datos-base-body { display: none; }
+    .datos-base-body.open { display: block; }
+
+    .datos-base-toolbar {
+      padding: 12px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .datos-base-info { font-size: 12px; color: var(--ink3); }
+    #db-total { font-weight: 600; color: var(--ink); }
+
+    .pagination { display: flex; gap: 6px; align-items: center; }
+    .page-btn {
+      padding: 4px 10px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 12px;
+      color: var(--ink2);
+    }
+    .page-btn:hover { background: var(--bg2); }
+    .page-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .page-btn:disabled { opacity: 0.35; cursor: default; }
+    #page-info { font-size: 12px; color: var(--ink3); min-width: 80px; text-align: center; }
+
+    /* ── LOADER ── */
+    .loader-overlay {
+      position: fixed; inset: 0;
+      background: rgba(253,252,249,0.7);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1000;
+      transition: opacity 0.2s;
+    }
+    .loader-overlay.hidden { opacity: 0; pointer-events: none; }
+    .loader { width: 36px; height: 36px; border: 3px solid var(--bg2); border-top-color: var(--gold); border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--ink3);
+    }
+    .empty-state .icon { font-size: 40px; margin-bottom: 12px; opacity: 0.4; }
+    .empty-state p { font-size: 14px; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 4px;
+      font-size: 13px;
+      z-index: 2000;
+      transform: translateY(60px);
+      opacity: 0;
+      transition: all 0.3s;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.gold { background: var(--gold); color: var(--ink); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .data-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .sidebar { display: none; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div class="loader-overlay" id="loader"><div class="loader"></div></div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">
+      Datalive<span>.</span>
+      <div class="logo-sub">Panel de Control</div>
+    </div>
+    <div class="nav-items">
+      <div class="nav-section">Reportes</div>
+      <div class="nav-item active" data-section="resumen">
+        <span class="icon">◎</span> Resumen Ejecutivo
+      </div>
+      <div class="nav-item" data-section="operaciones" style="opacity:0.45; cursor:not-allowed;">
+        <span class="icon">⊟</span> Operaciones y Canales
+        <span class="badge">Próx.</span>
+      </div>
+      <div class="nav-item" data-section="finanzas" style="opacity:0.45; cursor:not-allowed;">
+        <span class="icon">◈</span> Finanzas y Flujo de Caja
+        <span class="badge">Próx.</span>
+      </div>
+      <div class="nav-item" data-section="auditoria" style="opacity:0.45; cursor:not-allowed;">
+        <span class="icon">◉</span> Auditoría y Mermas
+        <span class="badge">Próx.</span>
+      </div>
+      <div class="nav-item" data-section="fiscal" style="opacity:0.45; cursor:not-allowed;">
+        <span class="icon">◫</span> Control Fiscal
+        <span class="badge">Próx.</span>
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      Última carga:<br>
+      <span id="sb-last-update">—</span>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <div class="filter-group">
+        <span class="filter-label">Desde</span>
+        <input type="date" class="filter-input" id="f-desde">
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Hasta</span>
+        <input type="date" class="filter-input" id="f-hasta">
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <div class="filter-group">
+        <span class="filter-label">Supervisor</span>
+        <select class="filter-select" id="f-supervisor">
+          <option value="todos">Todos los supervisores</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Modelo</span>
+        <select class="filter-select" id="f-modelo">
+          <option value="todos">Todos los modelos</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Provincia</span>
+        <select class="filter-select" id="f-provincia">
+          <option value="todos">Todas las provincias</option>
+        </select>
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <button class="btn btn-primary" id="btn-apply">▶ Aplicar</button>
+      <button class="btn" id="btn-reset">↺ Limpiar</button>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content-area">
+
+      <!-- HEADER -->
+      <div class="page-header">
+        <div>
+          <h1>Resumen Ejecutivo</h1>
+          <p id="header-desc">Cargando datos…</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary btn-sm" id="btn-download">⬇ Descargar CSV</button>
+        </div>
+      </div>
+
+      <!-- STATUS BAR -->
+      <div class="status-bar">
+        <div class="status-item">
+          <div class="status-dot" id="dot-db"></div>
+          <span>Base de datos conectada</span>
+        </div>
+        <div class="status-item">
+          <span>Filtro activo:</span>
+          <strong id="filter-desc">—</strong>
+        </div>
+        <div class="status-item" style="margin-left:auto; font-family: var(--mono); font-size: 11px;" id="status-rows">
+          — registros
+        </div>
+      </div>
+
+      <!-- KPIS -->
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card highlight">
+          <div class="kpi-title">Ventas Totales</div>
+          <div class="kpi-value" id="kpi-ventas">—</div>
+          <div class="kpi-sub" id="kpi-ventas-sub">cargando…</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Comandas Totales</div>
+          <div class="kpi-value" id="kpi-comandas">—</div>
+          <div class="kpi-sub" id="kpi-comandas-sub">cargando…</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Efectivo / Online</div>
+          <div class="kpi-value" id="kpi-canales">—</div>
+          <div class="kpi-sub" id="kpi-canales-sub">cargando…</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Tiendas Activas</div>
+          <div class="kpi-value" id="kpi-tiendas">—</div>
+          <div class="kpi-sub" id="kpi-tiendas-sub">cargando…</div>
+        </div>
+      </div>
+
+      <!-- DATA GRID -->
+      <div class="data-grid">
+
+        <!-- TABLE PANEL -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Rendimiento por Sucursal</span>
+            <div class="panel-actions">
+              <input type="text" placeholder="Buscar sucursal…" id="table-search"
+                style="padding:4px 10px; border:1px solid var(--rule); border-radius:4px; font-size:12px; background:var(--bg); color:var(--ink); outline:none; width:160px;">
+            </div>
+          </div>
+          <div class="panel-body">
+            <table id="sucursales-table">
+              <thead>
+                <tr>
+                  <th data-col="sucursal">Sucursal <span class="sort-icon">↕</span></th>
+                  <th data-col="supervisor">Supervisor <span class="sort-icon">↕</span></th>
+                  <th data-col="modelo">Modelo <span class="sort-icon">↕</span></th>
+                  <th class="right" data-col="comandas">Comandas <span class="sort-icon">↕</span></th>
+                  <th class="right" data-col="ventas">Venta Total <span class="sort-icon">↕</span></th>
+                  <th class="right" data-col="neto">Neto <span class="sort-icon">↕</span></th>
+                  <th>% Total</th>
+                  <th class="center">Estado</th>
+                </tr>
+              </thead>
+              <tbody id="sucursales-tbody">
+                <tr><td colspan="8" class="empty-state"><div class="icon">◎</div><p>Aplicá un filtro para ver los datos</p></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CHART PANEL -->
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Evolución de Ventas</span>
+            <div class="panel-actions">
+              <select id="chart-metric" class="filter-select" style="min-width:120px; height:28px; padding:4px 8px; font-size:12px;">
+                <option value="ventas">Ventas ($)</option>
+                <option value="comandas">Comandas</option>
+                <option value="tiendas">Tiendas activas</option>
+              </select>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="chart-wrap">
+              <canvas id="evolucion-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- DATOS BASE ACCORDION -->
+      <div class="datos-base-section">
+        <div class="datos-base-toggle" id="datos-toggle">
+          <div>
+            <div class="toggle-title">Datos Base (filas individuales)</div>
+            <div style="font-size:12px; color:var(--ink3); margin-top:3px;">Vista de todos los registros del período seleccionado</div>
+          </div>
+          <span class="toggle-arrow" id="toggle-arrow">▾</span>
+        </div>
+
+        <div class="datos-base-body" id="datos-body">
+          <div class="datos-base-toolbar">
+            <div class="datos-base-info">
+              Mostrando <strong id="db-showing">—</strong> de <strong id="db-total">—</strong> registros
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <select id="db-per-page" class="filter-select" style="min-width:80px; height:28px; padding:3px 8px; font-size:12px;">
+                <option value="25">25 filas</option>
+                <option value="50" selected>50 filas</option>
+                <option value="100">100 filas</option>
+              </select>
+              <div class="pagination" id="db-pagination">
+                <button class="page-btn" id="db-prev">←</button>
+                <span id="page-info">— / —</span>
+                <button class="page-btn" id="db-next">→</button>
+              </div>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table id="db-table">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Sucursal</th>
+                  <th>Modelo</th>
+                  <th>Supervisor</th>
+                  <th>Provincia</th>
+                  <th class="right">Comandas</th>
+                  <th class="right">Venta Total</th>
+                  <th class="right">Efectivo</th>
+                  <th class="right">Online</th>
+                  <th class="right">Gastos</th>
+                  <th class="right">Neto Día</th>
+                </tr>
+              </thead>
+              <tbody id="db-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content-area -->
+  </div><!-- /main -->
+
+<script>
+// ─── UTILS ───────────────────────────────────────────────────────────────────
+const fmt = n => n == null ? '—' : Math.round(n).toLocaleString('es-AR');
+const fmtM = n => {
+  if (n == null) return '—';
+  const abs = Math.abs(n);
+  const sign = n < 0 ? '-' : '';
+  if (abs >= 1e9) return sign + '$ ' + (abs/1e9).toFixed(2) + 'B';
+  if (abs >= 1e6) return sign + '$ ' + (abs/1e6).toFixed(2) + 'M';
+  return sign + '$ ' + fmt(abs);
+};
+const params = () => {
+  const p = new URLSearchParams();
+  const d = id('f-desde').value, h = id('f-hasta').value;
+  if (d) p.set('fecha_desde', d);
+  if (h) p.set('fecha_hasta', h);
+  const s = id('f-supervisor').value, m = id('f-modelo').value, pr = id('f-provincia').value;
+  if (s !== 'todos') p.set('supervisor', s);
+  if (m !== 'todos') p.set('modelo', m);
+  if (pr !== 'todos') p.set('provincia', pr);
+  return p;
+};
+const id = x => document.getElementById(x);
+const showLoader = v => id('loader').classList.toggle('hidden', !v);
+let toastTimer;
+function showToast(msg, gold=false) {
+  const t = id('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (gold ? ' gold' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let sucursalesData = [];
+let chartInstance = null;
+let dbPage = 1;
+let dbPages = 1;
+let sortCol = 'ventas', sortDir = -1; // -1 desc, 1 asc
+let tableSearch = '';
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+async function init() {
+  showLoader(true);
+  try {
+    const res = await fetch('/api/filters');
+    const f = await res.json();
+
+    // populate selects
+    f.supervisores.forEach(s => {
+      id('f-supervisor').insertAdjacentHTML('beforeend', `<option value="${s}">${s}</option>`);
+    });
+    f.modelos.forEach(s => {
+      id('f-modelo').insertAdjacentHTML('beforeend', `<option value="${s}">${s}</option>`);
+    });
+    f.provincias.forEach(s => {
+      id('f-provincia').insertAdjacentHTML('beforeend', `<option value="${s}">${s}</option>`);
+    });
+
+    // default date range: last 30 days of available data
+    if (f.fecha_max) {
+      const max = new Date(f.fecha_max);
+      const from = new Date(max);
+      from.setDate(from.getDate() - 29);
+      id('f-hasta').value = f.fecha_max;
+      id('f-desde').value = from.toISOString().slice(0, 10);
+      id('sb-last-update').textContent = f.fecha_max;
+    }
+    if (f.fecha_min) {
+      id('f-desde').min = f.fecha_min;
+      id('f-hasta').min = f.fecha_min;
+    }
+    if (f.fecha_max) {
+      id('f-desde').max = f.fecha_max;
+      id('f-hasta').max = f.fecha_max;
+    }
+
+    await loadAll();
+  } catch(e) {
+    showToast('Error al conectar con la base de datos');
+    console.error(e);
+  } finally {
+    showLoader(false);
+  }
+}
+
+// ─── LOAD ALL ────────────────────────────────────────────────────────────────
+async function loadAll() {
+  showLoader(true);
+  const p = params();
+  updateFilterDesc(p);
+  try {
+    await Promise.all([
+      loadKPIs(p),
+      loadSucursales(p),
+      loadEvolucion(p),
+    ]);
+    if (id('datos-body').classList.contains('open')) {
+      dbPage = 1;
+      await loadDatosBase(p);
+    }
+  } finally {
+    showLoader(false);
+  }
+}
+
+function updateFilterDesc(p) {
+  const parts = [];
+  if (p.get('fecha_desde') || p.get('fecha_hasta')) {
+    const d = p.get('fecha_desde') || '…';
+    const h = p.get('fecha_hasta') || '…';
+    parts.push(`${d} → ${h}`);
+  }
+  if (p.get('supervisor')) parts.push(`Sup: ${p.get('supervisor')}`);
+  if (p.get('modelo')) parts.push(`Modelo: ${p.get('modelo')}`);
+  if (p.get('provincia')) parts.push(p.get('provincia'));
+  id('filter-desc').textContent = parts.length ? parts.join(' · ') : 'Sin filtros activos';
+}
+
+// ─── KPIS ────────────────────────────────────────────────────────────────────
+async function loadKPIs(p) {
+  const r = await fetch('/api/kpis?' + p).then(x => x.json());
+
+  id('kpi-ventas').textContent = fmtM(r.ventas_total);
+  id('kpi-ventas-sub').innerHTML =
+    `<span class="pill">${r.dias_con_datos} días</span>` +
+    `<span class="pill">${r.tiendas_activas} tiendas</span>`;
+
+  id('kpi-comandas').textContent = fmt(r.comandas_total);
+  const tpv = r.comandas_total > 0 ? (r.ventas_total / r.comandas_total) : 0;
+  id('kpi-comandas-sub').innerHTML = `<span class="pill">Ticket prom.: ${fmtM(tpv)}</span>`;
+
+  const pctE = r.pct_efectivo, pctO = r.pct_online;
+  id('kpi-canales').textContent = `${pctE}% / ${pctO}%`;
+  id('kpi-canales-sub').innerHTML =
+    `<span class="pill">Efvo: ${fmtM(r.efectivo_total)}</span>` +
+    `<span class="pill">Online: ${fmtM(r.online_total)}</span>`;
+
+  id('kpi-tiendas').textContent = r.tiendas_activas;
+  id('kpi-tiendas-sub').innerHTML = `<span class="pill">${r.dias_con_datos} días con datos</span>`;
+
+  id('header-desc').textContent =
+    `${r.tiendas_activas} sucursales · ${r.dias_con_datos} días · datos de v_ventas_tiendas`;
+}
+
+// ─── SUCURSALES TABLE ─────────────────────────────────────────────────────────
+async function loadSucursales(p) {
+  sucursalesData = await fetch('/api/sucursales?' + p).then(x => x.json());
+  id('status-rows').textContent = sucursalesData.length + ' sucursales';
+  renderSucursalesTable();
+}
+
+function renderSucursalesTable() {
+  const search = tableSearch.toLowerCase();
+  let rows = sucursalesData.filter(r =>
+    !search || r.sucursal.toLowerCase().includes(search) ||
+    (r.supervisor||'').toLowerCase().includes(search) ||
+    (r.modelo||'').toLowerCase().includes(search)
+  );
+
+  // sort
+  rows.sort((a, b) => {
+    const av = a[sortCol] ?? '';
+    const bv = b[sortCol] ?? '';
+    if (typeof av === 'number') return (av - bv) * sortDir;
+    return av.localeCompare(bv) * sortDir;
+  });
+
+  // update sort icons
+  document.querySelectorAll('#sucursales-table thead th').forEach(th => {
+    th.classList.remove('sorted');
+    const icon = th.querySelector('.sort-icon');
+    if (icon) icon.textContent = '↕';
+  });
+  const activeTh = document.querySelector(`#sucursales-table thead th[data-col="${sortCol}"]`);
+  if (activeTh) {
+    activeTh.classList.add('sorted');
+    const icon = activeTh.querySelector('.sort-icon');
+    if (icon) icon.textContent = sortDir === -1 ? '↓' : '↑';
+  }
+
+  const tbody = id('sucursales-tbody');
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state"><div class="icon">◎</div><p>Sin resultados para los filtros seleccionados</p></div></td></tr>`;
+    return;
+  }
+
+  const maxV = Math.max(...rows.map(r => r.ventas || 0));
+
+  tbody.innerHTML = rows.map(r => {
+    const pct = maxV > 0 ? Math.round((r.ventas || 0) / maxV * 100) : 0;
+    const tagClass = r.estado === 'Óptimo' ? 'ok' : r.estado === 'Alerta' ? 'warning' : 'alert';
+    return `<tr>
+      <td><strong>${r.sucursal || '—'}</strong></td>
+      <td>${r.supervisor || '—'}</td>
+      <td><span class="tag" style="background:var(--bg2); color:var(--ink3); font-weight:500;">${r.modelo || '—'}</span></td>
+      <td class="mono right">${fmt(r.comandas)}</td>
+      <td class="right">
+        <div class="bar-wrap">
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          <span class="mono" style="min-width:90px; text-align:right;">${fmtM(r.ventas)}</span>
+        </div>
+      </td>
+      <td class="mono right" style="color:${r.neto < 0 ? 'var(--red)' : 'var(--green)'}">${fmtM(r.neto)}</td>
+      <td class="mono center">${r.pct_total}%</td>
+      <td class="center"><span class="tag ${tagClass}">${r.estado}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// table sort
+document.querySelectorAll('#sucursales-table thead th[data-col]').forEach(th => {
+  th.addEventListener('click', () => {
+    const col = th.dataset.col;
+    if (sortCol === col) sortDir *= -1;
+    else { sortCol = col; sortDir = -1; }
+    renderSucursalesTable();
+  });
+});
+
+id('table-search').addEventListener('input', e => {
+  tableSearch = e.target.value;
+  renderSucursalesTable();
+});
+
+// ─── CHART ───────────────────────────────────────────────────────────────────
+async function loadEvolucion(p) {
+  const data = await fetch('/api/evolucion?' + p).then(x => x.json());
+  renderChart(data, id('chart-metric').value);
+}
+
+function renderChart(data, metric) {
+  const labels = data.map(d => d.label);
+  const values = data.map(d => d[metric]);
+
+  const ctx = id('evolucion-chart').getContext('2d');
+  if (chartInstance) chartInstance.destroy();
+
+  const gradient = ctx.createLinearGradient(0, 0, 0, 260);
+  gradient.addColorStop(0, 'rgba(191,160,113,0.25)');
+  gradient.addColorStop(1, 'rgba(191,160,113,0.00)');
+
+  chartInstance = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{
+        data: values,
+        borderColor: '#BFA071',
+        backgroundColor: gradient,
+        borderWidth: 2,
+        pointRadius: data.length > 60 ? 0 : 3,
+        pointHoverRadius: 5,
+        pointBackgroundColor: '#BFA071',
+        tension: 0.3,
+        fill: true,
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: '#1A1814',
+          titleColor: '#BFA071',
+          bodyColor: '#FDFCF9',
+          padding: 12,
+          callbacks: {
+            label: ctx => metric === 'ventas'
+              ? ' ' + fmtM(ctx.raw)
+              : ' ' + fmt(ctx.raw)
+          }
+        }
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { color: '#9C9690', font: { size: 10 }, maxRotation: 45,
+            maxTicksLimit: data.length > 30 ? 12 : undefined },
+        },
+        y: {
+          grid: { color: 'rgba(26,24,20,0.06)' },
+          ticks: {
+            color: '#9C9690', font: { size: 10 },
+            callback: v => metric === 'ventas' ? fmtM(v) : fmt(v)
+          },
+          border: { display: false }
+        }
+      }
+    }
+  });
+}
+
+id('chart-metric').addEventListener('change', async () => {
+  const data = await fetch('/api/evolucion?' + params()).then(x => x.json());
+  renderChart(data, id('chart-metric').value);
+});
+
+// ─── DATOS BASE ───────────────────────────────────────────────────────────────
+async function loadDatosBase(p) {
+  const perPage = parseInt(id('db-per-page').value);
+  const url = `/api/datos_base?page=${dbPage}&per_page=${perPage}&${p}`;
+  const res = await fetch(url).then(x => x.json());
+
+  dbPages = res.pages;
+  const showing = res.rows.length;
+  id('db-showing').textContent = showing;
+  id('db-total').textContent = fmt(res.total);
+  id('page-info').textContent = `${dbPage} / ${dbPages || 1}`;
+  id('db-prev').disabled = dbPage <= 1;
+  id('db-next').disabled = dbPage >= dbPages;
+
+  const tbody = id('db-tbody');
+  if (!res.rows.length) {
+    tbody.innerHTML = `<tr><td colspan="11" class="empty-state"><p>Sin datos para los filtros seleccionados</p></td></tr>`;
+    return;
+  }
+
+  const fmt_fecha = f => f && f.length === 8 ? `${f.slice(0,2)}/${f.slice(2,4)}/${f.slice(4)}` : f;
+
+  tbody.innerHTML = res.rows.map(r => `<tr>
+    <td class="mono">${fmt_fecha(r.fecha)}</td>
+    <td>${r.sucursal || '—'}</td>
+    <td>${r.modelo || '—'}</td>
+    <td>${r.supervisor || '—'}</td>
+    <td>${r.provincia || '—'}</td>
+    <td class="mono right">${fmt(r.tot_comandas)}</td>
+    <td class="mono right">${fmtM(r.total_vtas)}</td>
+    <td class="mono right">${fmtM(r.vtas_efectivo)}</td>
+    <td class="mono right">${fmtM(r.vtas_online)}</td>
+    <td class="mono right">${fmtM(r.total_gastos)}</td>
+    <td class="mono right" style="color:${(r.neto_dia||0) < 0 ? 'var(--red)' : 'var(--green)'}">${fmtM(r.neto_dia)}</td>
+  </tr>`).join('');
+}
+
+// datos base toggle
+id('datos-toggle').addEventListener('click', async () => {
+  const body = id('datos-body');
+  const arrow = id('toggle-arrow');
+  const toggle = id('datos-toggle');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  arrow.classList.toggle('open', !isOpen);
+  toggle.classList.toggle('open', !isOpen);
+  if (!isOpen) {
+    dbPage = 1;
+    showLoader(true);
+    try { await loadDatosBase(params()); } finally { showLoader(false); }
+  }
+});
+
+id('db-prev').addEventListener('click', async () => {
+  if (dbPage > 1) { dbPage--; showLoader(true); try { await loadDatosBase(params()); } finally { showLoader(false); } }
+});
+id('db-next').addEventListener('click', async () => {
+  if (dbPage < dbPages) { dbPage++; showLoader(true); try { await loadDatosBase(params()); } finally { showLoader(false); } }
+});
+id('db-per-page').addEventListener('change', async () => {
+  dbPage = 1; showLoader(true);
+  try { await loadDatosBase(params()); } finally { showLoader(false); }
+});
+
+// ─── CONTROLS ────────────────────────────────────────────────────────────────
+id('btn-apply').addEventListener('click', () => loadAll());
+id('btn-reset').addEventListener('click', async () => {
+  const res = await fetch('/api/filters').then(x => x.json());
+  if (res.fecha_max) {
+    const max = new Date(res.fecha_max);
+    const from = new Date(max);
+    from.setDate(from.getDate() - 29);
+    id('f-hasta').value = res.fecha_max;
+    id('f-desde').value = from.toISOString().slice(0, 10);
+  }
+  id('f-supervisor').value = 'todos';
+  id('f-modelo').value = 'todos';
+  id('f-provincia').value = 'todos';
+  await loadAll();
+  showToast('Filtros restablecidos');
+});
+
+// apply on Enter in date inputs
+document.querySelectorAll('.filter-input, .filter-select').forEach(el => {
+  el.addEventListener('keydown', e => { if (e.key === 'Enter') loadAll(); });
+});
+
+id('btn-download').addEventListener('click', () => {
+  const p = params();
+  window.location.href = '/api/download?' + p;
+  showToast('Descargando CSV…', true);
+});
+
+// ─── START ───────────────────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>

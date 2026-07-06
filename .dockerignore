@@ -1,0 +1,16 @@
+
+venv/
+__pycache__/
+.git/
+descargas/
+logs/
+metabase-data/
+metabase_setup/metabase-data/
+*.db
+*.db-shm
+*.db-wal
+debug_screenshots/
+venv/
+.env
+.ipynb_checkpoints/
+.DS_Store

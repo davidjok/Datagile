@@ -1,0 +1,12 @@
+services:
+  metabase:
+    image: metabase/metabase:latest
+    container_name: metabase_datalive
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./metabase-data:/metabase-data
+      - ..:/data:ro  # Montamos la raíz del proyecto como solo lectura para leer el .db
+    environment:
+      - MB_DB_FILE=/metabase-data/metabase.db
+    restart: always

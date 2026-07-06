@@ -1,0 +1,175 @@
+==== 1. OBTENIENDO DASHCARD 235 ====
+--- ANTES: parameter_mappings ---
+[
+  {
+    "parameter_id": "80406a79",
+    "card_id": 235,
+    "target": [
+      "variable",
+      [
+        "template-tag",
+        "fecha_desde"
+      ]
+    ]
+  },
+  {
+    "parameter_id": "76a25608",
+    "card_id": 235,
+    "target": [
+      "variable",
+      [
+        "template-tag",
+        "fecha_hasta"
+      ]
+    ]
+  },
+  {
+    "parameter_id": "14de3ae3",
+    "card_id": 235,
+    "target": [
+      "variable",
+      [
+        "template-tag",
+        "modelo"
+      ]
+    ]
+  },
+  {
+    "parameter_id": "filter-fecha-filtro-new",
+    "card_id": 235,
+    "target": [
+      "dimension",
+      [
+        "template-tag",
+        "fecha_filtro"
+      ]
+    ]
+  },
+  {
+    "parameter_id": "521c8398",
+    "card_id": 235,
+    "target": [
+      "dimension",
+      [
+        "template-tag",
+        "sucursal"
+      ]
+    ]
+  }
+]
+
+==== 2. ELIMINANDO HUERFANOS ====
+
+==== 3. ACTUALIZANDO SUCURSAL A FIELD FILTER ====
+El tag sucursal YA ES dimension (convertido en intento previo).
+
+==== 4. GUARDANDO CAMBIOS ====
+
+--- PUT /api/card/235 RESPONSE (Status 200) ---
+{
+  "cache_invalidated_at": "2026-07-04T22:01:14.162309Z",
+  "description": null,
+  "archived": false,
+  "view_count": 699,
+  "collection_position": null,
+  "source_card_id": null,
+  "table_id": null,
+  "can_run_adhoc_query": true,
+  "result_metadata": [
+    {
+      "name": "Mes",
+      "database_type": "timestamptz",
+      "base_type": "type/DateTimeWithLocalTZ",
+      "display_name": "Mes",
+      "field_ref": [
+        "field",
+        "Mes",
+        {
+          "base-type": "type/DateTimeWith
+... (truncado por legibilidad)
+
+--- PUT /api/dashboard/78 RESPONSE (Status 200) ---
+{
+  "description": null,
+  "archived": false,
+  "view_count": 874,
+  "collection_position": 1,
+  "dashcards": [
+    {
+      "size_x": 24,
+      "dashboard_tab_id": 4,
+      "series": [],
+      "inline_parameters": [],
+      "action_id": null,
+      "collection_authority_level": null,
+      "card": {
+        "cache_invalidated_at": "2026-07-04T19:30:35.143896Z",
+        "description": null,
+        "archived": false,
+        "view_count": 665,
+        "collection_position": null,
+        "source_
+... (truncado por legibilidad)
+
+==== 5. VERIFICANDO DASHCARD FINAL ====
+--- DESPUES: parameter_mappings ---
+[
+  {
+    "parameter_id": "80406a79",
+    "card_id": 235,
+    "target": [
+      "variable",
+      [
+        "template-tag",
+        "fecha_desde"
+      ]
+    ]
+  },
+  {
+    "parameter_id": "76a25608",
+    "card_id": 235,
+    "target": [
+      "variable",
+      [
+        "template-tag",
+        "fecha_hasta"
+      ]
+    ]
+  },
+  {
+    "parameter_id": "14de3ae3",
+    "card_id": 235,
+    "target": [
+      "variable",
+      [
+        "template-tag",
+        "modelo"
+      ]
+    ]
+  },
+  {
+    "parameter_id": "filter-fecha-filtro-new",
+    "card_id": 235,
+    "target": [
+      "dimension",
+      [
+        "template-tag",
+        "fecha_filtro"
+      ]
+    ]
+  },
+  {
+    "parameter_id": "521c8398",
+    "card_id": 235,
+    "target": [
+      "dimension",
+      [
+        "template-tag",
+        "sucursal"
+      ]
+    ]
+  }
+]
+
+Verificación Final: Huerfanos restantes = 0
+Exito: Ningún target apunta a tags inexistentes.

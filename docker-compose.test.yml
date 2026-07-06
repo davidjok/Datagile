@@ -1,0 +1,42 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#  docker-compose.test.yml  —  Entorno de Test Aislado AuditFlow v2.0
+#  Puerto: 5435 (distinto de producción 5433 y local 5432)
+#  Base de datos: datalive_test
+#
+#  IMPORTANTE: Este entorno es DESTRUCTIBLE. No contiene datos reales.
+#  Levantar: docker compose -f docker-compose.test.yml up -d
+#  Destruir:  docker compose -f docker-compose.test.yml down -v
+# ══════════════════════════════════════════════════════════════════════════════
+
+services:
+  postgres-test:
+    image: postgres:15-alpine
+    container_name: postgres_auditflow_test
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:           "datalive_test"
+      POSTGRES_USER:         "test_user"
+      POSTGRES_PASSWORD:     "test_pass_2026"
+      POSTGRES_INITDB_ARGS:  "--locale=es_ES.utf8 --encoding=UTF8"
+      PGTZ:                  "Europe/Madrid"
+    ports:
+      # Puerto 5435 — completamente aislado de producción (5433) y local (5432)
+      - "5435:5432"
+    volumes:
+      - pgdata_test:/var/lib/postgresql/data
+      # Los scripts de test se montan para ejecución manual via psql
+      - ./test:/docker-entrypoint-initdb.d/test:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test_user -d datalive_test"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    labels:
+      com.auditflow.role:        "test-database"
+      com.auditflow.environment: "test"
+      com.auditflow.version:     "v2.0"
+
+volumes:
+  pgdata_test:
+    name: pgdata_auditflow_test

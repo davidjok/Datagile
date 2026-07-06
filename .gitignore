@@ -1,0 +1,74 @@
+# ==========================================
+# SEGURIDAD Y CREDENCIALES (CRÍTICO)
+# ==========================================
+.env*
+!.env.example
+*.exp
+secrets/
+keys/
+*.pem
+
+# ==========================================
+# BASES DE DATOS Y DUMPS
+# (NO ignorar *.sql: sql/ y db/init.sql son código fuente versionado)
+# ==========================================
+*.sqlite3
+*.db
+datalive.db
+*.mv.db
+*.h2.db
+*.trace.db
+dumps/
+backups/
+migration_package/
+metabase-data/
+metabase-data*/
+
+# ==========================================
+# ARTEFACTOS DEL SCRAPER (EFÍMEROS)
+# ==========================================
+descargas/
+anti_fraude/
+comprobantes/
+scratch/
+debug_screenshots/
+artifacts/
+looker_studio/
+
+# ==========================================
+# CÓDIGO MUERTO Y BACKUPS MANUALES
+# ==========================================
+archive/
+*.bak
+
+# ==========================================
+# LOGS
+# ==========================================
+*.log
+logs/
+
+# ==========================================
+# PYTHON Y ENTORNOS
+# ==========================================
+__pycache__/
+*.pyc
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+.coverage
+
+# ==========================================
+# IDE Y SISTEMA OPERATIVO
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.local_workspace/
+
+# Datos de negocio (no versionar en git)
+*.xlsx
+*.xls

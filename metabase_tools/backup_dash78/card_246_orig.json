@@ -1,0 +1,381 @@
+{
+  "cache_invalidated_at": "2026-05-17T21:04:24.564525Z",
+  "description": null,
+  "archived": false,
+  "view_count": 74,
+  "collection_position": null,
+  "source_card_id": null,
+  "table_id": null,
+  "can_run_adhoc_query": true,
+  "result_metadata": [
+    {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Mes",
+      "lib/original-name": "Mes",
+      "name": "Mes",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Mes",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "Mes",
+        {
+          "base-type": "type/Text"
+        }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Mes",
+      "display_name": "Mes",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 5,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/Text": {
+            "percent-json": 0.0,
+            "percent-url": 0.0,
+            "percent-email": 0.0,
+            "percent-state": 0.0,
+            "average-length": 8.0
+          }
+        }
+      },
+      "base_type": "type/Text"
+    },
+    {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Sucursal",
+      "lib/original-name": "Sucursal",
+      "name": "Sucursal",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Sucursal",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "Sucursal",
+        {
+          "base-type": "type/Text"
+        }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Sucursal",
+      "display_name": "Sucursal",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 33,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/Text": {
+            "percent-json": 0.0,
+            "percent-url": 0.0,
+            "percent-email": 0.0,
+            "percent-state": 0.0,
+            "average-length": 8.10576923076923
+          }
+        }
+      },
+      "base_type": "type/Text"
+    },
+    {
+      "database_type": "text",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Modelo",
+      "lib/original-name": "Modelo",
+      "name": "Modelo",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Modelo",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "Modelo",
+        {
+          "base-type": "type/Text"
+        }
+      ],
+      "effective_type": "type/Text",
+      "lib/desired-column-alias": "Modelo",
+      "display_name": "Modelo",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 3,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/Text": {
+            "percent-json": 0.0,
+            "percent-url": 0.0,
+            "percent-email": 0.0,
+            "percent-state": 0.0,
+            "average-length": 7.326923076923077
+          }
+        }
+      },
+      "base_type": "type/Text"
+    },
+    {
+      "database_type": "int8",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Cantidad de Tickets",
+      "lib/original-name": "Cantidad de Tickets",
+      "name": "Cantidad de Tickets",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Cantidad de Tickets",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "Cantidad de Tickets",
+        {
+          "base-type": "type/BigInteger"
+        }
+      ],
+      "effective_type": "type/BigInteger",
+      "lib/desired-column-alias": "Cantidad de Tickets",
+      "display_name": "Cantidad de Tickets",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 13,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/Number": {
+            "min": 1.0,
+            "q1": 1.5906001785607486,
+            "q3": 4.76986141339219,
+            "max": 18.0,
+            "sd": 3.1173075598508904,
+            "avg": 3.7211538461538463
+          }
+        }
+      },
+      "base_type": "type/BigInteger"
+    },
+    {
+      "database_type": "float8",
+      "semantic_type": null,
+      "lib/deduplicated-name": "Monto Sin Clasificar (ARS)",
+      "lib/original-name": "Monto Sin Clasificar (ARS)",
+      "name": "Monto Sin Clasificar (ARS)",
+      "lib/source": "source/native",
+      "lib/source-column-alias": "Monto Sin Clasificar (ARS)",
+      "source": "native",
+      "field_ref": [
+        "field",
+        "Monto Sin Clasificar (ARS)",
+        {
+          "base-type": "type/Float"
+        }
+      ],
+      "effective_type": "type/Float",
+      "lib/desired-column-alias": "Monto Sin Clasificar (ARS)",
+      "display_name": "Monto Sin Clasificar (ARS)",
+      "fingerprint": {
+        "global": {
+          "distinct-count": 97,
+          "nil%": 0.0
+        },
+        "type": {
+          "type/Number": {
+            "min": 1000.0,
+            "q1": 22864.114108081565,
+            "q3": 333405.0,
+            "max": 7181920.1,
+            "sd": 1185368.0523608713,
+            "avg": 507169.52240384615
+          }
+        }
+      },
+      "base_type": "type/Float"
+    }
+  ],
+  "embedding_type": null,
+  "creator": {
+    "email": "david@datalive.com",
+    "first_name": "David",
+    "is_data_analyst": false,
+    "last_login": "2026-05-23T11:45:29.877571Z",
+    "is_qbnewb": false,
+    "is_superuser": true,
+    "id": 1,
+    "last_name": null,
+    "tenant_id": null,
+    "date_joined": "2026-05-09T13:59:47.1704Z",
+    "common_name": "David"
+  },
+  "initially_published_at": null,
+  "can_write": true,
+  "card_schema": 23,
+  "database_id": 2,
+  "enable_embedding": false,
+  "collection_id": 12,
+  "query_type": "native",
+  "name": "Auditoría: Rendición de Cuentas por Sucursal",
+  "last_query_start": "2026-05-17T21:50:30.932306Z",
+  "is_remote_synced": false,
+  "dashboard_count": 1,
+  "document_id": null,
+  "last_used_at": "2026-05-17T21:50:30.935095Z",
+  "dashboard": {
+    "name": "TDE - Dashboard",
+    "id": 78,
+    "moderation_status": null
+  },
+  "type": "question",
+  "dimensions": null,
+  "average_query_time": 16.46969696969697,
+  "creator_id": 1,
+  "can_restore": false,
+  "moderation_reviews": [],
+  "updated_at": "2026-05-17T21:04:24.566857Z",
+  "made_public_by_id": null,
+  "embedding_params": null,
+  "cache_ttl": null,
+  "dataset_query": {
+    "lib/type": "mbql/query",
+    "database": 2,
+    "stages": [
+      {
+        "lib/type": "mbql.stage/native",
+        "native": "SELECT\n    TO_CHAR(DATE_TRUNC('month', g.fecha), 'TMMon YYYY') AS \"Mes\",\n    g.sucursal                                          AS \"Sucursal\",\n    g.modelo                                            AS \"Modelo\",\n    COUNT(*)                                            AS \"Cantidad de Tickets\",\n    SUM(g.monto)                                        AS \"Monto Sin Clasificar (ARS)\"\nFROM bi_gastos_clasificados g\nWHERE 1=1\n  [[AND g.fecha >= {{fecha_desde}}]]\n  [[AND g.fecha <= {{fecha_hasta}}]]\n  [[AND g.modelo = {{modelo}}]]\n  [[AND g.sucursal = {{sucursal}}]]\n  -- Capturamos el Agujero Negro\n  AND (\n      g.categoria IS NULL \n      OR TRIM(g.categoria) = ''\n      OR LOWER(TRIM(g.categoria)) IN ('nan', 'nan\\n', 'sin clasificar')\n      OR g.categoria ILIKE '%sin clasificar%'\n  )\nGROUP BY DATE_TRUNC('month', g.fecha), g.sucursal, g.modelo\nORDER BY DATE_TRUNC('month', g.fecha) DESC, \"Monto Sin Clasificar (ARS)\" DESC;",
+        "template-tags": {
+          "fecha_desde": {
+            "type": "date",
+            "display-name": "Fecha Desde",
+            "name": "fecha_desde",
+            "id": "8f850e5d-a992-4318-a7d5-fdd47fe2a6d6",
+            "widget-type": "date/single"
+          },
+          "fecha_hasta": {
+            "type": "date",
+            "display-name": "Fecha Hasta",
+            "name": "fecha_hasta",
+            "id": "54433f48-1f4b-42de-b119-40d046318a31",
+            "widget-type": "date/single"
+          },
+          "modelo": {
+            "display-name": "Modelo",
+            "type": "text",
+            "name": "modelo",
+            "id": "b97ce05a-21d5-4e46-8d3e-23647dabe1f0",
+            "widget-type": "category"
+          },
+          "sucursal": {
+            "display-name": "Sucursal",
+            "type": "text",
+            "name": "sucursal",
+            "id": "33383f2d-5690-46d2-8568-ee16476c5338",
+            "widget-type": "category"
+          }
+        }
+      }
+    ]
+  },
+  "dimension_mappings": null,
+  "id": 246,
+  "legacy_query": null,
+  "parameter_mappings": [],
+  "can_manage_db": true,
+  "display": "table",
+  "archived_directly": false,
+  "entity_id": "WnnmUk9OwY2QXHK_2eCtH",
+  "param_fields": {},
+  "collection_preview": true,
+  "last-edit-info": {
+    "id": 1,
+    "email": "david@datalive.com",
+    "first_name": "David",
+    "last_name": null,
+    "timestamp": "2026-05-17T21:04:24.579182Z"
+  },
+  "visualization_settings": {
+    "table.pivot_column": "Modelo",
+    "table.cell_column": "Cantidad de Tickets"
+  },
+  "collection": {
+    "authority_level": null,
+    "description": null,
+    "archived": false,
+    "workspace_id": null,
+    "slug": "tde",
+    "archive_operation_id": null,
+    "name": "TDE",
+    "is_remote_synced": false,
+    "personal_owner_id": null,
+    "type": null,
+    "is_sample": false,
+    "id": 12,
+    "archived_directly": null,
+    "entity_id": "yB-P7TAiF3pAkd2B9GqN7",
+    "location": "/",
+    "namespace": null,
+    "is_personal": false,
+    "created_at": "2026-05-13T06:46:13.639993Z"
+  },
+  "metabase_version": "v0.60.4.4 (65c9d32)",
+  "parameters": [
+    {
+      "id": "8f850e5d-a992-4318-a7d5-fdd47fe2a6d6",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "fecha_desde"
+        ]
+      ],
+      "name": "Fecha Desde",
+      "slug": "fecha_desde",
+      "isMultiSelect": false
+    },
+    {
+      "id": "54433f48-1f4b-42de-b119-40d046318a31",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "fecha_hasta"
+        ]
+      ],
+      "name": "Fecha Hasta",
+      "slug": "fecha_hasta",
+      "isMultiSelect": false
+    },
+    {
+      "id": "b97ce05a-21d5-4e46-8d3e-23647dabe1f0",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "modelo"
+        ]
+      ],
+      "name": "Modelo",
+      "slug": "modelo",
+      "isMultiSelect": false
+    },
+    {
+      "id": "33383f2d-5690-46d2-8568-ee16476c5338",
+      "type": "string/=",
+      "target": [
+        "variable",
+        [
+          "template-tag",
+          "sucursal"
+        ]
+      ],
+      "name": "Sucursal",
+      "slug": "sucursal",
+      "isMultiSelect": false
+    }
+  ],
+  "dashboard_id": 78,
+  "created_at": "2026-05-17T20:21:28.784365Z",
+  "parameter_usage_count": 0,
+  "public_uuid": null,
+  "can_delete": false
+}

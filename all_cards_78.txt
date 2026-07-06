@@ -1,0 +1,947 @@
+--- Card 235: VENTAS POR MODELO — MENSUAL ---
+SELECT
+    DATE_TRUNC('month', fecha)               AS "Mes",
+    modelo                                   AS "Modelo",
+    SUM(ventas_brutas)                       AS "Ventas (ARS)",
+    ROUND(
+        (SUM(gastos_total) / NULLIF(SUM(ventas_brutas), 0) * 100)::numeric,
+    1)                                       AS "Ratio %"
+FROM bi_kpis_diarios
+WHERE 1=1
+  [[AND fecha >= {{fecha_desde}}::date]]
+  [[AND fecha <= {{fecha_hasta}}::date]] [[AND DATE_TRUNC('month', fecha) = DATE_TRUNC('month', {{mes}}::date)]]
+  [[AND modelo = {{modelo}}]]
+  [[AND sucursal = {{sucursal}}]]
+GROUP BY DATE_TRUNC('month', fecha), modelo
+ORDER BY DATE_TRUNC('month', fecha), modelo;
+
+
+--- Card 243: TICKET PROMEDIO POR SUCURSAL Y MES ---
+SELECT
+    INITCAP(TO_CHAR(DATE_TRUNC('month', fecha), 'TMMonth')) AS "Mes",
+    sucursal                                 AS "Sucursal",
+    modelo                                   AS "Modelo",
+    SUM(ventas_brutas)                       AS "Ventas (ARS)",
+    SUM(vtas_efectivo)                       AS "Efectivo (ARS)",
+    SUM(vtas_online)                         AS "Online (ARS)",
+    SUM(comandas)                            AS "Comandas",
+    ROUND(
+        (SUM(ventas_brutas) / NULLIF(SUM(comandas), 0))::numeric,
+    0)                                       AS "Ticket Promedio (ARS)",
+    ROUND((AVG(pct_efectivo))::numeric, 1)   AS "% Efectivo",
+    ROUND((AVG(pct_online))::numeric, 1)     AS "% Online"
+FROM v_kpis_diarios
+WHERE 1=1
+  [[AND fecha >= {{fecha_desde}}]]
+  [[AND fecha <= {{fecha_hasta}}]] 
+  [[AND DATE_TRUNC('month', fecha) = DATE_TRUNC('month', {{mes}}::date)]]
+  [[AND modelo = {{modelo}}]]
+  [[AND sucursal = {{sucursal}}]]
+GROUP BY 
+    DATE_TRUNC('month', fecha), 
+    sucursal, 
+    modelo
+ORDER BY 
+    DATE_TRUNC('month', fecha) ASC, 
+    "Ticket Promedio (ARS)" DESC;
+
+
+--- Card 244: NETO ESTIMADO POR MODELO Y MES ---
+SELECT
+    DATE_TRUNC('month', fecha)               AS "Mes",
+    modelo                                   AS "Modelo",
+    SUM(ventas_brutas)                       AS "Ventas (ARS)",
+    SUM(gastos_total)                        AS "Gastos (ARS)",
+    SUM(neto_estimado)                       AS "Neto Estimado (ARS)",
+    ROUND(
+        (SUM(neto_estimado) / NULLIF(SUM(ventas_brutas), 0) * 100)::numeric,
+    1)                                       AS "Margen Neto %"
+FROM bi_kpis_diarios
+WHERE 1=1
+  [[AND fecha >= {{fecha_desde}}::date]]
+  [[AND fecha <= {{fecha_hasta}}::date]] [[AND DATE_TRUNC('month', fecha) = DATE_TRUNC('month', {{mes}}::date)]]
+  [[AND modelo = {{modelo}}]]
+  [[AND sucursal = {{sucursal}}]]
+GROUP BY DATE_TRUNC('month', fecha), modelo
+ORDER BY DATE_TRUNC('month', fecha), modelo;
+
+
+--- Card 237: VENTAS EFECTIVO VS ONLINE — POR SEMANA ---
+WITH ventas_semanales AS (
+    SELECT
+        DATE_TRUNC('week', fecha) AS semana,
+        INITCAP(sucursal) AS sucursal,
+        SUM(COALESCE(vtas_efectivo, 0)) AS total_efectivo,
+        SUM(COALESCE(vtas_online, 0)) AS total_online
+    FROM v_kpis_diarios
+    WHERE 1=1
+      [[AND fecha >= {{fecha_desde}}]]
+      [[AND fecha <= {{fecha_hasta}}]] 
+      [[AND DATE_TRUNC('month', fecha) = DATE_TRUNC('month', {{mes}}::date)]]
+      [[AND modelo = {{modelo}}]]
+      [[AND sucursal = {{sucursal}}]]
+    GROUP BY 1, 2
+)
+SELECT 
+    TO_CHAR(semana, 'YYYY-MM') AS "Período (Mes)",
+    'Semana ' || EXTRACT(WEEK FROM semana)::text AS "Nº Semana",
+    semana::date AS "Inicio de Semana (Lunes)",
+    sucursal AS "Sucursal",
+    total_efectivo AS "Ventas Efectivo ($)",
+    total_online AS "Ventas Online ($)",
+    (total_efectivo + total_online) AS "Venta Total ($)",
+    
+    -- Cálculos de Porcentaje (Mix de Ventas)
+    ROUND((total_efectivo / NULLIF(total_efectivo + total_online, 0))::numeric, 4) AS "Mix Efectivo",
+    ROUND((total_online / NULLIF(total_efectivo + total_online, 0))::numeric, 4) AS "Mix Online"
+    
+FROM ventas_semanales
+ORDER BY semana DESC, "Sucursal" ASC;
+
+
+--- Card 239: [N3] DETALLE FORENSE — TICKET A TICKET ---
+SELECT
+    TO_CHAR(fecha, 'DD Mon YYYY')            AS "Fecha",
+    sucursal                                 AS "Sucursal",
+    COALESCE(modelo, 'SIN MODELO')           AS "Modelo",
+    descripcion                              AS "Descripción",
+    COALESCE(categoria_niif_1, '—')          AS "Categoría NIIF",
+    COALESCE(categoria_niif_2, '—')          AS "Tipo",
+    monto                                    AS "Monto $ (ARS)",
+    CASE
+        WHEN PERCENT_RANK() OVER (PARTITION BY sucursal ORDER BY monto) >= 0.80 THEN '🔴 Riesgo'
+        WHEN PERCENT_RANK() OVER (PARTITION BY sucursal ORDER BY monto) >= 0.60 THEN '🟡 Atención'
+        ELSE '🟢 OK'
+    END                                      AS "Clasificación"
+FROM v_gastos_niif
+WHERE 1=1
+  [[AND fecha >= {{fecha_desde}}]]
+  [[AND fecha <= {{fecha_hasta}}]]
+  [[AND modelo = {{modelo}}]]
+  [[AND sucursal = {{sucursal}}]]
+  [[AND COALESCE(tipo_gasto_automatico, tipo_gasto_original, 'SIN CLASIFICAR') = {{rubro_gasto}}]]
+ORDER BY monto DESC
+LIMIT 2000;
+
+
+--- Card 239: [N3] DETALLE FORENSE — TICKET A TICKET ---
+SELECT
+    TO_CHAR(fecha, 'DD Mon YYYY')            AS "Fecha",
+    sucursal                                 AS "Sucursal",
+    COALESCE(modelo, 'SIN MODELO')           AS "Modelo",
+    descripcion                              AS "Descripción",
+    COALESCE(categoria_niif_1, '—')          AS "Categoría NIIF",
+    COALESCE(categoria_niif_2, '—')          AS "Tipo",
+    monto                                    AS "Monto $ (ARS)",
+    CASE
+        WHEN PERCENT_RANK() OVER (PARTITION BY sucursal ORDER BY monto) >= 0.80 THEN '🔴 Riesgo'
+        WHEN PERCENT_RANK() OVER (PARTITION BY sucursal ORDER BY monto) >= 0.60 THEN '🟡 Atención'
+        ELSE '🟢 OK'
+    END                                      AS "Clasificación"
+FROM v_gastos_niif
+WHERE 1=1
+  [[AND fecha >= {{fecha_desde}}]]
+  [[AND fecha <= {{fecha_hasta}}]]
+  [[AND modelo = {{modelo}}]]
+  [[AND sucursal = {{sucursal}}]]
+  [[AND COALESCE(tipo_gasto_automatico, tipo_gasto_original, 'SIN CLASIFICAR') = {{rubro_gasto}}]]
+ORDER BY monto DESC
+LIMIT 2000;
+
+
+--- Card 239: [N3] DETALLE FORENSE — TICKET A TICKET ---
+SELECT
+    TO_CHAR(fecha, 'DD Mon YYYY')            AS "Fecha",
+    sucursal                                 AS "Sucursal",
+    COALESCE(modelo, 'SIN MODELO')           AS "Modelo",
+    descripcion                              AS "Descripción",
+    COALESCE(categoria_niif_1, '—')          AS "Categoría NIIF",
+    COALESCE(categoria_niif_2, '—')          AS "Tipo",
+    monto                                    AS "Monto $ (ARS)",
+    CASE
+        WHEN PERCENT_RANK() OVER (PARTITION BY sucursal ORDER BY monto) >= 0.80 THEN '🔴 Riesgo'
+        WHEN PERCENT_RANK() OVER (PARTITION BY sucursal ORDER BY monto) >= 0.60 THEN '🟡 Atención'
+        ELSE '🟢 OK'
+    END                                      AS "Clasificación"
+FROM v_gastos_niif
+WHERE 1=1
+  [[AND fecha >= {{fecha_desde}}]]
+  [[AND fecha <= {{fecha_hasta}}]]
+  [[AND modelo = {{modelo}}]]
+  [[AND sucursal = {{sucursal}}]]
+  [[AND COALESCE(tipo_gasto_automatico, tipo_gasto_original, 'SIN CLASIFICAR') = {{rubro_gasto}}]]
+ORDER BY monto DESC
+LIMIT 2000;
+
+
+--- Card 242: Top Gastos por Categoria ---
+SELECT
+    -- El agrupador: Usa tu clasificación y la traduce a rubros legibles
+    CASE 
+        WHEN UPPER(TRIM(categoria)) IN ('VARIABLE', 'LOGISTICA') THEN 'Costo de Ventas (Variable)'
+        WHEN UPPER(TRIM(categoria)) = 'ESTRUCTURAL'              THEN 'Gastos de Personal (Estructural)'
+        WHEN UPPER(TRIM(categoria)) = 'OPERATIVO'                THEN 'Administración y Operación'
+        WHEN UPPER(TRIM(categoria)) IN ('IMPUESTOS', 'RIESGO')   THEN 'Fiscales y Financieros'
+        ELSE COALESCE(categoria, 'Otros Gastos') 
+    END AS "Clasificación de Gasto",
+    
+    -- El impacto visual: Vuelve la plata negativa para el gráfico
+    -SUM(monto) AS "Monto Consumido ($)"
+    
+FROM bi_gastos_clasificados
+WHERE 1=1
+  [[AND fecha >= {{fecha_desde}}::date]]
+  [[AND fecha <= {{fecha_hasta}}::date]] [[AND DATE_TRUNC('month', fecha) = DATE_TRUNC('month', {{mes}}::date)]]
+  [[AND modelo = {{modelo}}]]
+  [[AND sucursal = {{sucursal}}]]
+  
+  -- Filtro aniquilador de basura contable
+  AND categoria IS NOT NULL 
+  AND TRIM(categoria) != ''
+  AND LOWER(TRIM(categoria)) NOT IN ('nan', 'sin clasificar')
+GROUP BY 1
+ORDER BY SUM(monto) DESC
+LIMIT 10;
+
+
+--- Card 245: Agujero Negro ---
+SELECT DATE_TRUNC('month', CAST(fecha AS DATE))::DATE AS "Mes", (DATE_TRUNC('month', CAST(fecha AS DATE)) + INTERVAL '1 month' - INTERVAL '1 day')::DATE AS "Mes Fin", COALESCE(SUM(monto), 0) AS "Dinero en Punto Ciego (ARS)" FROM bi_gastos_clasificados WHERE 1=1 [[AND CAST(fecha AS DATE) >= {{fecha_desde}}]] [[AND CAST(fecha AS DATE) <= {{fecha_hasta}}]] [[AND DATE_TRUNC('month', CAST(fecha AS DATE)) = DATE_TRUNC('month', {{mes}}::date)]] [[AND modelo = {{modelo}}]] [[AND sucursal = {{sucursal}}]] AND (categoria IS NULL OR TRIM(categoria) = '' OR LOWER(TRIM(categoria)) IN ('nan', 'nan\n', 'sin clasificar', 'varios', 'proveedores varios') OR categoria ILIKE '%sin clasificar%' OR categoria ILIKE '%varios%') GROUP BY DATE_TRUNC('month', CAST(fecha AS DATE)) ORDER BY DATE_TRUNC('month', CAST(fecha AS DATE));
+
+
+--- Card 240: [NUEVO] SEMÁFORO CONSOLIDADO — RESUMEN EJECUTIVO ---
+SELECT
+    sucursal                                 AS "Sucursal",
+    modelo                                   AS "Modelo",
+    supervisor                               AS "Supervisor",
+    SUM(ventas_brutas)                       AS "Ventas (ARS)",
+    SUM(gastos_total)                        AS "Gastos (ARS)",
+    SUM(neto_estimado)                       AS "Neto Estimado (ARS)",
+    ROUND((AVG(ratio_gasto_venta) * 100)::numeric, 1)   AS "Ratio % promedio",
+    ROUND((AVG(gastos_sin_clasificar_pct))::numeric, 1) AS "% Gastos sin clasificar",
+    -- Semáforo blindado: detecta variaciones de texto o emojis
+    CASE
+        WHEN SUM(CASE WHEN LOWER(TRIM(semaforo_gasto)) LIKE '%rojo%' OR LOWER(TRIM(semaforo_gasto)) LIKE '%riesgo%' THEN 1 ELSE 0 END) > 0 THEN '🔴 Riesgo'
+        WHEN SUM(CASE WHEN LOWER(TRIM(semaforo_gasto)) LIKE '%amarillo%' OR LOWER(TRIM(semaforo_gasto)) LIKE '%atención%' THEN 1 ELSE 0 END) > 0 THEN '🟡 Atención'
+        ELSE '🟢 OK'
+    END                                      AS "Semáforo"
+FROM v_kpis_diarios
+WHERE 1=1
+  [[AND fecha >= {{fecha_desde}}]]
+  [[AND fecha <= {{fecha_hasta}}]] [[AND DATE_TRUNC('month', fecha) = DATE_TRUNC('month', {{mes}}::date)]]
+  [[AND modelo = {{modelo}}]]
+  [[AND sucursal = {{sucursal}}]]
+GROUP BY sucursal, modelo, supervisor
+ORDER BY "Ratio % promedio" DESC;
+
+
+--- Card 238: [N3] TOP 15 GASTOS DEL PERÍODO ---
+SELECT
+    TO_CHAR(fecha, 'DD Mon YYYY')            AS "Fecha",
+    sucursal                                 AS "Sucursal",
+    COALESCE(modelo, 'SIN MODELO')           AS "Modelo",
+    descripcion                              AS "Descripción",
+    COALESCE(categoria_niif_1, '—')          AS "Categoría NIIF",
+    COALESCE(categoria_niif_2, '—')          AS "Tipo",
+    monto                                    AS "Monto $ (ARS)",
+    ROUND(
+        (monto / NULLIF(SUM(monto) OVER (), 0) * 100)::numeric,
+    1)                                       AS "% del Total"
+FROM v_gastos_niif
+WHERE 1=1
+  [[AND fecha >= {{fecha_desde}}]]
+  [[AND fecha <= {{fecha_hasta}}]]
+  [[AND modelo = {{modelo}}]]
+  [[AND sucursal = {{sucursal}}]]
+  [[AND COALESCE(tipo_gasto_automatico, tipo_gasto_original, 'SIN CLASIFICAR') = {{rubro_gasto}}]]
+ORDER BY monto DESC
+LIMIT 15;
+
+
+--- Card 241: Tendencia Crítica: ¿Las peores 5 sucursales están corrigiendo su gasto? ---
+WITH top5 AS (
+    SELECT sucursal
+    FROM v_kpis_diarios
+    WHERE 1=1
+      [[AND fecha >= {{fecha_desde}}]]
+      [[AND fecha <= {{fecha_hasta}}]] [[AND DATE_TRUNC('month', fecha) = DATE_TRUNC('month', {{mes}}::date)]]
+      [[AND modelo = {{modelo}}]] -- Sincroniza el ranking con el dashboard
+      [[AND sucursal = {{sucursal}}]]
+    GROUP BY sucursal
+    ORDER BY SUM(gastos_total) / NULLIF(SUM(ventas_brutas), 0) DESC
+    LIMIT 5
+)
+SELECT
+    DATE_TRUNC('month', k.fecha)             AS "Mes",
+    k.sucursal                               AS "Sucursal",
+    ROUND(
+        (SUM(k.gastos_total) / NULLIF(SUM(k.ventas_brutas), 0) * 100)::numeric,
+    1)                                       AS "Ratio %"
+FROM v_kpis_diarios k
+INNER JOIN top5 ON k.sucursal = top5.sucursal
+WHERE 1=1
+  [[AND k.fecha >= {{fecha_desde}}]]
+  [[AND k.fecha <= {{fecha_hasta}}]] [[AND DATE_TRUNC('month', k.fecha) = DATE_TRUNC('month', {{mes}}::date)]]
+  [[AND k.modelo = {{modelo}}]] -- Sincroniza la evolución con el dashboard
+  [[AND k.sucursal = {{sucursal}}]]
+GROUP BY DATE_TRUNC('month', k.fecha), k.sucursal
+ORDER BY 1, 2;
+
+
+--- Card 236: Focos de Incendio: ¿Qué sucursales superan el 25% de ratio de gasto? ---
+SELECT
+    k.sucursal                               AS "Sucursal",
+    k.modelo                                 AS "Modelo",
+    k.supervisor                             AS "Supervisor",
+    COALESCE(k.provincia, '—')               AS "Provincia",
+    SUM(k.ventas_brutas)                     AS "Ventas $ (ARS)",
+    SUM(k.gastos_total)                      AS "Gastos $ (ARS)",
+    ROUND(
+        (SUM(k.gastos_total) / NULLIF(SUM(k.ventas_brutas), 0) * 100)::numeric,
+    1)                                       AS "Ratio %",
+    CASE
+        WHEN SUM(k.gastos_total) / NULLIF(SUM(k.ventas_brutas), 0) > 0.25 THEN 'Riesgo'
+        WHEN SUM(k.gastos_total) / NULLIF(SUM(k.ventas_brutas), 0) > 0.15 THEN 'Atención'
+        ELSE 'OK'
+    END                                      AS "Semáforo",
+    SUM(k.neto_estimado)                     AS "Neto Estimado $"
+FROM v_kpis_diarios k
+WHERE 1=1
+  [[AND k.fecha >= {{fecha_desde}}]]
+  [[AND k.fecha <= {{fecha_hasta}}]] [[AND DATE_TRUNC('month', k.fecha) = DATE_TRUNC('month', {{mes}}::date)]]
+  [[AND k.modelo = {{modelo}}]]
+  [[AND k.sucursal = {{sucursal}}]]
+GROUP BY k.sucursal, k.modelo, k.supervisor, k.provincia
+ORDER BY "Ratio %" DESC;
+
+
+--- Card 247: GASTOS POR MODELO - MENSUAL ---
+SELECT
+    DATE_TRUNC('month', fecha::date)         AS "Mes",
+    modelo                                   AS "Modelo",
+    SUM(gastos_total)                        AS "Gastos Totales (ARS)"
+FROM bi_kpis_diarios
+WHERE 1=1
+  -- Casteo forzado en ambos lados para que no falle la comparación
+  [[AND fecha::date >= {{fecha_desde}}::date]]
+  [[AND fecha::date <= {{fecha_hasta}}::date]] [[AND DATE_TRUNC('month', fecha::date) = DATE_TRUNC('month', {{mes}}::date)]]
+  [[AND modelo = {{modelo}}]]
+  [[AND sucursal = {{sucursal}}]]
+GROUP BY DATE_TRUNC('month', fecha::date), modelo
+ORDER BY DATE_TRUNC('month', fecha::date), modelo;
+
+
+--- Card 246: Auditoría: Rendición de Cuentas por Sucursal ---
+SELECT TO_CHAR(DATE_TRUNC('month', CAST(g.fecha AS DATE)), 'TMMon YYYY') AS "Mes", g.sucursal AS "Sucursal", g.modelo AS "Modelo", COUNT(*) AS "Cantidad de Tickets", SUM(g.monto) AS "Monto Sin Clasificar (ARS)" FROM bi_gastos_clasificados g WHERE 1=1 [[AND CAST(g.fecha AS DATE) >= {{fecha_desde}}]] [[AND CAST(g.fecha AS DATE) <= {{fecha_hasta}}]] [[AND DATE_TRUNC('month', CAST(g.fecha AS DATE)) = DATE_TRUNC('month', {{mes}}::date)]] [[AND g.modelo = {{modelo}}]] [[AND g.sucursal = {{sucursal}}]]  AND (g.categoria IS NULL OR TRIM(g.categoria) = '' OR LOWER(TRIM(g.categoria)) IN ('nan', 'nan\n', 'sin clasificar', 'varios', 'proveedores varios')OR g.categoria ILIKE '%sin clasificar%' OR g.categoria ILIKE '%varios%') GROUP BY DATE_TRUNC('month', CAST(g.fecha AS DATE)), g.sucursal, g.modelo ORDER BY DATE_TRUNC('month', CAST(g.fecha AS DATE)) DESC, "Monto Sin Clasificar (ARS)" DESC; 
+
+
+--- Card 245: Agujero Negro ---
+SELECT DATE_TRUNC('month', CAST(fecha AS DATE))::DATE AS "Mes", (DATE_TRUNC('month', CAST(fecha AS DATE)) + INTERVAL '1 month' - INTERVAL '1 day')::DATE AS "Mes Fin", COALESCE(SUM(monto), 0) AS "Dinero en Punto Ciego (ARS)" FROM bi_gastos_clasificados WHERE 1=1 [[AND CAST(fecha AS DATE) >= {{fecha_desde}}]] [[AND CAST(fecha AS DATE) <= {{fecha_hasta}}]] [[AND DATE_TRUNC('month', CAST(fecha AS DATE)) = DATE_TRUNC('month', {{mes}}::date)]] [[AND modelo = {{modelo}}]] [[AND sucursal = {{sucursal}}]] AND (categoria IS NULL OR TRIM(categoria) = '' OR LOWER(TRIM(categoria)) IN ('nan', 'nan\n', 'sin clasificar', 'varios', 'proveedores varios') OR categoria ILIKE '%sin clasificar%' OR categoria ILIKE '%varios%') GROUP BY DATE_TRUNC('month', CAST(fecha AS DATE)) ORDER BY DATE_TRUNC('month', CAST(fecha AS DATE));
+
+
+--- Card 246: Auditoría: Rendición de Cuentas por Sucursal ---
+SELECT TO_CHAR(DATE_TRUNC('month', CAST(g.fecha AS DATE)), 'TMMon YYYY') AS "Mes", g.sucursal AS "Sucursal", g.modelo AS "Modelo", COUNT(*) AS "Cantidad de Tickets", SUM(g.monto) AS "Monto Sin Clasificar (ARS)" FROM bi_gastos_clasificados g WHERE 1=1 [[AND CAST(g.fecha AS DATE) >= {{fecha_desde}}]] [[AND CAST(g.fecha AS DATE) <= {{fecha_hasta}}]] [[AND DATE_TRUNC('month', CAST(g.fecha AS DATE)) = DATE_TRUNC('month', {{mes}}::date)]] [[AND g.modelo = {{modelo}}]] [[AND g.sucursal = {{sucursal}}]]  AND (g.categoria IS NULL OR TRIM(g.categoria) = '' OR LOWER(TRIM(g.categoria)) IN ('nan', 'nan\n', 'sin clasificar', 'varios', 'proveedores varios')OR g.categoria ILIKE '%sin clasificar%' OR g.categoria ILIKE '%varios%') GROUP BY DATE_TRUNC('month', CAST(g.fecha AS DATE)), g.sucursal, g.modelo ORDER BY DATE_TRUNC('month', CAST(g.fecha AS DATE)) DESC, "Monto Sin Clasificar (ARS)" DESC; 
+
+
+--- Card 248: Desviación Mensual Gastos ---
+SELECT
+    sucursal AS "Sucursal",
+    categoria AS "Rubro",
+    
+    -- Columna Abril
+    SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-04-01'::timestamp THEN monto ELSE 0 END) AS "Abril ($)",
+    
+    -- Columna Mayo
+    SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-05-01'::timestamp THEN monto ELSE 0 END) AS "Mayo ($)",
+    
+    -- Columna Junio (mes en curso, datos parciales)
+    SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-06-01'::timestamp THEN monto ELSE 0 END) AS "Junio ($)",
+    
+    -- Detector de Desviación: Diferencia absoluta entre Junio y Abril
+    (
+        SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-06-01'::timestamp THEN monto ELSE 0 END) - 
+        SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-04-01'::timestamp THEN monto ELSE 0 END)
+    ) AS "Desviación Absoluta ($)",
+    
+    -- Porcentaje de variación Abril vs Junio
+    ROUND(
+        ((SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-06-01'::timestamp THEN monto ELSE 0 END) - 
+          SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-04-01'::timestamp THEN monto ELSE 0 END)) / 
+          NULLIF(SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-04-01'::timestamp THEN monto ELSE 0 END), 0) * 100)::numeric, 
+    1) AS "Desviación %"
+
+FROM bi_gastos_clasificados
+WHERE 1=1
+  [[AND fecha::date >= {{fecha_desde}}::date]]
+  [[AND fecha::date <= {{fecha_hasta}}::date]]
+  [[AND modelo = {{modelo}}]]
+  [[AND sucursal = {{sucursal}}]]
+  [[AND categoria = {{rubro_gasto}}]]
+  AND categoria IS NOT NULL
+GROUP BY sucursal, categoria
+ORDER BY "Desviación %" DESC NULLS LAST;
+
+
+--- Card 249: Variación Ventas por Mes por Sucursal ---
+SELECT
+    sucursal AS "Sucursal",
+    modelo AS "Modelo",
+    
+    -- Columna Abril
+    SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-04-01'::timestamp THEN ventas_brutas ELSE 0 END) AS "Ventas Abril ($)",
+    
+    -- Columna Mayo
+    SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-05-01'::timestamp THEN ventas_brutas ELSE 0 END) AS "Ventas Mayo ($)",
+    
+    -- Columna Junio (datos parciales del mes en curso)
+    SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-06-01'::timestamp THEN ventas_brutas ELSE 0 END) AS "Ventas Junio ($)",
+    
+    -- Desvío Nominal: Junio contra Abril
+    (
+        SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-06-01'::timestamp THEN ventas_brutas ELSE 0 END) - 
+        SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-04-01'::timestamp THEN ventas_brutas ELSE 0 END)
+    ) AS "Crecimiento/Caída ($)",
+    
+    -- Variación Porcentual del Trimestre Abr-Jun
+    ROUND(
+        ((SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-06-01'::timestamp THEN ventas_brutas ELSE 0 END) - 
+          SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-04-01'::timestamp THEN ventas_brutas ELSE 0 END)) / 
+          NULLIF(SUM(CASE WHEN DATE_TRUNC('month', fecha::timestamp) = '2026-04-01'::timestamp THEN ventas_brutas ELSE 0 END), 0) * 100)::numeric, 
+    1) AS "Variación % (Jun-Abr)"
+
+FROM bi_kpis_diarios
+WHERE 1=1
+  [[AND fecha::date >= {{fecha_desde}}::date]]
+  [[AND fecha::date <= {{fecha_hasta}}::date]]
+  [[AND modelo = {{modelo}}]]
+  [[AND sucursal = {{sucursal}}]]
+GROUP BY sucursal, modelo
+-- Ordenamos de forma ascendente para que las tiendas que más ventas perdieron queden clavadas en la fila 1
+ORDER BY "Crecimiento/Caída ($)" ASC;
+
+
+--- Card 250: Variacion venta ultimas 3 semanas completas ---
+WITH ventas_semanales AS (
+    SELECT 
+        DATE_TRUNC('week', fecha::timestamp) AS semana,
+        sucursal,
+        modelo,
+        SUM(ventas_brutas) AS vtas_totales
+    FROM bi_kpis_diarios
+    WHERE 1=1
+      [[AND fecha::date >= {{fecha_desde}}::date]]
+      [[AND fecha::date <= {{fecha_hasta}}::date]] [[AND DATE_TRUNC('month', fecha::date) = DATE_TRUNC('month', {{mes}}::date)]]
+      [[AND modelo = {{modelo}}]]
+      [[AND sucursal = {{sucursal}}]]
+      -- Ignora semanas incompletas
+      AND DATE_TRUNC('week', fecha::timestamp) < DATE_TRUNC('week', CURRENT_DATE)
+    GROUP BY 1, 2, 3
+),
+ranking_ultimas_semanas AS (
+    SELECT 
+        semana,
+        sucursal,
+        modelo,
+        vtas_totales,
+        ROW_NUMBER() OVER (PARTITION BY sucursal, modelo ORDER BY semana DESC) AS rn
+    FROM ventas_semanales
+)
+SELECT 
+    sucursal AS "Sucursal",
+    modelo AS "Modelo",
+    MAX(CASE WHEN rn = 1 THEN semana::date END) AS "Inicio Últ. Sem. Cerrada",
+
+    -- Columnas de Plata Bruta
+    SUM(CASE WHEN rn = 4 THEN vtas_totales ELSE 0 END) AS "Semana -3 ($)",
+    SUM(CASE WHEN rn = 3 THEN vtas_totales ELSE 0 END) AS "Semana -2 ($)",
+    SUM(CASE WHEN rn = 2 THEN vtas_totales ELSE 0 END) AS "Semana Anterior ($)",
+    SUM(CASE WHEN rn = 1 THEN vtas_totales ELSE 0 END) AS "Última Semana Completa ($)",
+    
+    -- 1. VARIACIÓN DEL CORTO PLAZO (La más urgente)
+    ROUND(
+        ((SUM(CASE WHEN rn = 1 THEN vtas_totales ELSE 0 END) - 
+          SUM(CASE WHEN rn = 2 THEN vtas_totales ELSE 0 END)) / 
+          NULLIF(SUM(CASE WHEN rn = 2 THEN vtas_totales ELSE 0 END), 0) * 100)::numeric, 
+    1) AS "Var. Última Semana %",
+
+    -- 2. VARIACIÓN DE LA SEMANA ANTERIOR (Para leer inercia)
+    ROUND(
+        ((SUM(CASE WHEN rn = 2 THEN vtas_totales ELSE 0 END) - 
+          SUM(CASE WHEN rn = 3 THEN vtas_totales ELSE 0 END)) / 
+          NULLIF(SUM(CASE WHEN rn = 3 THEN vtas_totales ELSE 0 END), 0) * 100)::numeric, 
+    1) AS "Var. Semana Anterior %",
+
+    -- 3. VARIACIÓN PUNTA A PUNTA (Mes completo)
+    ROUND(
+        ((SUM(CASE WHEN rn = 1 THEN vtas_totales ELSE 0 END) - 
+          SUM(CASE WHEN rn = 4 THEN vtas_totales ELSE 0 END)) / 
+          NULLIF(SUM(CASE WHEN rn = 4 THEN vtas_totales ELSE 0 END), 0) * 100)::numeric, 
+    1) AS "Var. Punta a Punta %"
+
+FROM ranking_ultimas_semanas
+WHERE rn <= 4
+GROUP BY sucursal, modelo
+ORDER BY "Var. Última Semana %" ASC;
+
+
+--- Card 251: Monitor de Actualización ---
+SELECT 
+    'Monitoreo de Ventas (bi_kpis_diarios)' AS "Origen de Datos",
+    MAX(fecha::date)                       AS "Última Fecha Registrada",
+    NOW()::timestamp(0)                    AS "Momento de Consulta Actual",
+    AGE(NOW()::date, MAX(fecha::date))     AS "Antigüedad de la Info (Días)"
+FROM bi_kpis_diarios
+
+UNION ALL
+
+SELECT 
+    'Monitoreo de Gastos (bi_gastos_clasificados)' AS "Origen de Datos",
+    -- Simplificado: Eliminamos TO_DATE porque la columna ya viene en formato ISO
+    MAX(fecha::date)                              AS "Última Fecha Registrada",
+    NOW()::timestamp(0)                           AS "Momento de Consulta Actual",
+    AGE(NOW()::date, MAX(fecha::date))            AS "Antigüedad de la Info (Días)"
+FROM bi_gastos_clasificados;
+
+
+--- Card 252: Eficiencia de Stock: Ratio Despacho/Venta por Sucursal ---
+WITH vps_despachos AS (
+  SELECT
+    fecha_reporte AS fecha,
+    clean_sucursal(sucursal) AS sucursal,
+    LOWER(TRIM(producto)) AS producto,
+    SUM(COALESCE(cantidad, 0)) AS cant_despachada
+  FROM cliente_tde.pedidos_fabrica_detalle
+  WHERE 1 = 1
+    [[AND fecha_reporte >= {{fecha_inicio}}::date]]
+    [[AND fecha_reporte <= {{fecha_fin}}::date]] [[AND DATE_TRUNC('month', fecha_reporte) = DATE_TRUNC('month', {{mes}}::date)]]
+  GROUP BY 1, 2, 3
+),
+tde_ventas AS (
+  SELECT
+    fecha::date AS fecha,
+    clean_sucursal(sucursal) AS sucursal,
+    LOWER(TRIM(descripcion)) AS producto,
+    SUM(COALESCE(cantidad, 0)) AS cant_vendida
+  FROM public.ventas_producto
+  WHERE 1 = 1
+    [[AND fecha::date >= {{fecha_inicio}}::date]]
+    [[AND fecha::date <= {{fecha_fin}}::date]] [[AND DATE_TRUNC('month', fecha::date) = DATE_TRUNC('month', {{mes}}::date)]]
+  GROUP BY 1, 2, 3
+)
+SELECT
+  INITCAP(COALESCE(d.sucursal, v.sucursal)) AS "Sucursal",
+  SUM(COALESCE(v.cant_vendida, 0)) AS "Total Vendido (Volumen)",
+  ROUND(
+    (SUM(COALESCE(d.cant_despachada, 0)) / NULLIF(SUM(COALESCE(v.cant_vendida, 0)), 0))::numeric, 
+    2
+  ) AS "Ratio Despacho vs Venta"
+FROM vps_despachos d
+FULL OUTER JOIN tde_ventas v 
+  ON d.fecha = v.fecha AND d.sucursal = v.sucursal AND d.producto = v.producto
+WHERE 1 = 1
+  [[AND clean_sucursal(COALESCE(d.sucursal, v.sucursal)) ILIKE '%' || {{sucursal}} || '%']]
+GROUP BY 1
+-- =============================================================================
+-- LOS FILTROS DE RUIDO (El Radar)
+-- =============================================================================
+HAVING 
+  -- 1. Excluir operaciones microscópicas (Ajustá el 100 según tu volumen real)
+  SUM(COALESCE(v.cant_vendida, 0)) > 100 
+  
+  -- 2. Mostrar SOLAMENTE ratios con un desvío superior al 10% (Fuga crítica)
+  AND ROUND((SUM(COALESCE(d.cant_despachada, 0)) / NULLIF(SUM(COALESCE(v.cant_vendida, 0)), 0))::numeric, 2) >= 1.10
+
+ORDER BY "Ratio Despacho vs Venta" DESC;
+
+
+--- Card 254: Dispersión de Fraude (Fugas vs Decomisos) ---
+WITH catalog_productos AS (
+    SELECT DISTINCT LOWER(TRIM(cod_producto)) AS cod_producto, LOWER(TRIM(descripcion)) AS producto
+    FROM public.ventas_producto
+),
+vps_despachos AS (
+    SELECT fecha_reporte AS fecha, clean_sucursal(sucursal) AS sucursal, LOWER(TRIM(producto)) AS producto, SUM(COALESCE(cantidad, 0)) AS cant_despachada
+    FROM cliente_tde.pedidos_fabrica_detalle
+    WHERE 1=1 
+      [[AND fecha_reporte >= {{fecha_inicio}}::date]] 
+      [[AND fecha_reporte <= {{fecha_fin}}::date]] [[AND DATE_TRUNC('month', fecha_reporte) = DATE_TRUNC('month', {{mes}}::date)]] 
+      [[AND clean_sucursal(sucursal) = clean_sucursal({{sucursal}})]]
+      [[AND clean_sucursal(sucursal) IN (SELECT clean_sucursal(nombre_datalive) FROM public.tiendas WHERE LOWER(TRIM(modelo)) = LOWER(TRIM({{modelo}})))]]
+    GROUP BY 1, 2, 3
+),
+tde_ventas AS (
+    SELECT fecha::date AS fecha, clean_sucursal(sucursal) AS sucursal, LOWER(TRIM(descripcion)) AS producto, SUM(COALESCE(cantidad, 0)) AS cant_vendida
+    FROM public.ventas_producto
+    WHERE 1=1 
+      [[AND fecha::date >= {{fecha_inicio}}::date]] 
+      [[AND fecha::date <= {{fecha_fin}}::date]] [[AND DATE_TRUNC('month', fecha::date) = DATE_TRUNC('month', {{mes}}::date)]] 
+      [[AND clean_sucursal(sucursal) = clean_sucursal({{sucursal}})]]
+      [[AND clean_sucursal(sucursal) IN (SELECT clean_sucursal(nombre_datalive) FROM public.tiendas WHERE LOWER(TRIM(modelo)) = LOWER(TRIM({{modelo}})))]]
+    GROUP BY 1, 2, 3
+),
+tde_decomisos AS (
+    SELECT fecha::date AS fecha, clean_sucursal(sucursal) AS sucursal, LOWER(TRIM(descripcion)) AS producto, SUM(COALESCE(decomiso_total, 0)) AS cant_decomisada
+    FROM public.decomisos
+    WHERE 1=1 
+      [[AND fecha::date >= {{fecha_inicio}}::date]] 
+      [[AND fecha::date <= {{fecha_fin}}::date]] [[AND DATE_TRUNC('month', fecha::date) = DATE_TRUNC('month', {{mes}}::date)]] 
+      [[AND clean_sucursal(sucursal) = clean_sucursal({{sucursal}})]]
+      [[AND clean_sucursal(sucursal) IN (SELECT clean_sucursal(nombre_datalive) FROM public.tiendas WHERE LOWER(TRIM(modelo)) = LOWER(TRIM({{modelo}})))]]
+    GROUP BY 1, 2, 3
+),
+tde_ajustes AS (
+    SELECT m.fecha AS fecha, clean_sucursal(m.descripcion) AS sucursal, COALESCE(cat.producto, LOWER(TRIM(m.rubro))) AS producto, SUM(COALESCE(m.precision, 0) - COALESCE(m.stock_nuevo, 0)) / 100.0 AS cant_ajustada
+    FROM public.modificaciones_stock m
+    LEFT JOIN catalog_productos cat ON LOWER(TRIM(m.rubro)) = cat.cod_producto
+    WHERE 1=1 
+      [[AND m.fecha >= {{fecha_inicio}}::date]] 
+      [[AND m.fecha <= {{fecha_fin}}::date]] [[AND DATE_TRUNC('month', m.fecha) = DATE_TRUNC('month', {{mes}}::date)]] 
+      [[AND clean_sucursal(m.descripcion) = clean_sucursal({{sucursal}})]]
+      [[AND clean_sucursal(m.descripcion) IN (SELECT clean_sucursal(nombre_datalive) FROM public.tiendas WHERE LOWER(TRIM(modelo)) = LOWER(TRIM({{modelo}})))]]
+    GROUP BY 1, 2, 3
+)
+SELECT 
+    INITCAP(COALESCE(d.sucursal, v.sucursal, dec.sucursal, aj.sucursal)) AS "Sucursal",
+    SUM(COALESCE(dec.cant_decomisada, 0)) AS "Volumen de Decomisos",
+    SUM(COALESCE(d.cant_despachada, 0) - (COALESCE(v.cant_vendida, 0) + COALESCE(dec.cant_decomisada, 0) + COALESCE(aj.cant_ajustada, 0))) AS "Volumen de Fuga"
+FROM vps_despachos d
+FULL OUTER JOIN tde_ventas v       ON d.fecha = v.fecha AND d.sucursal = v.sucursal AND d.producto = v.producto
+FULL OUTER JOIN tde_decomisos dec  ON COALESCE(d.fecha, v.fecha) = dec.fecha AND COALESCE(d.sucursal, v.sucursal) = dec.sucursal AND COALESCE(d.producto, v.producto) = dec.producto
+FULL OUTER JOIN tde_ajustes aj     ON COALESCE(d.fecha, v.fecha, dec.fecha) = aj.fecha AND COALESCE(d.sucursal, v.sucursal, dec.sucursal) = aj.sucursal AND COALESCE(d.producto, v.producto, dec.producto) = aj.producto
+WHERE 1=1
+GROUP BY 1
+ORDER BY "Volumen de Fuga" DESC;
+
+
+--- Card 255: Evolución de Ajustes Manuales ---
+WITH catalog_productos AS (
+    SELECT DISTINCT LOWER(TRIM(cod_producto)) AS cod_producto, LOWER(TRIM(descripcion)) AS producto
+    FROM public.ventas_producto
+),
+tde_ajustes AS (
+    SELECT m.fecha AS fecha, clean_sucursal(m.descripcion) AS sucursal, COALESCE(cat.producto, LOWER(TRIM(m.rubro))) AS producto, SUM(COALESCE(m.precision, 0) - COALESCE(m.stock_nuevo, 0)) / 100.0 AS cant_ajustada
+    FROM public.modificaciones_stock m
+    LEFT JOIN catalog_productos cat ON LOWER(TRIM(m.rubro)) = cat.cod_producto
+    WHERE 1=1 
+      [[AND m.fecha >= {{fecha_inicio}}::date]] 
+      [[AND m.fecha <= {{fecha_fin}}::date]] [[AND DATE_TRUNC('month', m.fecha) = DATE_TRUNC('month', {{mes}}::date)]] 
+      [[AND clean_sucursal(m.descripcion) = clean_sucursal({{sucursal}})]]
+      [[AND clean_sucursal(m.descripcion) IN (SELECT clean_sucursal(nombre_datalive) FROM public.tiendas WHERE LOWER(TRIM(modelo)) = LOWER(TRIM({{modelo}})))]]
+    GROUP BY 1, 2, 3
+)
+SELECT 
+    fecha AS "Fecha",
+    SUM(COALESCE(cant_ajustada, 0)) AS "Cantidad Ajustada (Unidades)"
+FROM tde_ajustes
+GROUP BY 1
+ORDER BY 1 ASC;
+
+
+--- Card 256: Matriz Maestra Forense de Stock ---
+-- =============================================================================
+-- MATRIZ DE OBSERVABILIDAD DE STOCK POR SUCURSAL (Filtros Seguros v3)
+-- =============================================================================
+
+WITH
+-- ── 0. Filtros Dinámicos de Fecha (Bypass Total del parser de Metabase) ──────
+param_fechas AS (
+    SELECT 
+        COALESCE(
+            (SELECT MAX(d) FROM (SELECT NULL::date AS d [[ UNION ALL SELECT {{fecha_inicio}}::date ]] ) t),
+            (CURRENT_DATE - INTERVAL '30 days')::date
+        ) AS f_inicio,
+        COALESCE(
+            (SELECT MAX(d) FROM (SELECT NULL::date AS d [[ UNION ALL SELECT {{fecha_fin}}::date ]] ) t),
+            CURRENT_DATE::date
+        ) AS f_fin
+),
+
+-- ── 1. Calendario continuo (backbone de fechas) ──────────────────────────────
+calendario AS (
+    SELECT d::date AS fecha
+    FROM param_fechas,
+    LATERAL generate_series(f_inicio, f_fin, '1 day'::interval) AS gs(d)
+),
+
+-- ── 2. Tiendas activas (Filtros de Metabase aplicados acá) ───────────────────
+tiendas_activas AS (
+    SELECT DISTINCT 
+        clean_sucursal(nombre_datalive) AS sucursal_id, 
+        INITCAP(nombre_datalive) AS nombre_real
+    FROM public.tiendas
+    WHERE 1=1
+      [[AND LOWER(TRIM(modelo)) = LOWER(TRIM({{modelo}}))]]
+      [[AND clean_sucursal(nombre_datalive) = clean_sucursal({{sucursal}})]]
+),
+
+-- ── 3. Grilla Base Cartesiana (Fecha x Tienda) ───────────────────────────────
+grilla_base AS (
+    SELECT c.fecha, t.sucursal_id, t.nombre_real
+    FROM calendario c
+    CROSS JOIN tiendas_activas t
+),
+
+-- ── 4. Despachos (Agrupados por fecha y sucursal) ────────────────────────────
+vps_despachos AS (
+    SELECT 
+        fecha_reporte AS fecha, 
+        clean_sucursal(sucursal) AS sucursal_id, 
+        SUM(COALESCE(cantidad, 0)) AS cant_despachada
+    FROM cliente_tde.pedidos_fabrica_detalle
+    WHERE 1=1 
+      [[AND fecha_reporte >= {{fecha_inicio}}::date]] 
+      [[AND fecha_reporte <= {{fecha_fin}}::date]]
+    GROUP BY 1, 2
+),
+
+-- ── 5. Ventas (Agrupadas por fecha y sucursal) ───────────────────────────────
+tde_ventas AS (
+    SELECT 
+        fecha::date AS fecha, 
+        clean_sucursal(sucursal) AS sucursal_id, 
+        SUM(COALESCE(cantidad, 0)) AS cant_vendida
+    FROM public.ventas_producto
+    WHERE 1=1 
+      [[AND fecha::date >= {{fecha_inicio}}::date]] 
+      [[AND fecha::date <= {{fecha_fin}}::date]]
+    GROUP BY 1, 2
+),
+
+-- ── 6. Decomisos (Agrupados por fecha y sucursal) ────────────────────────────
+tde_decomisos AS (
+    SELECT 
+        fecha::date AS fecha, 
+        clean_sucursal(sucursal) AS sucursal_id, 
+        SUM(COALESCE(decomiso_total, 0)) AS cant_decomisada
+    FROM public.decomisos
+    WHERE 1=1 
+      [[AND fecha::date >= {{fecha_inicio}}::date]] 
+      [[AND fecha::date <= {{fecha_fin}}::date]]
+    GROUP BY 1, 2
+),
+
+-- ── 7. Ajustes (Agrupados por fecha y sucursal) ──────────────────────────────
+tde_ajustes AS (
+    SELECT 
+        m.fecha AS fecha, 
+        clean_sucursal(m.descripcion) AS sucursal_id, 
+        SUM(COALESCE(m.precision, 0) - COALESCE(m.stock_nuevo, 0)) / 100.0 AS cant_ajustada
+    FROM public.modificaciones_stock m
+    WHERE 1=1 
+      [[AND m.fecha >= {{fecha_inicio}}::date]] 
+      [[AND m.fecha <= {{fecha_fin}}::date]]
+    GROUP BY 1, 2
+)
+
+-- ── 8. SELECT FINAL: Proyectar la grilla y pegar los datos ───────────────────
+SELECT
+    b.fecha AS "Fecha",
+    b.nombre_real AS "Sucursal",
+    COALESCE(d.cant_despachada, 0) AS "Total Recibido",
+    COALESCE(v.cant_vendida, 0) AS "Total Vendido",
+    COALESCE(dec.cant_decomisada, 0) AS "Total Decomisado",
+    COALESCE(aj.cant_ajustada, 0) AS "Ajustes de Stock",
+
+    -- Cálculo forense
+    (COALESCE(d.cant_despachada, 0) - (COALESCE(v.cant_vendida, 0) + COALESCE(dec.cant_decomisada, 0) + COALESCE(aj.cant_ajustada, 0))) AS "Fuga (Unidades)",
+    ROUND((COALESCE(d.cant_despachada, 0) / NULLIF(COALESCE(v.cant_vendida, 0), 0))::numeric, 2) AS "Ratio Despacho/Venta",
+
+    -- Semáforo de Observabilidad por Tienda
+    CASE
+        WHEN COALESCE(d.cant_despachada, 0) = 0 
+         AND COALESCE(v.cant_vendida, 0) = 0 
+         AND COALESCE(dec.cant_decomisada, 0) = 0 
+        THEN '⚠️ Sin datos reportados'
+        ELSE '✅ Datos Completos'
+    END AS "Estado Datalive"
+
+FROM grilla_base b
+LEFT JOIN vps_despachos d ON b.fecha = d.fecha AND b.sucursal_id = d.sucursal_id
+LEFT JOIN tde_ventas v    ON b.fecha = v.fecha AND b.sucursal_id = v.sucursal_id
+LEFT JOIN tde_decomisos dec ON b.fecha = dec.fecha AND b.sucursal_id = dec.sucursal_id
+LEFT JOIN tde_ajustes aj  ON b.fecha = aj.fecha AND b.sucursal_id = aj.sucursal_id
+
+ORDER BY b.fecha DESC, b.nombre_real ASC;
+
+
+--- Card 257: Alerta de Mercadería Paralela (Venden > Reciben) ---
+WITH vps_despachos AS (
+  SELECT
+    fecha_reporte AS fecha,
+    clean_sucursal(sucursal) AS sucursal,
+    LOWER(TRIM(producto)) AS producto,
+    SUM(COALESCE(cantidad, 0)) AS cant_despachada
+  FROM cliente_tde.pedidos_fabrica_detalle
+  WHERE 1 = 1
+    [[AND fecha_reporte >= {{fecha_inicio}}::date]]
+    [[AND fecha_reporte <= {{fecha_fin}}::date]]
+  GROUP BY 1, 2, 3
+),
+tde_ventas AS (
+  SELECT
+    fecha::date AS fecha,
+    clean_sucursal(sucursal) AS sucursal,
+    LOWER(TRIM(descripcion)) AS producto,
+    SUM(COALESCE(cantidad, 0)) AS cant_vendida
+  FROM public.ventas_producto
+  WHERE 1 = 1
+    [[AND fecha::date >= {{fecha_inicio}}::date]]
+    [[AND fecha::date <= {{fecha_fin}}::date]]
+  GROUP BY 1, 2, 3
+)
+SELECT
+  INITCAP(COALESCE(d.sucursal, v.sucursal)) AS "Sucursal",
+  SUM(COALESCE(d.cant_despachada, 0)) AS "Despachado (U)",
+  SUM(COALESCE(v.cant_vendida, 0)) AS "Vendido (U)",
+  ROUND((SUM(COALESCE(d.cant_despachada, 0)) / NULLIF(SUM(COALESCE(v.cant_vendida, 0)), 0))::numeric, 2) AS "Ratio (Fábrica/Venta)"
+FROM vps_despachos d
+FULL OUTER JOIN tde_ventas v ON d.fecha = v.fecha AND d.sucursal = v.sucursal AND d.producto = v.producto
+WHERE 1 = 1
+  [[AND clean_sucursal(COALESCE(d.sucursal, v.sucursal)) ILIKE '%' || {{sucursal}} || '%']]
+GROUP BY 1
+HAVING 
+  SUM(COALESCE(v.cant_vendida, 0)) > 100 
+  -- ALERTA ROJA: Recibieron al menos 10% menos de lo que vendieron
+  AND ROUND((SUM(COALESCE(d.cant_despachada, 0)) / NULLIF(SUM(COALESCE(v.cant_vendida, 0)), 0))::numeric, 2) <= 0.90
+ORDER BY "Ratio (Fábrica/Venta)" ASC;
+
+
+--- Card 258: Alerta de Fuga o Caja Negra (Reciben > Venden) ---
+WITH vps_despachos AS (
+  SELECT
+    fecha_reporte AS fecha,
+    clean_sucursal(sucursal) AS sucursal,
+    LOWER(TRIM(producto)) AS producto,
+    SUM(COALESCE(cantidad, 0)) AS cant_despachada
+  FROM cliente_tde.pedidos_fabrica_detalle
+  WHERE 1 = 1
+    [[AND fecha_reporte >= {{fecha_inicio}}::date]]
+    [[AND fecha_reporte <= {{fecha_fin}}::date]]
+  GROUP BY 1, 2, 3
+),
+tde_ventas AS (
+  SELECT
+    fecha::date AS fecha,
+    clean_sucursal(sucursal) AS sucursal,
+    LOWER(TRIM(descripcion)) AS producto,
+    SUM(COALESCE(cantidad, 0)) AS cant_vendida
+  FROM public.ventas_producto
+  WHERE 1 = 1
+    [[AND fecha::date >= {{fecha_inicio}}::date]]
+    [[AND fecha::date <= {{fecha_fin}}::date]]
+  GROUP BY 1, 2, 3
+)
+SELECT
+  INITCAP(COALESCE(d.sucursal, v.sucursal)) AS "Sucursal",
+  SUM(COALESCE(d.cant_despachada, 0)) AS "Despachado (U)",
+  SUM(COALESCE(v.cant_vendida, 0)) AS "Vendido (U)",
+  ROUND((SUM(COALESCE(d.cant_despachada, 0)) / NULLIF(SUM(COALESCE(v.cant_vendida, 0)), 0))::numeric, 2) AS "Ratio (Fábrica/Venta)"
+FROM vps_despachos d
+FULL OUTER JOIN tde_ventas v ON d.fecha = v.fecha AND d.sucursal = v.sucursal AND d.producto = v.producto
+WHERE 1 = 1
+  [[AND clean_sucursal(COALESCE(d.sucursal, v.sucursal)) ILIKE '%' || {{sucursal}} || '%']]
+GROUP BY 1
+HAVING 
+  SUM(COALESCE(v.cant_vendida, 0)) > 100 
+  -- ALERTA ROJA: Recibieron al menos 10% más de lo que declararon vender
+  AND ROUND((SUM(COALESCE(d.cant_despachada, 0)) / NULLIF(SUM(COALESCE(v.cant_vendida, 0)), 0))::numeric, 2) >= 1.10
+ORDER BY "Ratio (Fábrica/Venta)" DESC;
+
+
+--- Card 266: Registro de Gastos Duplicados ---
+SELECT 
+    avg.sucursal               AS "Sucursal",
+    avg.tipo_alerta            AS "Nivel de Alerta",
+    avg.fecha_duplicado        AS "Fecha Duplicado",
+    avg.concepto_duplicado     AS "Concepto (Duplicado)",
+    avg.fecha_original         AS "Fecha Previa",
+    avg.concepto_original      AS "Concepto (Original)",
+    avg.monto                  AS "Monto (ARS)",
+    avg.dias_diferencia        AS "Días de Brecha",
+    avg.id_gasto_original      AS "id_gasto_original",
+    avg.id_gasto_duplicado     AS "id_gasto_duplicado"
+FROM public.v_auditoria_gastos_duplicados avg
+INNER JOIN public.bi_gastos_clasificados ON avg.id_gasto_duplicado = public.bi_gastos_clasificados.id
+WHERE 1=1
+  [[ AND {{fecha_filtro}} ]]
+  [[ AND {{sucursal_filtro}} ]]
+ORDER BY avg.fecha_duplicado DESC, avg.monto DESC;
+
+
+--- Card 296: Comparativo Categoria ---
+WITH base_gastos AS (
+    SELECT 
+        sucursal,
+        CASE 
+            WHEN categoria IN ('Alquiler', 'Luz', 'Agua', 'Gas', 'Internet') THEN '1. Costos de Estructura'
+            WHEN categoria IN ('Sueldos', 'Cargas Sociales', 'Premios') THEN '2. Gastos de Personal'
+            WHEN categoria IN ('Harina', 'Carne', 'Bolsas', 'Cajas') THEN '3. Costo de Mercadería (CMV)'
+            WHEN categoria IN ('Marketing', 'Comisiones App') THEN '4. Gastos de Venta'
+            ELSE '5. Otros Gastos Operativos'
+        END AS categoria_cfo,
+        fecha,
+        monto
+    FROM bi_gastos_clasificados
+    WHERE 1=1
+      [[AND modelo = {{modelo}}]]
+      [[AND sucursal = {{sucursal}}]]
+),
+meses_dinamicos AS (
+    SELECT 
+        sucursal,
+        categoria_cfo,
+        
+        -- Mes -2 
+        SUM(CASE WHEN DATE_TRUNC('month', fecha::date) = DATE_TRUNC('month', CURRENT_DATE - INTERVAL '2 months') THEN monto ELSE 0 END) AS mes_menos_2,
+        
+        -- Mes -1 
+        SUM(CASE WHEN DATE_TRUNC('month', fecha::date) = DATE_TRUNC('month', CURRENT_DATE - INTERVAL '1 month') THEN monto ELSE 0 END) AS mes_menos_1,
+        
+        -- Mes Actual 
+        SUM(CASE WHEN DATE_TRUNC('month', fecha::date) = DATE_TRUNC('month', CURRENT_DATE) THEN monto ELSE 0 END) AS mes_actual
+        
+    FROM base_gastos
+    GROUP BY sucursal, categoria_cfo
+)
+
+SELECT 
+    sucursal AS "Sucursal",
+    categoria_cfo AS "Categoría P&L",
+    mes_menos_2 AS "Hace 2 Meses ($)",
+    mes_menos_1 AS "Mes Anterior ($)",
+    mes_actual AS "Mes Actual (Parcial) ($)",
+    
+    (mes_menos_1 - mes_menos_2) AS "Variación Absoluta ($)",
+    
+    ROUND(
+        ((mes_menos_1 - mes_menos_2) / NULLIF(mes_menos_2, 0) * 100)::numeric, 
+    1) AS "Tendencia %"
+
+FROM meses_dinamicos
+ORDER BY categoria_cfo ASC, "Tendencia %" DESC NULLS LAST;
+
+
+--- Card 239: [N3] DETALLE FORENSE — TICKET A TICKET ---
+SELECT
+    TO_CHAR(fecha, 'DD Mon YYYY')            AS "Fecha",
+    sucursal                                 AS "Sucursal",
+    COALESCE(modelo, 'SIN MODELO')           AS "Modelo",
+    descripcion                              AS "Descripción",
+    COALESCE(categoria_niif_1, '—')          AS "Categoría NIIF",
+    COALESCE(categoria_niif_2, '—')          AS "Tipo",
+    monto                                    AS "Monto $ (ARS)",
+    CASE
+        WHEN PERCENT_RANK() OVER (PARTITION BY sucursal ORDER BY monto) >= 0.80 THEN '🔴 Riesgo'
+        WHEN PERCENT_RANK() OVER (PARTITION BY sucursal ORDER BY monto) >= 0.60 THEN '🟡 Atención'
+        ELSE '🟢 OK'
+    END                                      AS "Clasificación"
+FROM v_gastos_niif
+WHERE 1=1
+  [[AND fecha >= {{fecha_desde}}]]
+  [[AND fecha <= {{fecha_hasta}}]]
+  [[AND modelo = {{modelo}}]]
+  [[AND sucursal = {{sucursal}}]]
+  [[AND COALESCE(tipo_gasto_automatico, tipo_gasto_original, 'SIN CLASIFICAR') = {{rubro_gasto}}]]
+ORDER BY monto DESC
+LIMIT 2000;
+
+

@@ -1,0 +1,40 @@
+name: Continuous Deployment
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Define la protección del entorno en GitHub (Settings > Environments > production)
+    # y exige aprobación manual (Reviewers) antes de proceder con el despliegue.
+    environment: 
+      name: production
+      url: https://tde.agilearning.net
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up SSH Key
+      uses: webfactory/ssh-agent@v0.9.0
+      with:
+        # Debes configurar este secreto en tu repo con la llave privada
+        ssh-private-key: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+
+    - name: Add Remote Host to Known Hosts
+      run: |
+        mkdir -p ~/.ssh
+        ssh-keyscan -H 145.223.81.127 >> ~/.ssh/known_hosts
+
+    - name: Execute Deploy Script
+      env:
+        VPS_USER: root
+        VPS_IP: 145.223.81.127
+      run: |
+        # Utilizamos el script deploy.sh que ya existe y que
+        # se encarga de subir los cambios vía rsync excluyendo lo innecesario
+        # y de reiniciar los contenedores mediante docker compose remoto.
+        chmod +x deploy.sh
+        ./deploy.sh

@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: postgres_CLIENTE
+    restart: always
+    environment:
+      POSTGRES_DB: CLIENTE_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASS:-cambiar_password}
+      PGTZ: Europe/Madrid
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  scraper:
+    build: .
+    container_name: scraper_CLIENTE
+    depends_on:
+      - db
+    volumes:
+      - ./descargas:/app/descargas
+      - ./logs:/app/logs
+      - ./.env:/app/.env
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_NAME=CLIENTE_db
+      - DB_USER=postgres
+      - DB_PASS=${DB_PASS:-cambiar_password}
+    command: python src/scheduler.py
+
+  metabase:
+    image: metabase/metabase:latest
+    container_name: metabase_CLIENTE
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "3000:3000"
+    environment:
+      - MB_DB_FILE=/metabase-data/metabase.db
+      - MB_SITE_LOCALE=es
+      - MB_TIMEZONE=Europe/Madrid
+      - JAVA_TOOL_OPTIONS=-Duser.timezone=Europe/Madrid -Duser.language=es
+    volumes:
+      - ./metabase_setup/metabase-data:/metabase-data
+
+volumes:
+  pgdata:
