@@ -25,6 +25,18 @@ structlog.configure(
     cache_logger_on_first_use=True,
 )
 
+def suc_label(scope):
+    """Etiqueta de sucursal segura para log.bind(); nunca lanza NameError.
+
+    Recibe locals() del llamador: si 'sucursal' no existe devuelve "N/A";
+    si es dict usa su clave 'nombre'; cualquier otro valor se convierte a str.
+    """
+    s = scope.get("sucursal", "N/A")
+    if isinstance(s, dict):
+        return str(s.get("nombre", s))
+    return "N/A" if s is None else str(s)
+
+
 def get_logger(name="scraper_datalive"):
     logger = logging.getLogger(name)
     if not logger.handlers:

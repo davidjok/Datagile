@@ -1,5 +1,5 @@
 """Agente de autenticación en Datalive."""
-from core.logger import get_logger
+from core.logger import get_logger, suc_label
 from core.exceptions import AuthError
 import config
 
@@ -11,7 +11,7 @@ class AuthAgent:
         self.log     = get_logger("AuthAgent")
 
     async def login(self):
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("🔐 Haciendo login...")
+        self.log.bind(sucursal=suc_label(locals())).info("🔐 Haciendo login...")
         try:
             await self.page.goto(config.URL_LOGIN, wait_until="domcontentloaded")
             
@@ -31,7 +31,7 @@ class AuthAgent:
                 if usu_val == config.USUARIO and pass_val == config.PASSWORD:
                     break
                 else:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"⚠️ Discrepancia en campos de login (intento {attempt+1}): usuario='{usu_val}', pass='{'***' if pass_val else 'vacío'}'. Reintentando...")
+                    self.log.bind(sucursal=suc_label(locals())).warning(f"⚠️ Discrepancia en campos de login (intento {attempt+1}): usuario='{usu_val}', pass='{'***' if pass_val else 'vacío'}'. Reintentando...")
             
             # Enviar formulario
             await self.page.evaluate(config.SELECTORS["login"]["submit_fn"])
@@ -45,7 +45,7 @@ class AuthAgent:
                 pass
                 
             await self._cerrar_modal_sucursal()
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("✅ Login OK")
+            self.log.bind(sucursal=suc_label(locals())).info("✅ Login OK")
         except Exception as e:
             raise AuthError(f"Login falló: {e}") from e
 
@@ -56,7 +56,7 @@ class AuthAgent:
             await self.page.wait_for_selector(
                 "#changeSucID", state="attached", timeout=5000
             )
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("   Elemento sucursal detectado...")
+            self.log.bind(sucursal=suc_label(locals())).info("   Elemento sucursal detectado...")
 
             # Extraer las sucursales autorizadas del select
             sucursales_autorizadas = await self.page.evaluate("""
@@ -77,7 +77,7 @@ class AuthAgent:
             if sucursales_autorizadas:
                 # Usar dinámicamente todas las sucursales devueltas por Datalive para asegurar la integridad total
                 config.TODAS_LAS_SUCURSALES = sucursales_autorizadas
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(
+                self.log.bind(sucursal=suc_label(locals())).info(
                     f"   ✓ Cargadas sucursales autorizadas dinámicamente desde el portal: {len(config.TODAS_LAS_SUCURSALES)}"
                 )
 
@@ -118,7 +118,7 @@ class AuthAgent:
  
             # Esperar que recargue la página
             await self.page.wait_for_load_state("domcontentloaded", timeout=15000)
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("   ✓ Sucursal seleccionada, continuando...")
+            self.log.bind(sucursal=suc_label(locals())).info("   ✓ Sucursal seleccionada, continuando...")
 
         except Exception as e:
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   Modal no apareció o ya estaba cerrado: {e}")
+            self.log.bind(sucursal=suc_label(locals())).warning(f"   Modal no apareció o ya estaba cerrado: {e}")

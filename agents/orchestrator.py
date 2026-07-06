@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 
 from core.browser import BrowserSession
-from core.logger import get_logger
+from core.logger import get_logger, suc_label
 from core.exceptions import ScraperError, AuthError
 import config
 
@@ -39,12 +39,12 @@ class Orchestrator:
         # Ensure the simple (non-tenant) paths also exist for cross-compatibility
         Path("./debug_screenshots").mkdir(parents=True, exist_ok=True)
 
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("=" * 60)
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("🚀 Scraper Datalive iniciado")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   Modo       : {self.modo}")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   Sucursales : {len(config.TODAS_LAS_SUCURSALES)}")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   Días atrás : {config.DIAS_ATRAS} (ayer)")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("=" * 60)
+        self.log.bind(sucursal=suc_label(locals())).info("=" * 60)
+        self.log.bind(sucursal=suc_label(locals())).info("🚀 Scraper Datalive iniciado")
+        self.log.bind(sucursal=suc_label(locals())).info(f"   Modo       : {self.modo}")
+        self.log.bind(sucursal=suc_label(locals())).info(f"   Sucursales : {len(config.TODAS_LAS_SUCURSALES)}")
+        self.log.bind(sucursal=suc_label(locals())).info(f"   Días atrás : {config.DIAS_ATRAS} (ayer)")
+        self.log.bind(sucursal=suc_label(locals())).info("=" * 60)
 
         import os
         from datetime import datetime
@@ -53,7 +53,7 @@ class Orchestrator:
         if fecha_env:
             try:
                 fecha_obj = datetime.strptime(fecha_env, "%Y-%m-%d")
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   📅 Fecha objetivo (override): {fecha_env}")
+                self.log.bind(sucursal=suc_label(locals())).info(f"   📅 Fecha objetivo (override): {fecha_env}")
             except Exception:
                 pass
 
@@ -70,7 +70,7 @@ class Orchestrator:
                         await report.descargar(rep, carpeta, fecha_objetivo=fecha_obj)
                         self.ok.append(rep["nombre"])
                     except ScraperError as e:
-                        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).error(f"❌ {rep['nombre']}: {e}")
+                        self.log.bind(sucursal=suc_label(locals())).error(f"❌ {rep['nombre']}: {e}")
                         self.error.append(rep["nombre"])
                         await self._screenshot(page, rep["nombre"])
 
@@ -86,7 +86,7 @@ class Orchestrator:
                     )
                     self.ok.extend([a.name for a in archivos])
                 except Exception as e:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).error(f"❌ Comprobantes: {e}")
+                    self.log.bind(sucursal=suc_label(locals())).error(f"❌ Comprobantes: {e}")
                     self.error.append("Comprobantes")
 
             # ── Reportes anti-fraude (stock, decomisos, ingresos...) ──
@@ -101,7 +101,7 @@ class Orchestrator:
                     for archivos in resultados.values():
                         self.ok.extend([a.name for a in archivos])
                 except Exception as e:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).error(f"❌ AntiFragile: {e}")
+                    self.log.bind(sucursal=suc_label(locals())).error(f"❌ AntiFragile: {e}")
                     self.error.append("AntiFraude")
 
             # ── Pedidos a Fábrica (stock_fabrica) ──
@@ -114,30 +114,30 @@ class Orchestrator:
                     if archivo:
                         self.ok.append(archivo.name)
                 except Exception as e:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).error(f"❌ PedidosFabrica: {e}")
+                    self.log.bind(sucursal=suc_label(locals())).error(f"❌ PedidosFabrica: {e}")
                     self.error.append("PedidosFabrica")
 
         except AuthError as e:
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).error(f"❌ Login falló: {e}")
+            self.log.bind(sucursal=suc_label(locals())).error(f"❌ Login falló: {e}")
             try:
                 from alerts import send_alert
                 send_alert(f"Fallo de autenticación en orquestador (modo: {self.modo})", e)
             except Exception as alert_err:
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).error(f"Error al enviar alerta de login: {alert_err}")
+                self.log.bind(sucursal=suc_label(locals())).error(f"Error al enviar alerta de login: {alert_err}")
             raise e
         except Exception as e:
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).error(f"❌ Error inesperado: {e}")
+            self.log.bind(sucursal=suc_label(locals())).error(f"❌ Error inesperado: {e}")
             try:
                 from alerts import send_alert
                 send_alert(f"Error inesperado en orquestador (modo: {self.modo})", e)
             except Exception as alert_err:
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).error(f"Error al enviar alerta de error inesperado: {alert_err}")
+                self.log.bind(sucursal=suc_label(locals())).error(f"Error al enviar alerta de error inesperado: {alert_err}")
             raise e
         finally:
             await self.session.close()
             self._resumen()
 
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("🗄️  Consolidando en base de datos...")
+            self.log.bind(sucursal=suc_label(locals())).info("🗄️  Consolidando en base de datos...")
             try:
                 from src.consolidador import conectar_db, procesar_carpeta, mostrar_resumen
                 conn = conectar_db()
@@ -149,16 +149,16 @@ class Orchestrator:
                 conn.close()
                 
                 # --- Exportar para Looker Studio ---
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("📊 Exportando para Looker Studio...")
+                self.log.bind(sucursal=suc_label(locals())).info("📊 Exportando para Looker Studio...")
                 export_to_looker()
                 
             except Exception as e:
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).error(f"❌ Error al consolidar/exportar: {e}")
+                self.log.bind(sucursal=suc_label(locals())).error(f"❌ Error al consolidar/exportar: {e}")
                 try:
                     from alerts import send_alert
                     send_alert("Error crítico durante la consolidación de datos o exportación a Looker Studio", e)
                 except Exception as alert_err:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).error(f"Error al enviar alerta de consolidación: {alert_err}")
+                    self.log.bind(sucursal=suc_label(locals())).error(f"Error al enviar alerta de consolidación: {alert_err}")
                 raise e
 
     async def _screenshot(self, page, nombre):
@@ -166,16 +166,16 @@ class Orchestrator:
         path = Path(config.CARPETA_DEBUG) / f"{ts}_{nombre}.png"
         try:
             await page.screenshot(path=str(path), full_page=True)
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   📸 Screenshot guardado: {path.name}")
+            self.log.bind(sucursal=suc_label(locals())).info(f"   📸 Screenshot guardado: {path.name}")
         except Exception:
             pass
 
     def _resumen(self):
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("=" * 60)
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"✅ OK     : {len(self.ok)}")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"❌ Errores: {len(self.error)}")
+        self.log.bind(sucursal=suc_label(locals())).info("=" * 60)
+        self.log.bind(sucursal=suc_label(locals())).info(f"✅ OK     : {len(self.ok)}")
+        self.log.bind(sucursal=suc_label(locals())).info(f"❌ Errores: {len(self.error)}")
         if self.error:
             for e in self.error:
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   - {e}")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("Archivos en: ./descargas/")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("=" * 60)
+                self.log.bind(sucursal=suc_label(locals())).warning(f"   - {e}")
+        self.log.bind(sucursal=suc_label(locals())).info("Archivos en: ./descargas/")
+        self.log.bind(sucursal=suc_label(locals())).info("=" * 60)

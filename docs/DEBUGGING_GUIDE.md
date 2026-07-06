@@ -389,3 +389,6 @@ python3 metabase_tools/fix_metabase_reports.py
 # Backup PostgreSQL
 docker exec postgres_datalive pg_dump -U postgres datalive > backup.sql
 ```
+
+## Nota 2026-07-07 — Confiabilidad de logs de agentes
+Desde el fix LOG-001/LOG-002, el campo `sucursal` de los logs estructurados de `agents/` es confiable (`suc_label` en `core/logger.py`). Los logs anteriores al 2026-07-07 pueden subreportar fallos: los NameError del patrón antiguo se registraban como "scrape fallido" genérico.

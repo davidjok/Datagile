@@ -4,7 +4,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from core.logger import get_logger
+from core.logger import get_logger, suc_label
 
 QUEUE_PATH = Path("scratch/retry_queue.json")
 MAX_INTENTOS = 3
@@ -45,7 +45,7 @@ class RetryAgent:
         if (sucursal, report_type) not in existing:
             queue.append(entry)
             self._save(queue)
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   ➕ Cola: {sucursal} / {report_type} — {reason}")
+            self.log.bind(sucursal=suc_label(locals())).info(f"   ➕ Cola: {sucursal} / {report_type} — {reason}")
 
     def get_pending(self) -> list:
         return self._load()
@@ -63,10 +63,10 @@ class RetryAgent:
     async def run_pending(self, orchestrator) -> None:
         queue = self._load()
         if not queue:
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("✅ Cola de reintentos vacía — nada que hacer.")
+            self.log.bind(sucursal=suc_label(locals())).info("✅ Cola de reintentos vacía — nada que hacer.")
             return
 
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"🔁 Iniciando reintentos: {len(queue)} entradas en cola")
+        self.log.bind(sucursal=suc_label(locals())).info(f"🔁 Iniciando reintentos: {len(queue)} entradas en cola")
 
         recuperados = []
         siguen_fallando = []
@@ -78,27 +78,27 @@ class RetryAgent:
 
             # Re-autenticar si la razón sugiere sesión expirada
             if any(kw in reason.lower() for kw in ("login", "session", "sesion", "auth")):
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   🔐 Sesión expirada detectada — re-autenticando...")
+                self.log.bind(sucursal=suc_label(locals())).info(f"   🔐 Sesión expirada detectada — re-autenticando...")
                 try:
                     from agents.auth_agent import AuthAgent
                     auth = AuthAgent(orchestrator.session.page)
                     await auth.login()
                 except Exception as e:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   ⚠️  Re-autenticación falló: {e}")
+                    self.log.bind(sucursal=suc_label(locals())).warning(f"   ⚠️  Re-autenticación falló: {e}")
 
             exito = False
             for intento in range(1, MAX_INTENTOS + 1):
                 delay = BACKOFF_BASE * (2 ** (intento - 1))
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(
+                self.log.bind(sucursal=suc_label(locals())).info(
                     f"   ↩️  {sucursal}/{report_type} — intento {intento}/{MAX_INTENTOS}"
                 )
                 try:
                     await orchestrator.run_single(sucursal, report_type)
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   ✅ {sucursal}/{report_type} recuperado")
+                    self.log.bind(sucursal=suc_label(locals())).info(f"   ✅ {sucursal}/{report_type} recuperado")
                     exito = True
                     break
                 except Exception as e:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(
+                    self.log.bind(sucursal=suc_label(locals())).warning(
                         f"   ⚠️  Intento {intento} falló: {e} — esperando {delay}s"
                     )
                     if intento < MAX_INTENTOS:
@@ -110,11 +110,11 @@ class RetryAgent:
             else:
                 siguen_fallando.append((sucursal, report_type))
 
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("=" * 60)
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"🔁 Reintentos completos:")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   ✅ Recuperados  : {len(recuperados)}")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   ❌ Siguen falla : {len(siguen_fallando)}")
+        self.log.bind(sucursal=suc_label(locals())).info("=" * 60)
+        self.log.bind(sucursal=suc_label(locals())).info(f"🔁 Reintentos completos:")
+        self.log.bind(sucursal=suc_label(locals())).info(f"   ✅ Recuperados  : {len(recuperados)}")
+        self.log.bind(sucursal=suc_label(locals())).info(f"   ❌ Siguen falla : {len(siguen_fallando)}")
         if siguen_fallando:
             for s, r in siguen_fallando:
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"      - {s} / {r}")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("=" * 60)
+                self.log.bind(sucursal=suc_label(locals())).warning(f"      - {s} / {r}")
+        self.log.bind(sucursal=suc_label(locals())).info("=" * 60)

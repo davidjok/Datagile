@@ -17,7 +17,7 @@ import requests
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 
-from core.logger import get_logger
+from core.logger import get_logger, suc_label
 from core.exceptions import ReportError
 import config
 
@@ -31,7 +31,7 @@ class ReportAgent:
     # MÉTODO PRINCIPAL
     # ──────────────────────────────────────────────────────
     async def descargar(self, reporte: dict, carpeta: Path, fecha_objetivo: Optional[datetime] = None) -> Optional[Path]:
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"📊 {reporte['nombre']}...")
+        self.log.bind(sucursal=suc_label(locals())).info(f"📊 {reporte['nombre']}...")
 
         if fecha_objetivo:
             fecha_str = fecha_objetivo.strftime("%d/%m/%Y")
@@ -59,12 +59,12 @@ class ReportAgent:
 
         # 3. Generar Excel
         destino = self._generar_excel(datos, reporte, fecha_str, carpeta)
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   ✅ Guardado: {destino.name}")
+        self.log.bind(sucursal=suc_label(locals())).info(f"   ✅ Guardado: {destino.name}")
         return destino
 
     async def _llamar_ajax_ventas_individuales(self, reporte: dict, fecha: str, cookies: dict) -> Optional[dict]:
         """Consulta el endpoint AJAX sucursal por sucursal en paralelo y consolida las respuestas."""
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("   📥 Consultando sucursales en paralelo para detalle de turnos...")
+        self.log.bind(sucursal=suc_label(locals())).info("   📥 Consultando sucursales en paralelo para detalle de turnos...")
 
         sem = asyncio.Semaphore(8)
 
@@ -96,7 +96,7 @@ class ReportAgent:
                         return (1, data)
                     return (0, None)
                 except Exception as e:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   ⚠️ Error en sucursal ID {sid}: {e}")
+                    self.log.bind(sucursal=suc_label(locals())).warning(f"   ⚠️ Error en sucursal ID {sid}: {e}")
                     return (0, None)
 
         tasks = [_fetch_one(sid) for sid in config.TODAS_LAS_SUCURSALES]
@@ -126,7 +126,7 @@ class ReportAgent:
                         combined[key].extend(data[key])
                 success_count += 1
 
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   ✓ Éxito en {success_count}/{len(config.TODAS_LAS_SUCURSALES)} sucursales. Combinación completada.")
+        self.log.bind(sucursal=suc_label(locals())).info(f"   ✓ Éxito en {success_count}/{len(config.TODAS_LAS_SUCURSALES)} sucursales. Combinación completada.")
         if success_count == 0:
             return None
         return combined
@@ -151,7 +151,7 @@ class ReportAgent:
                 params.append((k, v))
 
         try:
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   → AJAX: {reporte['endpoint']}")
+            self.log.bind(sucursal=suc_label(locals())).info(f"   → AJAX: {reporte['endpoint']}")
             resp = requests.post(
                 reporte["endpoint"],
                 data=params,
@@ -167,14 +167,14 @@ class ReportAgent:
                 (isinstance(data, dict) and data.get("0") == "OK")
             )
             if ok:
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("   ✓ AJAX OK")
+                self.log.bind(sucursal=suc_label(locals())).info("   ✓ AJAX OK")
                 return data
             else:
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   ⚠️ AJAX no OK: {str(data)[:120]}")
+                self.log.bind(sucursal=suc_label(locals())).warning(f"   ⚠️ AJAX no OK: {str(data)[:120]}")
                 return None
 
         except Exception as e:
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   ⚠️ AJAX falló ({e}) — probando fallback...")
+            self.log.bind(sucursal=suc_label(locals())).warning(f"   ⚠️ AJAX falló ({e}) — probando fallback...")
             return None
 
     # ──────────────────────────────────────────────────────
@@ -184,7 +184,7 @@ class ReportAgent:
         self, reporte: dict, fecha: str
     ) -> Optional[dict]:
         """Abre la página, interactúa con la UI e intercepta la respuesta AJAX."""
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("   → Fallback browser...")
+        self.log.bind(sucursal=suc_label(locals())).info("   → Fallback browser...")
         resultado = {}
 
         endpoint_base = reporte["endpoint"].split("/")[-1]
@@ -197,7 +197,7 @@ class ReportAgent:
                     # Asumimos que cualquier respuesta JSON válida de _datos.php tras el clic es nuestro reporte
                     if isinstance(body, (dict, list)):
                         resultado["data"] = body
-                        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   📡 Endpoint interceptado: {response.url}")
+                        self.log.bind(sucursal=suc_label(locals())).info(f"   📡 Endpoint interceptado: {response.url}")
                 except Exception:
                     pass
 
@@ -305,7 +305,7 @@ class ReportAgent:
                 await self.page.wait_for_selector(selector_final, timeout=10000)
                 await self.page.click(selector_final)
             except Exception as e:
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   ⚠️ No se encontró botón enviar/buscar: {e}")
+                self.log.bind(sucursal=suc_label(locals())).warning(f"   ⚠️ No se encontró botón enviar/buscar: {e}")
                 # Último recurso: buscar y clickear via JS cualquier botón de acción
                 try:
                     submitted = await self.page.evaluate('''
@@ -322,9 +322,9 @@ class ReportAgent:
                         })()
                     ''')
                     if submitted:
-                        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   ℹ️ Submit via JS: {submitted}")
+                        self.log.bind(sucursal=suc_label(locals())).info(f"   ℹ️ Submit via JS: {submitted}")
                 except Exception as e2:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   ⚠️ JS submit también falló: {e2}")
+                    self.log.bind(sucursal=suc_label(locals())).warning(f"   ⚠️ JS submit también falló: {e2}")
                 await self._screenshot_debug(reporte["id"])
             await self.page.wait_for_timeout(15000)
         finally:
@@ -340,7 +340,7 @@ class ReportAgent:
         path = Path(_cfg.CARPETA_DEBUG) / f"{ts}_fallback_{nombre}.png"
         try:
             await self.page.screenshot(path=str(path), full_page=True)
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   📸 Screenshot: {path.name}")
+            self.log.bind(sucursal=suc_label(locals())).info(f"   📸 Screenshot: {path.name}")
         except Exception:
             pass
 
@@ -375,9 +375,9 @@ class ReportAgent:
                 except Exception:
                     continue
             
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("   ✓ Todos los selectores configurados en 'Todos'")
+            self.log.bind(sucursal=suc_label(locals())).info("   ✓ Todos los selectores configurados en 'Todos'")
         except Exception as e:
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   ⚠️ Error al seleccionar todos los dropdowns: {e}")
+            self.log.bind(sucursal=suc_label(locals())).warning(f"   ⚠️ Error al seleccionar todos los dropdowns: {e}")
 
     async def _seleccionar_todas_sucursales(self):
         """Selecciona todas las sucursales en el selector múltiple."""
@@ -390,7 +390,7 @@ class ReportAgent:
             # Clic en "Todos"
             await self.page.click(".bs-select-all", timeout=3000)
             await self.page.keyboard.press("Escape")
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("   ✓ Todas las sucursales seleccionadas")
+            self.log.bind(sucursal=suc_label(locals())).info("   ✓ Todas las sucursales seleccionadas")
         except Exception:
             # Alternativa JS
             try:
@@ -406,9 +406,9 @@ class ReportAgent:
                         }}
                     }}
                 """)
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("   ✓ Sucursales seleccionadas via JS")
+                self.log.bind(sucursal=suc_label(locals())).info("   ✓ Sucursales seleccionadas via JS")
             except Exception as e2:
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   ⚠️ No se pudo seleccionar sucursales: {e2}")
+                self.log.bind(sucursal=suc_label(locals())).warning(f"   ⚠️ No se pudo seleccionar sucursales: {e2}")
 
     async def _aplicar_fecha(self, fecha: str):
         """Inyecta la fecha directamente en los inputs del formulario."""
@@ -435,9 +435,9 @@ class ReportAgent:
                     setVal("[name='f_hasta']", fecha);
                 }
             """, {"rango": rango, "fecha": fecha})
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   ✓ Fecha '{fecha}' inyectada via JS")
+            self.log.bind(sucursal=suc_label(locals())).info(f"   ✓ Fecha '{fecha}' inyectada via JS")
         except Exception as e:
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   ⚠️ No se pudo inyectar la fecha: {e}")
+            self.log.bind(sucursal=suc_label(locals())).warning(f"   ⚠️ No se pudo inyectar la fecha: {e}")
 
     # ──────────────────────────────────────────────────────
     # GENERAR EXCEL

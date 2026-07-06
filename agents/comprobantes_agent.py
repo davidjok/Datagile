@@ -15,7 +15,7 @@ from typing import Optional, Union
 
 import requests
 
-from core.logger import get_logger
+from core.logger import get_logger, suc_label
 from core.exceptions import ReportError
 import config
 
@@ -60,12 +60,12 @@ class ComprobantesAgent:
         hasta_fmt  = fecha_hasta.strftime("%Y%m%d")
         desde_disp = fecha_desde.strftime("%d/%m/%Y") # para log
 
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("=" * 55)
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("📋 Comprobantes de Venta")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   Período : {desde_disp} → {fecha_hasta.strftime('%d/%m/%Y')}")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   Tipo    : {tipo_comprobante} | Emitido por: {emitido_por}")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   Tiendas : {len(config.TODAS_LAS_SUCURSALES)}")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("=" * 55)
+        self.log.bind(sucursal=suc_label(locals())).info("=" * 55)
+        self.log.bind(sucursal=suc_label(locals())).info("📋 Comprobantes de Venta")
+        self.log.bind(sucursal=suc_label(locals())).info(f"   Período : {desde_disp} → {fecha_hasta.strftime('%d/%m/%Y')}")
+        self.log.bind(sucursal=suc_label(locals())).info(f"   Tipo    : {tipo_comprobante} | Emitido por: {emitido_por}")
+        self.log.bind(sucursal=suc_label(locals())).info(f"   Tiendas : {len(config.TODAS_LAS_SUCURSALES)}")
+        self.log.bind(sucursal=suc_label(locals())).info("=" * 55)
 
         # Obtener cookies de sesión actuales de Playwright
         cookies_raw = await self.page.context.cookies()
@@ -76,16 +76,16 @@ class ComprobantesAgent:
         async def _fetch_one(suc_id: str, idx: int) -> Optional[Path]:
             async with sem:
                 nombre = config.SUCURSALES_NOMBRES.get(suc_id, f"SUC_{suc_id}")
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"  [{idx:02d}/{len(config.TODAS_LAS_SUCURSALES)}] {nombre} (ID {suc_id})...")
+                self.log.bind(sucursal=suc_label(locals())).info(f"  [{idx:02d}/{len(config.TODAS_LAS_SUCURSALES)}] {nombre} (ID {suc_id})...")
                 destino = await self._descargar_una(
                     suc_id, nombre, desde_fmt, hasta_fmt,
                     tipo_comprobante, emitido_por,
                     cookies, subcarpeta
                 )
                 if destino:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"         ✅ {destino.name}")
+                    self.log.bind(sucursal=suc_label(locals())).info(f"         ✅ {destino.name}")
                 else:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).debug(f"         — Sin datos o error")
+                    self.log.bind(sucursal=suc_label(locals())).debug(f"         — Sin datos o error")
                 return destino
 
         tasks = [
@@ -100,11 +100,11 @@ class ComprobantesAgent:
             if r is None:
                 archivos_error.append(nombre)
 
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("-" * 55)
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"✅ OK : {len(archivos_ok)} | ❌ Error : {len(archivos_error)}")
+        self.log.bind(sucursal=suc_label(locals())).info("-" * 55)
+        self.log.bind(sucursal=suc_label(locals())).info(f"✅ OK : {len(archivos_ok)} | ❌ Error : {len(archivos_error)}")
         if archivos_error:
             for e in archivos_error:
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   - {e}")
+                self.log.bind(sucursal=suc_label(locals())).warning(f"   - {e}")
 
         return archivos_ok
 
@@ -175,7 +175,7 @@ class ComprobantesAgent:
                     
                     keywords_empty = ["no se encontraron", "no se econtraron", "sin registros", "sin datos", "no hay", "0 registros"]
                     if any(k in html_text for k in keywords_empty):
-                        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"         — Sin movimientos en el periodo (ID {suc_id})")
+                        self.log.bind(sucursal=suc_label(locals())).info(f"         — Sin movimientos en el periodo (ID {suc_id})")
                         return "EMPTY"
 
                     raise ReportError(f"La respuesta no es un archivo Excel válido (CT={content_type})")
@@ -197,11 +197,11 @@ class ComprobantesAgent:
                     raise ReportError("El archivo guardado está vacío o corrupto (0 bytes).")
 
             except (requests.RequestException, ReportError, Exception) as e:
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   ⚠️ [Intento {intento}/{intentos}] Falló descarga para sucursal {nombre}: {e}")
+                self.log.bind(sucursal=suc_label(locals())).warning(f"   ⚠️ [Intento {intento}/{intentos}] Falló descarga para sucursal {nombre}: {e}")
                 if intento < intentos:
                     await asyncio.sleep(backoff)
                 else:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).error(f"   ❌ [FALLÓ FINAL] {nombre} después de {intentos} intentos.")
+                    self.log.bind(sucursal=suc_label(locals())).error(f"   ❌ [FALLÓ FINAL] {nombre} después de {intentos} intentos.")
                     return None
         return None
 

@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Optional
 from urllib.parse import urljoin
 
-from core.logger import get_logger
+from core.logger import get_logger, suc_label
 from core.exceptions import ReportError, AuthError
 from core.browser import BrowserSession
 from agents.auth_agent import AuthAgent
@@ -38,7 +38,7 @@ class PedidosFabricaAgent:
         self, carpeta: Optional[Path] = None,
         fecha_objetivo: Optional[datetime] = None
     ) -> Optional[Path]:
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("🏭 Pedidos a Fábrica — iniciando extracción...")
+        self.log.bind(sucursal=suc_label(locals())).info("🏭 Pedidos a Fábrica — iniciando extracción...")
 
         base = Path(carpeta or config.CARPETA_SALIDA)
         stock_dir = base / "stock_fabrica"
@@ -54,7 +54,7 @@ class PedidosFabricaAgent:
         import os
         try:
             # Cambiar de usuario al usuario de fábrica (forest) ya que el principal no tiene permisos
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("🔐 Cambiando de usuario al de fábrica (forest)...")
+            self.log.bind(sucursal=suc_label(locals())).info("🔐 Cambiando de usuario al de fábrica (forest)...")
             await self.page.context.clear_cookies()
             
             old_user = config.USUARIO
@@ -73,7 +73,7 @@ class PedidosFabricaAgent:
             await self._configurar_formulario(fecha_str)
             await self._generar_reporte()
             await self._exportar_excel(archivo_salida)
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   ✅ Pedidos a fábrica descargado: {archivo_salida.name}")
+            self.log.bind(sucursal=suc_label(locals())).info(f"   ✅ Pedidos a fábrica descargado: {archivo_salida.name}")
             return archivo_salida
         except Exception as e:
             await self._screenshot_debug("pedidos_fabrica")
@@ -91,7 +91,7 @@ class PedidosFabricaAgent:
             pass
 
         await self.page.wait_for_selector("#form1", timeout=15000)
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("   ✅ Formulario listo")
+        self.log.bind(sucursal=suc_label(locals())).info("   ✅ Formulario listo")
 
     async def _configurar_formulario(self, fecha: str):
         # Rubro → todos
@@ -99,14 +99,14 @@ class PedidosFabricaAgent:
             "$('#filtro_Rubro').selectpicker('selectAll')"
         )
         await self._cerrar_dropdowns()
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("   ✓ Rubro: todos")
+        self.log.bind(sucursal=suc_label(locals())).info("   ✓ Rubro: todos")
 
         # Sucursal → todos
         await self.page.evaluate(
             "$('#filtro_sucursal').selectpicker('selectAll')"
         )
         await self._cerrar_dropdowns()
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("   ✓ Sucursal: todos")
+        self.log.bind(sucursal=suc_label(locals())).info("   ✓ Sucursal: todos")
 
         # Fecha
         await self.page.evaluate("""
@@ -123,7 +123,7 @@ class PedidosFabricaAgent:
                 }
             }
         """, fecha)
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   ✓ Fecha: {fecha}")
+        self.log.bind(sucursal=suc_label(locals())).info(f"   ✓ Fecha: {fecha}")
 
     async def _generar_reporte(self):
         await self._cerrar_dropdowns()
@@ -138,7 +138,7 @@ class PedidosFabricaAgent:
             pass
 
         await self.page.wait_for_timeout(2000)
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("   ✅ Tabla cargada")
+        self.log.bind(sucursal=suc_label(locals())).info("   ✅ Tabla cargada")
 
     async def _exportar_excel(self, destino: Path):
         btn = self.page.locator(
@@ -157,7 +157,7 @@ class PedidosFabricaAgent:
 
         download = await download_info.value
         await download.save_as(str(destino))
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   💾 Guardado: {destino.name}")
+        self.log.bind(sucursal=suc_label(locals())).info(f"   💾 Guardado: {destino.name}")
 
     async def _cerrar_dropdowns(self):
         await self.page.evaluate("""
@@ -175,7 +175,7 @@ class PedidosFabricaAgent:
         path = Path(config.CARPETA_DEBUG) / f"{ts}_{nombre}.png"
         try:
             await self.page.screenshot(path=str(path), full_page=True)
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   📸 Screenshot: {path.name}")
+            self.log.bind(sucursal=suc_label(locals())).info(f"   📸 Screenshot: {path.name}")
         except Exception:
             pass
 
