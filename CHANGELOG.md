@@ -1,0 +1,48 @@
+# Changelog — Data Agile / AuditFlow
+
+Formato basado en [Keep a Changelog](https://keepachangelog.com/es/1.1.0/).
+Repositorio oficial: https://github.com/davidjok/Datagile
+
+## [Unreleased]
+
+### Added
+- `ai-ops/` — Engineering OS: verdad arquitectónica (`docs/`), biblioteca de
+  agentes (`prompts/`) y protocolos de validación (`checklists/`).
+- `ai-ops/docs/FORENSIC_AUDIT.md` — auditoría forense integral de 8 fases
+  (2026-07-06), con credenciales citadas ya redactadas.
+- `ai-ops/docs/ADR-001-PostgreSQL.md` — primera Architecture Decision Record.
+- `ai-ops/checklists/VALIDATION.md` — checklist obligatorio pre-commit.
+- `pyproject.toml` — configuración de `ruff` (linting) y `pytest`.
+- `CHANGELOG.md` — este archivo.
+
+## [Sprint 2] — 2026-07-07 — `bd78138`
+
+### Added
+- `test(consolidador)`: 57 tests unitarios de caracterización para
+  `parse_currency`, `parse_date_to_iso` y `safe` (`test/test_consolidador.py`).
+  Fijan el comportamiento actual — incluidos los defectos conocidos ETL-001 y
+  ETL-002 del informe forense — como red de seguridad previa a refactors.
+  No requieren PostgreSQL.
+
+## [Sprint 1] — 2026-07-07 — `182cc67`
+
+### Security
+- Eliminados `scratch/check_db.py`, `scratch/check_risks.py` y
+  `scratch/rotate_staging_password.py` (credenciales PostgreSQL en texto plano).
+- Eliminado el default hardcodeado de `DB_PASSWORD` en
+  `src/generate_risk_excel.py` — ahora exige la variable en `.env`.
+- `scripts/rotate_db_pass.py`: generador de SQL de rotación de password
+  (no se conecta a la DB; ejecución manual del `ALTER USER`).
+- `.gitignore` estricto: `.env*` (salvo `.env.example`), `venv/`, `descargas/`,
+  `logs/`, `scratch/`, `*.db`, `metabase-data*/`, `*.bak`, `archive/`,
+  datos de negocio `*.xlsx`/`*.xls`. Corregidos dos bugs del `.gitignore`
+  previo (`*.sql` excluía el código fuente SQL; entradas fusionadas).
+
+### Added
+- Repositorio git inicializado (commit inicial, 304 archivos, sin secretos
+  ni datos de cliente en el índice — verificado con escaneo pre-commit).
+
+### Pendiente (no cerrado por estos sprints)
+- ⚠️ Rotación efectiva de la credencial filtrada (`scripts/rotate_db_pass.py`
+  generado; el `ALTER USER` en el VPS es manual).
+- Purga de los archivos borrados en la papelera/historial de versiones de OneDrive.

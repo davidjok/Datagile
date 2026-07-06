@@ -1,0 +1,23 @@
+# Configuración mínima de calidad — Data Agile / AuditFlow
+# Solo herramientas de tooling; el empaquetado sigue siendo requirements.txt.
+
+[tool.ruff]
+# Python 3.9 local (macOS) / 3.12 en Docker (playwright:v1.48.0-noble) → mínimo común
+target-version = "py39"
+line-length = 120
+extend-exclude = [
+    "archive",            # código muerto — no lintear
+    "scratch",            # scripts efímeros
+    "migration_package",
+    "metabase-data",
+    ".local_workspace",
+    "clientes",           # configs por tenant, no código
+]
+
+[tool.ruff.lint]
+# Reglas por defecto de ruff (pyflakes F + errores pycodestyle E4/E7/E9).
+# Ampliar gradualmente (B, I, UP) cuando el baseline esté limpio.
+select = ["E4", "E7", "E9", "F"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
