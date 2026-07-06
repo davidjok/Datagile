@@ -427,3 +427,15 @@ Pool `maxconn=20` con validación `SELECT 1` por conexión: correcto. El bucle d
 ---
 
 *Informe generado en modo Read-Only absoluto. Ningún archivo de código, base de datos, contenedor o configuración fue modificado durante esta auditoría. Único artefacto producido: este documento.*
+
+---
+
+## Addendum 2026-07-07 — Hallazgos posteriores al informe original
+
+**ID:** LOG-001 · **Severidad:** Alta · **Estado: ✅ RESUELTO** (rama `fix/log-001-sucursal-nameerror`)
+El patrón de logging inyectado por `refactor.py` (03-jul) en los 7 agentes evaluaba `sucursal.get(...)` con el nombre desnudo cuando `sucursal` no existía en el scope → NameError latente en 139 llamadas, absorbido por los `try/except` amplios (scraper "ciego" al reportar). Detectado por el baseline de ruff (254× F821). Fix: helper `core.logger.suc_label(locals())`, seguro por contrato y cubierto por `test/test_logger.py`.
+
+**ID:** LOG-002 · **Severidad:** Alta · **Estado: ✅ RESUELTO** (misma rama)
+`anti_fraude_agent.py:892` usaba la variable inexistente `carpeta` (el parámetro real de `_browser_export` es `destino`) → todo scrape exitoso de la vía fallback-browser crasheaba al guardar el Excel y el dato se perdía en silencio. Estaba enterrado entre los 254 F821. Fix: `destino.parent`.
+
+**Lección para Fase 8:** confirma el riesgo "reescrituras masivas sin verificación" — `refactor.py` introdujo LOG-001 exactamente así. Toda reescritura mecánica futura exige el gate `ruff --select F821` = 0 y pytest en verde (ya codificado en `ai-ops/checklists/VALIDATION.md`).

@@ -24,7 +24,7 @@ import requests
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 
-from core.logger import get_logger
+from core.logger import get_logger, suc_label
 from core.exceptions import ReportError
 import config
 
@@ -205,11 +205,11 @@ class AntiFraudeAgent:
         cookies_raw = await self.page.context.cookies()
         cookies     = {c["name"]: c["value"] for c in cookies_raw}
 
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("=" * 60)
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("🔍 AntiFraudeAgent — Descarga de reportes críticos")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   Período  : {fecha_desde.strftime('%d/%m/%Y')} → {fecha_hasta.strftime('%d/%m/%Y')}")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   Días     : {dias_atras}")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("=" * 60)
+        self.log.bind(sucursal=suc_label(locals())).info("=" * 60)
+        self.log.bind(sucursal=suc_label(locals())).info("🔍 AntiFraudeAgent — Descarga de reportes críticos")
+        self.log.bind(sucursal=suc_label(locals())).info(f"   Período  : {fecha_desde.strftime('%d/%m/%Y')} → {fecha_hasta.strftime('%d/%m/%Y')}")
+        self.log.bind(sucursal=suc_label(locals())).info(f"   Días     : {dias_atras}")
+        self.log.bind(sucursal=suc_label(locals())).info("=" * 60)
 
         resultados = {}
         seleccionados = [
@@ -218,8 +218,8 @@ class AntiFraudeAgent:
         ]
 
         for rep in seleccionados:
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"\n📋 [{rep['prioridad']}] {rep['nombre']}")
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   {rep['descripcion']}")
+            self.log.bind(sucursal=suc_label(locals())).info(f"\n📋 [{rep['prioridad']}] {rep['nombre']}")
+            self.log.bind(sucursal=suc_label(locals())).info(f"   {rep['descripcion']}")
 
             try:
                 if rep["por_sucursal"]:
@@ -231,9 +231,9 @@ class AntiFraudeAgent:
                         rep, fecha_desde, fecha_hasta, cookies, subcarpeta
                     )
                 resultados[rep["id"]] = archivos
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   → {len(archivos)} archivo(s) generado(s)")
+                self.log.bind(sucursal=suc_label(locals())).info(f"   → {len(archivos)} archivo(s) generado(s)")
             except Exception as e:
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).error(f"   ❌ Error en {rep['nombre']}: {e}")
+                self.log.bind(sucursal=suc_label(locals())).error(f"   ❌ Error en {rep['nombre']}: {e}")
                 resultados[rep["id"]] = []
 
         self._imprimir_resumen(resultados)
@@ -271,12 +271,12 @@ class AntiFraudeAgent:
                         if self._validar_contenido_basico(datos):
                             return [ruta]
                         else:
-                            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   ⚠️ El reporte {rep['nombre']} se descargó pero parece estar VACÍO.")
+                            self.log.bind(sucursal=suc_label(locals())).warning(f"   ⚠️ El reporte {rep['nombre']} se descargó pero parece estar VACÍO.")
                             return []
 
                 # 3. Nuevo: Browser fallback para reportes consolidados (ej. Gastos "Todas")
                 if rep.get("usa_browser_fallback"):
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   → Fallback browser para consolidado...")
+                    self.log.bind(sucursal=suc_label(locals())).info(f"   → Fallback browser para consolidado...")
                     # Si es consolidado y el campo es cod_suc_reporte, intentar con valor vacío para "Todas"
                     ps_name = rep["param_sucursal"].replace("[]", "")
                     v_suc = "" if ps_name == "cod_suc_reporte" else "0"
@@ -290,7 +290,7 @@ class AntiFraudeAgent:
                     )
                     
                     if resultado == "EMPTY":
-                        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   — Reporte {rep['nombre']} consolidado sin movimientos.")
+                        self.log.bind(sucursal=suc_label(locals())).info(f"   — Reporte {rep['nombre']} consolidado sin movimientos.")
                         return []
                     
                     if resultado and resultado.exists() and resultado.stat().st_size > 0:
@@ -299,13 +299,13 @@ class AntiFraudeAgent:
                 raise ReportError("La descarga del reporte consolidado falló o quedó vacía.")
 
             except Exception as e:
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   ⚠️ [Intento {intento}/{intentos}] Falló consolidado {rep['nombre']}: {e}")
+                self.log.bind(sucursal=suc_label(locals())).warning(f"   ⚠️ [Intento {intento}/{intentos}] Falló consolidado {rep['nombre']}: {e}")
                 if intento < intentos:
                     await asyncio.sleep(backoff)
                 else:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).error(f"   ❌ [FALLÓ CONSOLIDADO FINAL] {rep['nombre']} después de {intentos} intentos.")
+                    self.log.bind(sucursal=suc_label(locals())).error(f"   ❌ [FALLÓ CONSOLIDADO FINAL] {rep['nombre']} después de {intentos} intentos.")
 
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   ⚠️ Sin datos para {rep['nombre']} consolidado")
+        self.log.bind(sucursal=suc_label(locals())).warning(f"   ⚠️ Sin datos para {rep['nombre']} consolidado")
         return []
 
 
@@ -322,7 +322,7 @@ class AntiFraudeAgent:
         async def _fetch_one(suc_id: str, idx: int) -> Optional[Path]:
             async with sem:
                 nombre_suc = config.SUCURSALES_NOMBRES.get(suc_id, f"SUC_{suc_id}")
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"   [{idx:02d}/{total}] {nombre_suc}...")
+                self.log.bind(sucursal=suc_label(locals())).info(f"   [{idx:02d}/{total}] {nombre_suc}...")
 
                 nombre_safe = nombre_suc.replace("/", "-").replace(" ", "_")
                 destino = carpeta / (
@@ -387,20 +387,20 @@ class AntiFraudeAgent:
                         raise ReportError("Archivo corrupto, vacío o error al descargar.")
 
                     except Exception as e:
-                        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   ⚠️ [Intento {intento}/{intentos}] Falló descarga para {nombre_suc}: {e}")
+                        self.log.bind(sucursal=suc_label(locals())).warning(f"   ⚠️ [Intento {intento}/{intentos}] Falló descarga para {nombre_suc}: {e}")
                         if intento < intentos:
                             await asyncio.sleep(backoff)
                         else:
-                            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).error(f"   ❌ [FALLÓ FINAL] {nombre_suc} después de {intentos} intentos.")
+                            self.log.bind(sucursal=suc_label(locals())).error(f"   ❌ [FALLÓ FINAL] {nombre_suc} después de {intentos} intentos.")
                             resultado = None
 
                 if resultado:
                     if resultado == "EMPTY":
-                        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"         — Sin movimientos en el periodo")
+                        self.log.bind(sucursal=suc_label(locals())).info(f"         — Sin movimientos en el periodo")
                         return None
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"         ✅ {resultado.name}")
+                    self.log.bind(sucursal=suc_label(locals())).info(f"         ✅ {resultado.name}")
                 else:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).debug(f"         — Sin datos")
+                    self.log.bind(sucursal=suc_label(locals())).debug(f"         — Sin datos")
 
                 return resultado if isinstance(resultado, Path) else None
 
@@ -510,9 +510,9 @@ class AntiFraudeAgent:
             if len(resp.content) > 1100:
                 destino.write_bytes(resp.content)
                 return destino
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).debug(f"     sformato vacío ({len(resp.content)} bytes) para suc {suc_id}")
+            self.log.bind(sucursal=suc_label(locals())).debug(f"     sformato vacío ({len(resp.content)} bytes) para suc {suc_id}")
         except Exception as e:
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).debug(f"     sformato POST falló: {e}")
+            self.log.bind(sucursal=suc_label(locals())).debug(f"     sformato POST falló: {e}")
         return None
 
     def _get_excel(self, url, params, cookies, destino: Path) -> Optional[Path]:
@@ -533,7 +533,7 @@ class AntiFraudeAgent:
                 destino.write_bytes(resp.content)
                 return destino
         except Exception as e:
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).debug(f"     GET Excel falló: {e}")
+            self.log.bind(sucursal=suc_label(locals())).debug(f"     GET Excel falló: {e}")
         return None
 
     def _get_datos(self, url, params, cookies) -> Optional[dict]:
@@ -554,7 +554,7 @@ class AntiFraudeAgent:
                 return data
             return data
         except Exception as e:
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).debug(f"     POST datos falló: {e}")
+            self.log.bind(sucursal=suc_label(locals())).debug(f"     POST datos falló: {e}")
         return None
 
     # ──────────────────────────────────────────────────────
@@ -616,7 +616,7 @@ class AntiFraudeAgent:
                 }''')
                 
                 if modal_visible:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("   [Modal] Modal detected. Confirming via JS functions...")
+                    self.log.bind(sucursal=suc_label(locals())).info("   [Modal] Modal detected. Confirming via JS functions...")
                     await self.page.evaluate('''() => {
                         var sel = document.querySelector('#changeSucID');
                         if (!sel) return;
@@ -643,9 +643,9 @@ class AntiFraudeAgent:
                     """)
                     await self.page.wait_for_load_state("domcontentloaded")
                     await self.page.wait_for_timeout(3000)
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("   [Modal] Modal dismissed successfully.")
+                    self.log.bind(sucursal=suc_label(locals())).info("   [Modal] Modal dismissed successfully.")
             except Exception as e:
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"   [Modal Bypass Warning] {e}")
+                self.log.bind(sucursal=suc_label(locals())).warning(f"   [Modal Bypass Warning] {e}")
 
             # Clean up modal leftovers
             await self.page.evaluate('''() => {
@@ -793,7 +793,7 @@ class AntiFraudeAgent:
                 await self.page.click(selector_btn)
             except Exception as e:
                 # Último intento: ejecutar submit via JS en el primer formulario
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"      ⚠️ No se encontró botón para generar reporte: {e}")
+                self.log.bind(sucursal=suc_label(locals())).warning(f"      ⚠️ No se encontró botón para generar reporte: {e}")
                 try:
                     submitted = await self.page.evaluate('''
                         (function() {
@@ -814,12 +814,12 @@ class AntiFraudeAgent:
                         })()
                     ''')
                     if submitted:
-                        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"      ℹ️ Submit via JS: {submitted}")
+                        self.log.bind(sucursal=suc_label(locals())).info(f"      ℹ️ Submit via JS: {submitted}")
                 except Exception as e2:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"      ⚠️ JS submit también falló: {e2}")
+                    self.log.bind(sucursal=suc_label(locals())).warning(f"      ⚠️ JS submit también falló: {e2}")
 
             # Esperar a que la tabla aparezca y tenga datos (o alert de error/sin datos)
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("      ⌛ Esperando resultados en pantalla...")
+            self.log.bind(sucursal=suc_label(locals())).info("      ⌛ Esperando resultados en pantalla...")
             try:
                 # 1. Esperar brevemente a que aparezca el loader (si se muestra)
                 try:
@@ -831,7 +831,7 @@ class AntiFraudeAgent:
                 try:
                     await self.page.wait_for_selector("#loaderPagina", state="hidden", timeout=180000)
                 except Exception as e:
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"      ⚠️ Timeout esperando ocultamiento de loader: {e}")
+                    self.log.bind(sucursal=suc_label(locals())).warning(f"      ⚠️ Timeout esperando ocultamiento de loader: {e}")
 
                 # 3. Esperar por la tabla o un alert o texto indicativo
                 await self.page.wait_for_selector(
@@ -852,15 +852,15 @@ class AntiFraudeAgent:
                         return null;
                     }''')
                     if alerta_text:
-                        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"      — Ausencia de datos confirmada: {alerta_text.strip()}")
+                        self.log.bind(sucursal=suc_label(locals())).info(f"      — Ausencia de datos confirmada: {alerta_text.strip()}")
                         return "EMPTY"
                     
-                    self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning("      ⚠️ No se encontró la tabla de datos.")
+                    self.log.bind(sucursal=suc_label(locals())).warning("      ⚠️ No se encontró la tabla de datos.")
                     return None
                 
                 await self.page.wait_for_timeout(2000)
             except Exception as e:
-                self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).warning(f"      ⚠️ Tiempo de espera agotado para los resultados: {e}")
+                self.log.bind(sucursal=suc_label(locals())).warning(f"      ⚠️ Tiempo de espera agotado para los resultados: {e}")
                 return None
 
             # Scrapear la tabla vía JavaScript (genérico: lista de listas de celdas)
@@ -889,7 +889,7 @@ class AntiFraudeAgent:
 
             if datos_raw and len(datos_raw) > 0:
                 ruta = self._guardar_excel_generico(
-                    datos_raw, rep, fecha_hasta, carpeta, config.SUCURSALES_NOMBRES.get(suc_id, f"SUC_{suc_id}")
+                    datos_raw, rep, fecha_hasta, destino.parent, config.SUCURSALES_NOMBRES.get(suc_id, f"SUC_{suc_id}")
                 )
                 return ruta
 
@@ -897,12 +897,12 @@ class AntiFraudeAgent:
             ts = datetime.now().strftime("%Y%m%d_%H%M%S")
             debug_path = Path(config.CARPETA_DEBUG) / f"{ts}_nodata_{rep['id']}_{suc_id}.png"
             await self.page.screenshot(path=str(debug_path))
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"      📸 Screenshot guardado (sin datos): {debug_path.name}")
+            self.log.bind(sucursal=suc_label(locals())).info(f"      📸 Screenshot guardado (sin datos): {debug_path.name}")
             
             return None
 
         except Exception as e:
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).debug(f"     Browser export falló: {e}")
+            self.log.bind(sucursal=suc_label(locals())).debug(f"     Browser export falló: {e}")
             return None
 
 
@@ -987,13 +987,13 @@ class AntiFraudeAgent:
     # ──────────────────────────────────────────────────────
     def _imprimir_resumen(self, resultados: dict):
         total = sum(len(v) for v in resultados.values())
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("\n" + "=" * 60)
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("📊 RESUMEN ANTI-FRAUDE")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("=" * 60)
+        self.log.bind(sucursal=suc_label(locals())).info("\n" + "=" * 60)
+        self.log.bind(sucursal=suc_label(locals())).info("📊 RESUMEN ANTI-FRAUDE")
+        self.log.bind(sucursal=suc_label(locals())).info("=" * 60)
         for rep in REPORTES_AF:
             archivos = resultados.get(rep["id"], [])
             estado   = f"✅ {len(archivos)} archivos" if archivos else "❌ Sin datos"
-            self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"  [{rep['prioridad']:12}] {rep['nombre']:40} {estado}")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("-" * 60)
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info(f"  Total archivos generados: {total}")
-        self.log.bind(sucursal=sucursal.get("nombre", sucursal) if isinstance(locals().get("sucursal", {}), dict) else locals().get("sucursal", "N/A")).info("=" * 60)
+            self.log.bind(sucursal=suc_label(locals())).info(f"  [{rep['prioridad']:12}] {rep['nombre']:40} {estado}")
+        self.log.bind(sucursal=suc_label(locals())).info("-" * 60)
+        self.log.bind(sucursal=suc_label(locals())).info(f"  Total archivos generados: {total}")
+        self.log.bind(sucursal=suc_label(locals())).info("=" * 60)

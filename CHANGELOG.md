@@ -5,7 +5,20 @@ Repositorio oficial: https://github.com/davidjok/Datagile
 
 ## [Unreleased]
 
+### Fixed
+- **LOG-001**: 139 llamadas de logging en los 7 agentes (`agents/`) evaluaban
+  `sucursal.get(...)` con el nombre sin definir → NameError latente que los
+  `try/except` amplios disfrazaban de "scrape fallido". Sustituidas por
+  `core.logger.suc_label(locals())` (helper seguro por contrato). Gate de
+  validación: `ruff check agents/ core/ --select F821` pasó de 254 errores a 0.
+- **LOG-002** (descubierto por el gate): en `anti_fraude_agent._browser_export`
+  la ruta de guardado usaba la variable inexistente `carpeta` → cada scrape
+  exitoso del fallback browser crasheaba al guardar y se perdía el dato en
+  silencio. Corregido a `destino.parent`.
+
 ### Added
+- `test/test_logger.py`: 16 tests — contrato de `suc_label` + humo de
+  compilación de los 7 agentes + verificación de patrón inseguro erradicado.
 - `ai-ops/` — Engineering OS: verdad arquitectónica (`docs/`), biblioteca de
   agentes (`prompts/`) y protocolos de validación (`checklists/`).
 - `ai-ops/docs/FORENSIC_AUDIT.md` — auditoría forense integral de 8 fases
