@@ -1,6 +1,8 @@
 # ROADMAP.md — Plan de Evolución AuditFlow
 
 > Estado: 2026-05-11. Actualizar al completar cada fase.
+> **Plan operativo día a día (jul-2026):** ver `ai-ops/docs/WORKPLAN.md` —
+> tareas del backlog forense con asignación de modelo (Gemini/Claude/humano).
 
 ---
 

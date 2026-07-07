@@ -17,6 +17,9 @@ Repositorio oficial: https://github.com/davidjok/Datagile
   silencio. Corregido a `destino.parent`.
 
 ### Added
+- `ai-ops/docs/WORKPLAN.md` — plan operativo por días (Día 1–7 + semana 2)
+  con asignación de modelo por tarea (Gemini diseño / Claude Code ejecución /
+  humano decisiones) derivado del backlog forense.
 - `test/test_logger.py`: 16 tests — contrato de `suc_label` + humo de
   compilación de los 7 agentes + verificación de patrón inseguro erradicado.
 - `ai-ops/` — Engineering OS: verdad arquitectónica (`docs/`), biblioteca de
